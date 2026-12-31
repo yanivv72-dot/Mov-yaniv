@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-theme="dark">
 <head>
@@ -10,27 +11,26 @@
     :root {
       --bg: #040814;
       --bg-grad:
-        radial-gradient(ellipse 85% 48% at 14% -6%, rgba(0, 212, 255, 0.24), transparent 58%),
-        radial-gradient(ellipse 65% 42% at 88% 8%, rgba(99, 102, 241, 0.18), transparent 55%),
-        radial-gradient(ellipse 75% 48% at 80% 104%, rgba(16, 185, 129, 0.16), transparent 58%),
+        radial-gradient(ellipse 85% 48% at 14% -6%, rgba(0, 212, 255, 0.22), transparent 58%),
+        radial-gradient(ellipse 65% 42% at 88% 8%, rgba(99, 102, 241, 0.16), transparent 55%),
+        radial-gradient(ellipse 75% 48% at 80% 104%, rgba(16, 185, 129, 0.14), transparent 58%),
         #040814;
-      --surface: rgba(11, 19, 38, 0.88);
+      --surface: rgba(11, 19, 38, 0.9);
       --surface-solid: #0b1326;
-      --surface-2: rgba(20, 34, 66, 0.94);
-      --surface-3: rgba(30, 48, 90, 0.96);
+      --surface-2: rgba(20, 34, 66, 0.95);
+      --surface-3: rgba(30, 48, 90, 0.97);
       --border: rgba(148, 163, 184, 0.18);
-      --border-hi: rgba(0, 212, 255, 0.52);
+      --border-hi: rgba(0, 212, 255, 0.54);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #0284c7;
       --accent-2: #00d4ff;
       --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #00d4ff 52%, #38bdf8 100%);
+      --gold: #f5c451;
       --violet: #7c3aed;
       --success: #10b981;
       --danger: #ef4444;
       --fav: #eab308;
-      --grey-btn: #64748b;
-      --grey-btn-hover: #7c8ba1;
       --shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
       --glow: 0 0 28px rgba(0, 212, 255, 0.2);
       --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -43,12 +43,12 @@
         radial-gradient(ellipse 80% 45% at 15% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
         radial-gradient(ellipse 60% 40% at 90% 100%, rgba(124, 58, 237, 0.1), transparent 55%),
         #eef4fb;
-      --surface: rgba(255, 255, 255, 0.94);
+      --surface: rgba(255, 255, 255, 0.95);
       --surface-solid: #ffffff;
       --surface-2: rgba(241, 245, 249, 0.98);
       --surface-3: rgba(226, 232, 240, 0.98);
       --border: rgba(15, 23, 42, 0.11);
-      --border-hi: rgba(2, 132, 199, 0.5);
+      --border-hi: rgba(2, 132, 199, 0.52);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
@@ -58,7 +58,7 @@
       --danger: #dc2626;
       --shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
       --glow: 0 0 22px rgba(2, 132, 199, 0.16);
-      --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -94,11 +94,11 @@
     .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* =========================================================
-     * TOP HEADER: Logo (Right) | Servers Icon, Phone Downloads, Theme, Folder (Left)
+     * TOP HEADER
      * ========================================================= */
     .top-bar {
       position: sticky; top: 10px; z-index: 45;
-      max-width: 760px; margin: 0 auto 12px;
+      max-width: 780px; margin: 0 auto 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 7px 10px;
       width: calc(100% - 20px);
@@ -110,16 +110,20 @@
       box-shadow: var(--shadow), var(--glow), var(--inset-shine);
     }
 
-    .brand { display: flex; align-items: center; min-width: 0; flex-shrink: 0; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex-shrink: 0; cursor: pointer; }
     .brand-logo-wrap {
-      width: 46px; height: 46px; border-radius: 13px;
+      width: 44px; height: 44px; border-radius: 13px;
       overflow: hidden; flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(245, 196, 81, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(245, 196, 81, 0.22);
       border: 1px solid rgba(245, 196, 81, 0.45);
       display: grid; place-items: center;
       background: #101d38;
     }
     .brand-logo-wrap svg { width: 100%; height: 100%; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text strong { font-size: 14px; font-weight: 900; letter-spacing: 0.2px; }
+    .brand-text small { font-size: 10px; color: var(--success); font-weight: 800; }
+    @media (max-width: 430px) { .brand-text { display: none; } }
 
     .top-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; flex-wrap: nowrap; }
     .pill-btn {
@@ -128,7 +132,7 @@
       border-radius: 13px; padding: 6px 9px; font-size: 11.5px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       white-space: nowrap; min-height: 38px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), var(--inset-shine);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), var(--inset-shine);
       transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .pill-btn:active { transform: scale(0.94); }
@@ -146,16 +150,16 @@
     @keyframes pulse { 50% { opacity: 0.35; } }
     .dl-top-badge {
       background: var(--violet); color: #fff; font-size: 10px; font-weight: 900;
-      padding: 1px 5px; border-radius: 99px;
+      padding: 1px 6px; border-radius: 99px;
     }
 
-    .main-wrap { max-width: 760px; margin: 0 auto; padding: 2px 12px 24px; }
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 2px 12px 24px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; animation: fadeIn 0.18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* =========================================================
-     * SEARCH CAPSULE + AUTOCOMPLETE DROPDOWN
+     * SEARCH CAPSULE + STATELESS AUTOCOMPLETE
      * ========================================================= */
     .search-section { position: relative; margin-bottom: 11px; }
     .search-box {
@@ -208,7 +212,7 @@
     }
 
     /* =========================================================
-     * 3 MODE BUTTONS: סרט | שיר | סימן לוגו בלבד
+     * 3 MODE BUTTONS
      * ========================================================= */
     .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
     .mode-chip {
@@ -233,7 +237,7 @@
     }
 
     /* =========================================================
-     * FINGER-SLIDABLE TIMEFRAME BAR (הכל עד לפני 5 שנים)
+     * FINGER-SLIDABLE TIMEFRAME BAR
      * ========================================================= */
     .time-slider-card {
       background: var(--surface);
@@ -286,6 +290,7 @@
     .status-line {
       font-size: 12.5px; color: var(--muted); margin: 0 0 10px; font-weight: 700; min-height: 18px;
       line-height: 1.45; word-break: break-word; padding: 0 4px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
     }
     .panel-card, .songCard, .vidCard {
       position: relative;
@@ -296,14 +301,14 @@
       border-radius: 22px; padding: 14px; margin-bottom: 14px;
       display: flex; flex-direction: column; gap: 11px;
       box-shadow: var(--shadow), var(--inset-shine);
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
-    .songCard:hover, .vidCard:hover { border-color: rgba(0, 212, 255, 0.34); }
+    .songCard:hover, .vidCard:hover { border-color: rgba(0, 212, 255, 0.36); }
     .songTop, .vidTop { display: flex; align-items: center; gap: 11px; }
     .songArt {
-      width: 58px; height: 58px; border-radius: 14px; object-fit: cover;
+      width: 60px; height: 60px; border-radius: 15px; object-fit: cover;
       background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      display: flex; align-items: center; justify-content: center; font-size: 23px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
     }
     .songMeta { flex: 1; min-width: 0; }
@@ -319,6 +324,12 @@
       background: rgba(0, 212, 255, 0.12); border: 1px solid rgba(0, 212, 255, 0.3);
       color: var(--accent-2); font-size: 10.5px; font-weight: 800;
     }
+    .exactBadge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 99px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--success); font-size: 10.5px; font-weight: 800;
+    }
     .dateTag { color: var(--muted); font-size: 11px; }
     .fav-star-btn {
       width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
@@ -329,7 +340,7 @@
     .fav-star-btn:active { transform: scale(0.9); }
 
     /* =========================================================
-     * SONG AUDIO-ONLY PLAYER (Grey Play & Pause #64748b, Spinner, ±10s, Finger Scrub)
+     * SONG AUDIO-ONLY PLAYER
      * ========================================================= */
     .songCtrl {
       display: flex; flex-direction: column; gap: 9px; direction: ltr;
@@ -389,7 +400,7 @@
     }
 
     /* =========================================================
-     * PURE HTML5 VIDEO PLAYER
+     * PURE HTML5 CINEMA VIDEO PLAYER (ALL PLAYABLE FORMATS + SPEED/MUTE)
      * ========================================================= */
     .vwrap {
       position: relative; width: 100%; min-height: 230px;
@@ -401,7 +412,7 @@
       display: flex; align-items: center; justify-content: center; background: #000;
     }
     .vwrap video {
-      width: 100%; height: 255px; max-height: 390px; display: block;
+      width: 100%; height: 260px; max-height: 400px; display: block;
       background: #000; border: none; object-fit: contain;
     }
     .vwrap:fullscreen video, .vwrap:-webkit-full-screen video { width: 100%; height: 100%; max-height: 100vh; }
@@ -426,7 +437,7 @@
 
     .vCenterOverlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       z-index: 20; pointer-events: none;
       opacity: 1; visibility: visible; transition: opacity 0.16s ease, visibility 0.16s ease;
     }
@@ -435,8 +446,8 @@
       pointer-events: auto;
       position: relative; z-index: 21;
       width: 68px; height: 68px; border-radius: 50%;
-      background: #000000;
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(0, 0, 0, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.92);
       color: #ffffff; font-size: 24px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.72);
@@ -448,25 +459,25 @@
 
     .vHudBar {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 22;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
       padding: 18px 10px 8px;
       display: flex; flex-direction: column; gap: 6px; direction: ltr;
       opacity: 1; visibility: visible; transition: opacity 0.16s ease, visibility 0.16s ease;
     }
     .vHudBar.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .vHudControls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .vHudGroup { display: flex; align-items: center; gap: 6px; }
+    .vHudControls { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .vHudGroup { display: flex; align-items: center; gap: 5px; }
     .vHudBtn {
-      min-width: 34px; height: 32px; padding: 0 9px; border-radius: 9px;
+      min-width: 32px; height: 31px; padding: 0 8px; border-radius: 9px;
       background: rgba(0, 0, 0, 0.86); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
-      font-size: 12px; font-weight: 800;
+      font-size: 11.5px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .vHudBtn:active { background: rgba(255, 255, 255, 0.25); }
     .vHudTime { color: #e2e8f0; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .vspin {
-      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.42); color: #fff;
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.44); color: #fff;
       display: none; align-items: center; justify-content: center;
       z-index: 25; pointer-events: none;
     }
@@ -479,17 +490,17 @@
     .vtag {
       position: absolute; top: 9px; left: 9px; background: rgba(7, 12, 24, 0.88);
       color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
-      z-index: 6; pointer-events: none;
+      z-index: 6; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     /* =========================================================
-     * FULL-SCREEN FINGER-SWIPE CLIP REEL (Auto-loads more on swipe, NO More Button)
+     * FULL-SCREEN FINGER-SWIPE CLIP REEL
      * ========================================================= */
     .swipe-reel-shell {
       position: relative;
       width: 100%;
-      height: calc(100dvh - 135px);
-      min-height: 490px;
+      height: calc(100dvh - 140px);
+      min-height: 480px;
       border-radius: 22px;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
@@ -517,28 +528,28 @@
       background: #000;
       overflow: hidden;
     }
-    .swipe-slide video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+    .swipe-slide video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
     .swipe-side-actions {
-      position: absolute; left: 12px; bottom: 96px; z-index: 23;
-      display: flex; flex-direction: column; gap: 11px; align-items: center;
+      position: absolute; left: 12px; bottom: 104px; z-index: 23;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
     }
     .swipe-act-btn {
       width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(11, 19, 38, 0.82); backdrop-filter: blur(8px);
+      background: rgba(11, 19, 38, 0.84); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff; font-size: 16px; font-weight: 800;
+      color: #fff; font-size: 15px; font-weight: 800;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
     .swipe-act-btn span { font-size: 9px; margin-top: 1px; }
     .swipe-meta-bar {
-      position: absolute; right: 14px; left: 72px; bottom: 72px; z-index: 8;
+      position: absolute; right: 14px; left: 72px; bottom: 76px; z-index: 8;
       color: #fff; pointer-events: none;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
     .swipe-count-pill {
       position: absolute; top: 14px; right: 14px; z-index: 9;
-      background: rgba(0, 0, 0, 0.72); color: #fff;
+      background: rgba(0, 0, 0, 0.74); color: #fff;
       font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 99px;
       border: 1px solid rgba(255, 255, 255, 0.22); pointer-events: none;
     }
@@ -581,10 +592,10 @@
     .link-btn { color: var(--accent-2); font-weight: 800; font-size: 12px; text-decoration: underline; }
     .muted-p { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
 
-    /* Single Center Search Spinner */
+    /* Loader & Progress */
     .prog-bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0; }
     .prog-fill { height: 100%; width: 0%; background: var(--accent-grad); transition: width 0.12s linear; }
-    .spin-box { display: flex; align-items: center; justify-content: center; padding: 38px 16px; }
+    .spin-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 38px 16px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .spin-ring { width: 42px; height: 42px; border: 4px solid rgba(0, 212, 255, 0.22); border-top-color: var(--accent-2); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; flex-shrink: 0; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -606,15 +617,15 @@
     .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .mod.open { display: flex; }
     .sheet { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow), var(--inset-shine); }
-    .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
     .optPill {
       border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 13px;
       padding: 11px 8px; font-size: 12.5px; font-weight: 800; text-align: center; min-height: 46px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     }
-    .optPill small { font-size: 10.5px; opacity: 0.75; font-weight: 600; }
+    .optPill small { font-size: 10.5px; opacity: 0.78; font-weight: 600; }
     .optPill.on { background: var(--accent-grad); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(0, 212, 255, 0.32); }
-    .srv-badge { font-size: 11px; padding: 5px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
+    .srv-badge { font-size: 11px; padding: 6px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
     .srv-badge.active-srv { border-color: var(--accent-2); background: rgba(0, 212, 255, 0.14); }
     .catbar { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
     .catbar::-webkit-scrollbar { display: none; }
@@ -634,7 +645,7 @@
 </head>
 <body>
 
-  <!-- TOP HEADER: Right = Logo | Left = Servers Icon, Phone Downloads, Theme, Folder -->
+  <!-- TOP HEADER -->
   <header class="top-bar">
     <div class="brand" id="logoHomeBtn" title="חזרה לחיפוש">
       <div class="brand-logo-wrap">
@@ -687,10 +698,14 @@
           <text x="60" y="113" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="14" fill="url(#goldGrad)">yaniv</text>
         </svg>
       </div>
+      <div class="brand-text">
+        <strong>mov yaniv</strong>
+        <small>✓ שרתים מאושרים לגוגל • ללא היסטוריה</small>
+      </div>
     </div>
 
     <div class="top-actions">
-      <button class="pill-btn srv-icon-btn" id="srvStatusBtn" type="button" aria-label="שרתים" title="שרתי צפייה והורדה">
+      <button class="pill-btn srv-icon-btn" id="srvStatusBtn" type="button" aria-label="שרתים מאושרים" title="שרתים מאושרים לגוגל">
         <span class="dot-ok" id="srvSyncDot"></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="3" width="20" height="7" rx="2"></rect>
@@ -712,29 +727,30 @@
 
   <main class="main-wrap">
 
-    <!-- SEARCH BAR (With Live Autocomplete) -->
+    <!-- SEARCH BAR (Stateless - NEVER saves search history) -->
     <section class="search-section" id="searchSection">
       <div class="search-box">
         <span style="color:var(--accent-2);padding-right:4px;">🔍</span>
-        <input type="search" id="searchIn" autocomplete="off" placeholder="חפש סרט, שיר או קליפ..." />
+        <input type="search" id="searchIn" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="חפש סרט, שיר או קליפ (ללא שמירת היסטוריה)..." />
         <button class="clear-x-btn" id="clrSearchBtn" type="button" title="נקה">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="button">חפש</button>
       </div>
       <div id="acDrop" class="acDrop"></div>
     </section>
 
-    <!-- 3 MODE BUTTONS: סרט | שיר | סימן לוגו בלבד -->
+    <!-- 3 MODE BUTTONS -->
     <div class="mode-row">
       <button class="mode-chip active" data-kind="vid" type="button">🎬 סרט</button>
       <button class="mode-chip" data-kind="song" type="button">🎵 שיר</button>
-      <button class="mode-chip clip-icon-chip" data-kind="shortclip" type="button" aria-label="קליפים">
+      <button class="mode-chip clip-icon-chip" data-kind="shortclip" type="button" aria-label="קליפים קצרים">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.85a8.28 8.28 0 0 0 4.76 1.5v-3.4a4.85 4.85 0 0 1-1-.26z"/>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
         </svg>
+        <span>קליפים</span>
       </button>
     </div>
 
-    <!-- FINGER-SLIDABLE TIMEFRAME BAR (הכל עד לפני 5 שנים) -->
+    <!-- FINGER-SLIDABLE TIMEFRAME BAR -->
     <section class="time-slider-card" id="timeSliderCard">
       <div class="time-slider-head">
         <span>טווח זמן (גרור עם האצבע):</span>
@@ -762,11 +778,11 @@
       <button class="btn-primary" id="moreBtn" type="button" style="width:100%;min-height:46px;padding:13px;display:none;">➕ טען עוד תוצאות</button>
     </section>
 
-    <!-- TAB 2: PHONE DOWNLOADS (Opened from Top Header) -->
+    <!-- TAB 2: PHONE DOWNLOADS -->
     <section class="tab-view" id="viewDownloads">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong>⬇ הורדות לפלאפון (MP3 לש/ • MP4 לס/)</strong>
+          <strong>⬇ הורדות מהירות לפלאפון (MP4 / MP3)</strong>
           <div style="display:flex;gap:6px;">
             <button class="btn-dark" id="clearDoneDlBtn" type="button" style="padding:7px 11px;">נקה שהושלמו</button>
             <button class="btn-primary" data-back-search="1" type="button" style="padding:7px 12px;">חזרה לחיפוש</button>
@@ -776,7 +792,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: IN-APP FOLDERS & FAVORITES (Opened from Top Header) -->
+    <!-- TAB 3: IN-APP FOLDERS & FAVORITES -->
     <section class="tab-view" id="viewLibrary">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -798,15 +814,18 @@
     <button type="button" class="fab-btn top-btn" id="fabTopBtn" title="חזרה למעלה">⬆</button>
   </div>
 
-  <!-- Auto-Synced Servers Overview Modal -->
+  <!-- Google-Compliant Servers Overview Modal -->
   <div id="srvMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>מאגרים ושרתים מסונכרנים אוטומטית</strong>
+        <strong>שרתים ומאגרים רשמיים המקובלים על גוגל ✓</strong>
         <button class="btn-dark" data-close="srvMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
       </div>
       <p class="muted-p" id="srvActiveSummary"></p>
       <div id="srvStatusGrid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <p class="muted-p" style="font-size:11.5px;margin-top:4px;color:var(--success);">
+        🔒 פרטיות מלאה: האפליקציה אינה שומרת היסטוריית חיפושים ומתחברת רק למאגרי API רשמיים וציבוריים התואמים למדיניות גוגל.
+      </p>
     </div>
   </div>
 
@@ -818,9 +837,9 @@
         <button class="btn-dark" data-close="dlOptMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
       </div>
       <div id="dlOptMeta" class="muted-p ell"></div>
-      <div style="font-size:13px;font-weight:800;">בחר קובץ / איכות להורדה מהירה:</div>
+      <div style="font-size:13px;font-weight:800;">בחר קובץ / איכות MP4 להורדה ישירה ומהירה:</div>
       <div id="dlSizeGrid" class="optGrid"></div>
-      <button class="btn-touch btn-primary" id="confirmDlBtn" type="button">⬇ הורד עכשיו במהירות על</button>
+      <button class="btn-touch btn-primary" id="confirmDlBtn" type="button">⬇ הורד עכשיו לפלאפון במהירות על</button>
     </div>
   </div>
 
@@ -836,7 +855,7 @@
     </div>
   </div>
 
-  <!-- Exit Confirmation Modal (כן / לא) -->
+  <!-- Exit Confirmation Modal -->
   <div id="exitMod" class="mod">
     <div class="sheet">
       <strong style="font-size:16px;">יציאה מהאפליקציה</strong>
@@ -855,12 +874,11 @@
       "use strict";
 
       /* =========================================================
-       * 1. ENDPOINTS & CORE HELPERS
+       * 1. PRIVACY & CORE HELPERS (NO SEARCH HISTORY STORED EVER)
        * ========================================================= */
-      const CUSTOM_CLIPS_API = "https://studio-yaniv.vercel.app/api/clips";
-      const SEARCH_ALL_API = "https://studio-yaniv.vercel.app/api/search-all";
       const FAV_STORAGE_KEY = "mov_yaniv_favorites_v1";
-      const HIST_Q_KEY = "mov_yaniv_query_hist_v1";
+      // Purge any legacy search history key immediately on load
+      try { localStorage.removeItem("mov_yaniv_query_hist_v1"); } catch {}
 
       const $ = (id) => document.getElementById(id);
       const ce = (tag) => document.createElement(tag);
@@ -886,7 +904,7 @@
         el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
       }
 
-      const fto = async (u, o = {}, ms = 8500, extSignal = null) => {
+      const fto = async (u, o = {}, ms = 9000, extSignal = null) => {
         const c = new AbortController();
         const t = setTimeout(() => c.abort(), ms);
         const onExtAbort = () => c.abort();
@@ -921,12 +939,11 @@
         return (n / (1024 * 1024)).toFixed(1) + " MB";
       };
 
-      const isHtmlText = (txt) => /^\s*(?:<!doctype|<html|<head|<script|<title)/i.test(String(txt || ""));
       const encodeArchivePath = (fileName) => String(fileName || "").split("/").map((seg) => encodeURIComponent(seg)).join("/");
+      const ensureHttps = (u) => String(u || "").replace(/^http:\/\//i, "https://");
 
       /* =========================================================
-       * 2. HEBREW SIMILAR-WORD & SOFIT (מנצפ"ך) ENGINE
-       *    (e.g. typing "אדמ" finds "אדם", "סרטונ" finds "סרטון")
+       * 2. HEBREW SIMILAR-WORD, PREFIX & EXACT RELEVANCE ENGINE
        * ========================================================= */
       const SOFIT_TO_REG = { "ם": "מ", "ן": "נ", "ץ": "צ", "ף": "פ", "ך": "כ" };
       const REG_TO_SOFIT = { "מ": "ם", "נ": "ן", "צ": "ץ", "פ": "ף", "כ": "ך" };
@@ -943,7 +960,6 @@
           .trim();
       }
 
-      // Fixes trailing regular letters (מ/נ/צ/פ/כ at end of word -> ם/ן/ץ/ף/ך) to expand external API searches!
       function toProperHebrewSofit(q) {
         return String(q || "").trim().split(/\s+/).map((w) => {
           if (w.length >= 2 && /[\u0590-\u05FF]/.test(w)) {
@@ -954,118 +970,88 @@
         }).join(" ");
       }
 
+      function stripHebPrefixes(q) {
+        return String(q || "").trim().split(/\s+/).map((w) => {
+          if (w.length >= 4 && /^[הובלמשכ][\u0590-\u05FF]+$/.test(w)) return w.slice(1);
+          return w;
+        }).join(" ");
+      }
+
       function buildQueryVariants(q) {
         const clean = q.trim();
         const sofitFixed = toProperHebrewSofit(clean);
-        return [...new Set([clean, sofitFixed].filter(Boolean))];
+        const stripped = stripHebPrefixes(sofitFixed);
+        return [...new Set([clean, sofitFixed, stripped].filter(Boolean))];
       }
 
-      function fuzzyRelevanceScore(candText, q) {
-        const cn = foldHebrewFuzzy(candText);
-        const qn = foldHebrewFuzzy(q);
-        if (!cn || !qn) return 0;
-        if (cn.includes(qn)) return 100;
-        const words = qn.split(" ").filter((w) => w.length >= 2);
-        if (!words.length) return 10;
-        let hits = 0;
-        for (const w of words) {
-          if (cn.includes(w)) {
-            hits++;
-          } else if (w.length >= 3) {
-            // Similar prefix / 1-letter typo tolerance
-            const pref = w.slice(0, -1);
-            if (cn.includes(pref)) hits += 0.6;
+      // Exact Search-Bar Relevance Scoring: exact query matches ALWAYS rank #1!
+      function scoreSearchMatch(title, artist, extra, rawQuery, isExpandedTopic = false) {
+        const qNorm = foldHebrewFuzzy(rawQuery);
+        const tNorm = foldHebrewFuzzy(title);
+        const aNorm = foldHebrewFuzzy(artist);
+        const eNorm = foldHebrewFuzzy(extra);
+        const allNorm = `${tNorm} ${aNorm} ${eNorm}`.trim();
+        if (!qNorm) return 100;
+
+        let sc = isExpandedTopic ? 40 : 120;
+        if (tNorm === qNorm) sc += 3500;
+        else if (tNorm.includes(qNorm)) sc += 2500;
+        else if (aNorm.includes(qNorm)) sc += 1400;
+        else if (allNorm.includes(qNorm)) sc += 900;
+
+        const words = qNorm.split(" ").filter((w) => w.length >= 2);
+        if (words.length) {
+          let titleHits = 0, anyHits = 0;
+          for (const w of words) {
+            if (tNorm.includes(w)) { titleHits++; anyHits++; }
+            else if (allNorm.includes(w)) { anyHits++; }
+            else if (w.length >= 3 && allNorm.includes(w.slice(0, -1))) { anyHits += 0.6; }
           }
+          if (titleHits === words.length) sc += 1500;
+          else if (anyHits === words.length) sc += 750;
+          sc += round((titleHits / words.length) * 450 + (anyHits / words.length) * 250);
         }
-        return round((hits / words.length) * 80);
+        return sc;
       }
 
       /* =========================================================
-       * 3. EXPANDED KEYLESS SERVER POOLS (ALL REPOSITORIES + FAST DOWNLOADS)
+       * 3. GOOGLE-COMPLIANT OFFICIAL SERVER POOLS
        * ========================================================= */
-      let PIPED = [
-        "https://pipedapi.kavin.rocks",
-        "https://pipedapi.leptons.xyz",
-        "https://pipedapi-libre.kavin.rocks",
-        "https://pipedapi.adminforge.de",
-        "https://api.piped.private.coffee",
-        "https://api.piped.yt",
-        "https://pipedapi.drgns.space",
-        "https://pipedapi.owo.si",
-        "https://pipedapi.ducks.party",
-        "https://piped-api.privacy.com.de",
-        "https://piped-api.codespace.cz",
-        "https://pipedapi.reallyaweso.me",
-        "https://pipedapi.darkness.services",
-        "https://pipedapi.orangenet.cc",
-        "https://pipedapi.nosebs.ru"
-      ];
-      let INVID = [
-        "https://inv.nadeko.net",
-        "https://invidious.nerdvpn.de",
-        "https://yt.chocolatemoo53.com",
-        "https://invidious.tiekoetter.com",
-        "https://inv.thepixora.com",
-        "https://invidious.private.coffee",
-        "https://invidious.f5.si",
-        "https://invidious.privacydev.net",
-        "https://yewtu.be",
-        "https://yt.artemislena.eu"
-      ];
-      const SAAVN_HOSTS = [
-        "https://saavn.dev",
-        "https://saavn.sumit.co",
-        "https://jiosaavn-api-privatecvc2.vercel.app"
-      ];
-      const RELAYS = [
-        { name: "allorigins", type: "ao",  fn: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}` },
-        { name: "allorigraw", type: "raw", fn: (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}` },
-        { name: "codetabs",   type: "raw", fn: (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}` },
-        { name: "corsfix",    type: "raw", fn: (u) => `https://proxy.corsfix.com/?${u}` },
-        { name: "corsproxy",  type: "raw", fn: (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}` },
-        { name: "corslol",    type: "raw", fn: (u) => `https://cors.lol/?url=${encodeURIComponent(u)}` },
-        { name: "apicorslol", type: "raw", fn: (u) => `https://api.cors.lol/?url=${encodeURIComponent(u)}` }
-      ];
+      let AUDIUS_NODES = ["https://discoveryprovider.audius.co", "https://audius-discovery-1.cultur3stake.com", "https://dn1.monophonic.digital"];
 
       let isSyncing = false;
       async function autoSyncServers() {
         if (isSyncing) return;
         isSyncing = true;
         $("srvSyncDot").classList.add("dot-syncing");
-        await Promise.allSettled([
-          fto("https://piped-instances.kavin.rocks/", {}, 3000).then(async (r) => {
-            if (!r.ok) return;
-            const arr = await r.json();
-            const live = (Array.isArray(arr) ? arr : []).filter((x) => x?.api_url?.startsWith("https://")).map((x) => x.api_url.replace(/\/+$/, "")).slice(0, 14);
-            if (live.length) PIPED = [...new Set([...live, ...PIPED])];
-          }),
-          fto("https://api.invidious.io/instances.json?sort_by=type,users", {}, 3000).then(async (r) => {
-            if (!r.ok) return;
-            const arr = await r.json();
-            const live = arr.filter(([, m]) => m?.api && m?.type === "https" && m?.uri).map(([, m]) => m.uri.replace(/\/+$/, "")).slice(0, 14);
-            if (live.length) INVID = [...new Set([...live, ...INVID])];
-          })
-        ]);
+        try {
+          const r = await fto("https://api.audius.co", {}, 3500);
+          if (r.ok) {
+            const j = await r.json();
+            if (Array.isArray(j?.data) && j.data.length) {
+              AUDIUS_NODES = [...new Set([...j.data.slice(0, 6), ...AUDIUS_NODES])];
+            }
+          }
+        } catch {}
         isSyncing = false;
         $("srvSyncDot").classList.remove("dot-syncing");
         renderSrvGrid();
       }
-      setInterval(autoSyncServers, 180000);
 
       function renderSrvGrid() {
         const g = $("srvStatusGrid"), sum = $("srvActiveSummary");
         if (!g || !sum) return;
-        const modeTxt = curKind === "song" ? "שירים בכל אורך" : (curKind === "shortclip" ? "קליפים בלבד" : "סרטים וסרטונים בכל אורך");
-        sum.innerText = `מצב מסונכרן אוטומטית: ${modeTxt} • כל המאגרים פועלים ללא סינון עם מנוע מילים דומות והורדות על.`;
+        const modeTxt = curKind === "song" ? "שירים ומוזיקה" : (curKind === "shortclip" ? "קליפים קצרים" : "סרטים וסרטונים");
+        sum.innerText = `מצב פעיל: ${modeTxt} • מחובר אך ורק לשרתים רשמיים ומאושרים התואמים למדיניות גוגל וזמינים להזרמה והורדה ישירה לפלאפון.`;
         const list = [
-          { label: "Internet Archive (MP4 / WebM / MOV / MKV / MP3)", match: curKind !== "shortclip" },
-          { label: "PeerTube / SepiaSearch (MP4 ישיר)", match: curKind === "vid" },
-          { label: "Dailymotion + NASA + Wikimedia", match: curKind !== "shortclip" },
-          { label: `שרתי וידאו ושמע (${PIPED.length + INVID.length})`, match: curKind !== "shortclip" },
-          { label: "Audius + JioSaavn + Openverse + ערוצי שמע", match: curKind === "song" },
-          { label: `שרתי קליפים מהירים + ממסרים (${RELAYS.length})`, match: curKind === "shortclip" },
-          { label: "מנוע מילים דומות ואותיות סופיות (מנצפ\"ך)", match: true },
-          { label: "מאיץ הורדות מהירות על לפלאפון", match: true }
+          { label: "Internet Archive (MP4 / WebM / MP3 ציבורי רשמי)", match: true },
+          { label: "Wikimedia Commons (וידאו ושמע חופשי בכל שפה)", match: true },
+          { label: "PeerTube / SepiaSearch (רשת וידאו פתוחה MP4)", match: curKind !== "song" },
+          { label: "NASA Video & Audio Library (MP4 HD ציבורי)", match: curKind !== "song" },
+          { label: "Openverse Creative Commons (MP3 / OGG / WAV)", match: curKind === "song" },
+          { label: "Audius Open Audio Protocol (מוזיקה מלאה MP3)", match: curKind === "song" },
+          { label: "Apple iTunes Public Search API (M4V / M4A רשמי)", match: true },
+          { label: "Wikipedia Multi-Language Bridge (תרגום מונחים אוטומטי)", match: true }
         ];
         g.innerHTML = list.map((t) => `<span class="srv-badge${t.match ? " active-srv" : ""}"><span class="dot-ok"></span>${t.label}</span>`).join("");
       }
@@ -1094,154 +1080,57 @@
       }
 
       /* =========================================================
-       * 5. NETWORK HELPERS & ULTRA-FAST DOWNLOAD ENGINE
+       * 5. STATELESS AUTOCOMPLETE & HEBREW->ENGLISH BRIDGE (WIKIMEDIA API)
        * ========================================================= */
-      async function fTextFast(u, ms = 3500, extSignal = null) {
+      function jsonp(u, ms = 3200) {
+        return new Promise((res) => {
+          const cb = "_jcb_" + Date.now() + "_" + floor(random() * 99999), s = ce("script");
+          let dn = 0;
+          const cl = () => { if (!dn) { dn = 1; delete window[cb]; s.remove(); } };
+          const tm = setTimeout(() => { cl(); res(null); }, ms);
+          window[cb] = (d) => { clearTimeout(tm); cl(); res(d); };
+          s.src = u + (u.includes("?") ? "&" : "?") + "callback=" + cb;
+          s.onerror = () => { clearTimeout(tm); cl(); res(null); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function fetchSuggest(q) {
+        const t = q.trim();
+        if (!t) return [];
+        const bag = new Set();
+        const sofitT = toProperHebrewSofit(t);
+        const isHeb = /[\u0590-\u05FF]/.test(t);
+        await Promise.race([Promise.allSettled([
+          fto(`https://${isHeb ? "he" : "en"}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(sofitT)}&limit=7&format=json&origin=*`, {}, 1800).then(async (r) => {
+            if (r.ok) { const d = await r.json(); if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x))); }
+          }).catch(() => {}),
+          sofitT !== t ? fto(`https://${isHeb ? "he" : "en"}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(t)}&limit=5&format=json&origin=*`, {}, 1800).then(async (r) => {
+            if (r.ok) { const d = await r.json(); if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x))); }
+          }).catch(() => {})
+        ]), new Promise((r) => setTimeout(r, 1400))]);
+        return [...bag].slice(0, 8);
+      }
+
+      // Stateless Wikimedia Wikipedia language-links bridge so Hebrew searches ALSO find global HD MP4/MP3s if needed
+      async function resolveHebrewTopicTerms(q, signal = null) {
+        if (!/[\u0590-\u05FF]/.test(q)) return [];
         try {
-          return await Promise.any(RELAYS.slice(0, 6).map(async (rel) => {
-            const r = await fto(rel.fn(u), {}, ms, extSignal);
-            if (!r.ok) throw 0;
-            if (rel.type === "ao") {
-              const j = await r.json();
-              if (!j?.contents || j.contents.length < 25) throw 0;
-              return j.contents;
-            }
-            const t = await r.text();
-            if (!t || t.length < 25) throw 0;
-            return t;
-          }));
-        } catch { return ""; }
-      }
-
-      async function fJsonDirectOrRelay(u, ms = 5500, extSignal = null) {
-        try {
-          const r = await fto(u, {}, ms, extSignal);
-          if (r.ok) {
-            const txt = await r.text();
-            if (!isHtmlText(txt)) return JSON.parse(txt);
+          const r = await fto(`https://he.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(toProperHebrewSofit(q))}&gsrlimit=3&prop=langlinks&lllang=en&format=json&origin=*`, {}, 2500, signal);
+          if (!r.ok) return [];
+          const j = await r.json();
+          const pages = Object.values(j?.query?.pages || {});
+          const terms = [];
+          for (const p of pages) {
+            const en = p?.langlinks?.[0]?.["*"];
+            if (en) terms.push(String(en).replace(/\s*\([^)]*\)\s*$/g, "").trim());
           }
-        } catch (e) {
-          if (e?.name === "AbortError" && extSignal?.aborted) throw e;
-        }
-        for (const rel of RELAYS.slice(0, 5)) {
-          if (extSignal?.aborted) throw new DOMException("Aborted", "AbortError");
-          try {
-            const r = await fto(rel.fn(u), {}, ms, extSignal);
-            if (!r.ok) continue;
-            const raw = await r.text();
-            if (rel.type === "ao") {
-              if (isHtmlText(raw)) continue;
-              const j = JSON.parse(raw);
-              if (j?.contents && !isHtmlText(j.contents)) return JSON.parse(j.contents);
-            } else if (!isHtmlText(raw)) {
-              return JSON.parse(raw);
-            }
-          } catch (e) {
-            if (e?.name === "AbortError" && extSignal?.aborted) throw e;
-          }
-        }
-        return null;
-      }
-
-      function isHtmlBlockChunk(u8) {
-        if (!u8 || u8.length < 6) return false;
-        let head = "";
-        for (let i = 0; i < min(64, u8.length); i++) head += String.fromCharCode(u8[i]);
-        return /^\s*(?:<!doctype|<html|<head|<script|<title|\{)/i.test(head);
-      }
-
-      async function probeWinningStream(candidateUrls, timeoutMs = 3400) {
-        if (!candidateUrls.length) return null;
-        const controllers = candidateUrls.slice(0, 6).map(() => new AbortController());
-        try {
-          const winning = await Promise.any(candidateUrls.slice(0, 6).map(async (u, bIdx) => {
-            const ctrl = controllers[bIdx];
-            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-            try {
-              const r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", signal: ctrl.signal });
-              clearTimeout(timer);
-              if (!r.ok) throw 0;
-              const ct = (r.headers.get("content-type") || "").toLowerCase();
-              if (/text\/html|application\/json|text\/plain/i.test(ct)) throw 0;
-              return { r, ctrl, ct };
-            } catch (e) {
-              clearTimeout(timer);
-              throw e;
-            }
-          }));
-          controllers.forEach((c) => { if (c !== winning.ctrl) try { c.abort(); } catch {} });
-          return winning;
-        } catch {
-          controllers.forEach((c) => { try { c.abort(); } catch {} });
-          return null;
-        }
-      }
-
-      async function reliableFetchBlob100(urls, forceMime = "", onProgress = null) {
-        const rawList = [...new Set(urls.filter(Boolean))];
-        if (!rawList.length) return null;
-
-        let winning = await probeWinningStream(rawList, 3500);
-        if (!winning) {
-          const relayed = [];
-          rawList.slice(0, 2).forEach((u) => {
-            RELAYS.filter((r) => r.type === "raw").slice(0, 3).forEach((rel) => relayed.push(rel.fn(u)));
-          });
-          winning = await probeWinningStream([...new Set(relayed)], 3800);
-        }
-        if (!winning) return null;
-
-        const { r, ct } = winning;
-        const tot = +(r.headers.get("content-length") || 0);
-        const t0 = performance.now();
-        onProgress?.(8, 0, "");
-
-        if (!r.body?.getReader) {
-          const bl = await r.blob();
-          if (bl.size < 512) return null;
-          onProgress?.(100, bl.size, "");
-          return forceMime ? new Blob([bl], { type: forceMime }) : bl;
-        }
-
-        const rd = r.body.getReader();
-        const chunks = [];
-        let rec = 0, firstChecked = false;
-
-        while (true) {
-          let stallTimer;
-          const readPromise = rd.read();
-          const timeoutPromise = new Promise((_, rej) => { stallTimer = setTimeout(() => rej(new Error("stall")), 22000); });
-          let step;
-          try { step = await Promise.race([readPromise, timeoutPromise]); }
-          catch { try { rd.cancel(); } catch {} return null; }
-          finally { clearTimeout(stallTimer); }
-
-          if (step.done) break;
-          const val = step.value;
-          if (val?.byteLength) {
-            if (!firstChecked) {
-              firstChecked = true;
-              if (isHtmlBlockChunk(val)) { try { rd.cancel(); } catch {} return null; }
-            }
-            chunks.push(val);
-            rec += val.byteLength;
-            const elapsed = max(0.08, (performance.now() - t0) / 1000);
-            const mbps = ((rec * 8) / 1e6) / elapsed;
-            const pct = tot > 0
-              ? min(99, max(8, round((rec / tot) * 99)))
-              : min(96, max(12, round(96 * (1 - Math.exp(-rec / (4 * 1024 * 1024))))));
-            onProgress?.(pct, rec, mbps.toFixed(1));
-          }
-        }
-
-        if (rec < 512) return null;
-        const finalBlob = new Blob(chunks, { type: forceMime || ct || "application/octet-stream" });
-        onProgress?.(100, rec, "");
-        return finalBlob;
+          return [...new Set(terms.filter(Boolean))].slice(0, 2);
+        } catch { return []; }
       }
 
       /* =========================================================
-       * 6. FINGER-SLIDABLE TIMEFRAME BAR (הכל עד לפני 5 שנים)
+       * 6. TIMEFRAME FILTER & EXACT-FIRST SORTING
        * ========================================================= */
       const TIME_STEPS = [
         { label: "הכל", days: 0 },
@@ -1311,18 +1200,6 @@
         if (/^\d{4}$/.test(s)) return Date.parse(`${s}-01-01`) || 0;
         const p = Date.parse(s);
         if (!isNaN(p)) return p;
-        const low = s.toLowerCase();
-        const m = low.match(/(\d+)\s*(second|minute|hour|day|week|month|year|שני|דק|שע|יום|ימ|שבוע|חודש|שנ)/);
-        if (m) {
-          const n = +m[1], u = m[2], now = Date.now();
-          if (/second|שני/.test(u)) return now - n * 1e3;
-          if (/minute|דק/.test(u)) return now - n * 6e4;
-          if (/hour|שע/.test(u)) return now - n * 36e5;
-          if (/day|יום|ימ/.test(u)) return now - n * 864e5;
-          if (/week|שבוע/.test(u)) return now - n * 7 * 864e5;
-          if (/month|חודש/.test(u)) return now - n * 30 * 864e5;
-          if (/year|שנ/.test(u)) return now - n * 365 * 864e5;
-        }
         return 0;
       }
 
@@ -1335,81 +1212,35 @@
         return dt.toLocaleDateString("he-IL");
       }
 
-      function sortAllNewestAndRelevant(list) {
+      // Sort by Search Bar Relevance FIRST (exact matches always #1!), then Date
+      function sortByExactRelevance(list) {
         const cut = getTfCut();
         const pool = cut > 0 ? list.filter((x) => (x.pubTs || 0) >= cut) : list;
         return [...pool].sort((a, b) => {
-          const ta = a.pubTs || 0, tb = b.pubTs || 0;
-          if (tb !== ta) return tb - ta;
-          return (b._sc || 0) - (a._sc || 0);
+          const sa = a._sc || 0, sb = b._sc || 0;
+          if (sb !== sa) return sb - sa;
+          return (b.pubTs || 0) - (a.pubTs || 0);
         });
       }
 
       /* =========================================================
-       * 7. AUTOCOMPLETE SUGGESTIONS (With Sofit Support)
+       * 7. GOOGLE-COMPLIANT OFFICIAL MEDIA SEARCHERS
        * ========================================================= */
-      function jsonp(u, ms = 2200) {
-        return new Promise((res) => {
-          const cb = "_jcb_" + Date.now() + "_" + floor(random() * 99999), s = ce("script");
-          let dn = 0;
-          const cl = () => { if (!dn) { dn = 1; delete window[cb]; s.remove(); } };
-          const tm = setTimeout(() => { cl(); res(null); }, ms);
-          window[cb] = (d) => { clearTimeout(tm); cl(); res(d); };
-          s.src = u + (u.includes("?") ? "&" : "?") + "callback=" + cb;
-          s.onerror = () => { clearTimeout(tm); cl(); res(null); };
-          document.head.appendChild(s);
-        });
-      }
 
-      function saveQueryHistory(q) {
-        try {
-          const prev = JSON.parse(localStorage.getItem(HIST_Q_KEY) || "[]");
-          const next = [q, ...(Array.isArray(prev) ? prev.filter((x) => x !== q) : [])].slice(0, 20);
-          localStorage.setItem(HIST_Q_KEY, JSON.stringify(next));
-        } catch {}
-      }
-
-      async function fetchSuggest(q) {
-        const t = q.trim();
-        if (!t) return [];
-        const bag = new Set();
-        const sofitT = toProperHebrewSofit(t);
-        try {
-          const hist = JSON.parse(localStorage.getItem(HIST_Q_KEY) || "[]");
-          if (Array.isArray(hist)) hist.filter((x) => foldHebrewFuzzy(x).includes(foldHebrewFuzzy(t))).slice(0, 3).forEach((x) => bag.add(x));
-        } catch {}
-        await Promise.race([Promise.allSettled([
-          jsonp(`https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=iw&q=${encodeURIComponent(sofitT)}`).then((d) => {
-            if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x)));
-          }),
-          sofitT !== t ? jsonp(`https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=iw&q=${encodeURIComponent(t)}`).then((d) => {
-            if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x)));
-          }) : Promise.resolve(),
-          fto(`https://he.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(sofitT)}&limit=5&format=json&origin=*`, {}, 1500).then(async (r) => {
-            if (r.ok) { const d = await r.json(); if (Array.isArray(d?.[1])) d[1].forEach((x) => bag.add(String(x))); }
-          }).catch(() => {})
-        ]), new Promise((r) => setTimeout(r, 1200))]);
-        return [...bag].slice(0, 8);
-      }
-
-      /* =========================================================
-       * 8. UNFILTERED MULTI-SERVER REPOSITORIES (ANY LENGTH, SIMILAR WORDS, ALL FORMATS)
-       * ========================================================= */
+      // 7A. Internet Archive: Prioritize universally playable H.264 MP4 / WebM & clean MP3/M4A
       function pickArchiveMediaFiles(files, wantKind) {
         if (!Array.isArray(files)) return [];
         const badHelperRe = /(?:^|\/)(?:__ia_thumb|thumb)|_thumb\.|_spectrogram\.|\.(?:gif|xml|jpg|jpeg|png|sqlite|torrent|txt|srt|vtt|json|md5|gz|afpk|asr)$/i;
 
         if (wantKind === "song") {
           const audios = files.filter((f) =>
-            f?.name &&
-            f.private !== "true" && f.private !== true &&
-            /\.(mp3|m4a|ogg|wav|flac|aac|opus)$/i.test(f.name) &&
-            !badHelperRe.test(f.name)
+            f?.name && f.private !== "true" && f.private !== true &&
+            /\.(mp3|m4a|ogg|wav|aac|opus)$/i.test(f.name) && !badHelperRe.test(f.name)
           );
           audios.sort((a, b) => {
-            const aMp3 = /\.mp3$/i.test(a.name) ? 1 : 0;
-            const bMp3 = /\.mp3$/i.test(b.name) ? 1 : 0;
-            if (bMp3 !== aMp3) return bMp3 - aMp3;
+            const aBest = /\.(mp3|m4a)$/i.test(a.name) ? 2 : 0;
+            const bBest = /\.(mp3|m4a)$/i.test(b.name) ? 2 : 0;
+            if (bBest !== aBest) return bBest - aBest;
             const aOrig = a.source === "original" ? 1 : 0;
             const bOrig = b.source === "original" ? 1 : 0;
             if (bOrig !== aOrig) return bOrig - aOrig;
@@ -1418,43 +1249,58 @@
           return audios;
         }
 
+        // Video: ONLY browser-playable HTML5 video formats (H.264 MP4 & WebM first; M4V/MOV fallback)
         const vids = files.filter((f) =>
-          f?.name &&
-          f.private !== "true" && f.private !== true &&
-          /\.(mp4|webm|m4v|ogv|mov)$/i.test(f.name) &&
-          !badHelperRe.test(f.name)
+          f?.name && f.private !== "true" && f.private !== true &&
+          /\.(mp4|webm|m4v|mov)$/i.test(f.name) && !badHelperRe.test(f.name)
         );
-        vids.sort((a, b) => {
-          const aMp4 = /\.mp4$/i.test(a.name) ? 1 : 0;
-          const bMp4 = /\.mp4$/i.test(b.name) ? 1 : 0;
-          if (bMp4 !== aMp4) return bMp4 - aMp4;
-          const aIa = (/\.ia\.mp4$/i.test(a.name) || /h\.264\s*ia/i.test(a.format || "")) ? 1 : 0;
-          const bIa = (/\.ia\.mp4$/i.test(b.name) || /h\.264\s*ia/i.test(b.format || "")) ? 1 : 0;
-          if (aIa !== bIa) return aIa - bIa;
-          const aOrig = a.source === "original" ? 1 : 0;
-          const bOrig = b.source === "original" ? 1 : 0;
-          if (bOrig !== aOrig) return bOrig - aOrig;
-          return (Number(b.size) || 0) - (Number(a.size) || 0);
-        });
+
+        const rankVideo = (f) => {
+          const name = (f.name || "").toLowerCase();
+          const fmt = (f.format || "").toLowerCase();
+          let score = 0;
+          if (name.endsWith(".mp4")) score += 50;
+          else if (name.endsWith(".webm")) score += 35;
+          else if (name.endsWith(".m4v")) score += 20;
+          else score += 10;
+
+          // Archive.org H.264/MPEG4 derivatives are 100% browser-compatible across Android/iOS/Chrome!
+          if (fmt.includes("h.264") || fmt.includes("mpeg4")) score += 40;
+          if (fmt.includes("512kb")) score += 15; // Fast mobile streaming
+          if (f.source === "original" && name.endsWith(".mp4")) score += 10;
+          return score;
+        };
+
+        vids.sort((a, b) => rankVideo(b) - rankVideo(a) || (Number(b.size) || 0) - (Number(a.size) || 0));
         return vids;
       }
 
-      async function searchInternetArchive(queryVariants, wantKind, page = 1, signal = null, onItemReady = null) {
+      async function searchInternetArchive(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
         const mediaClause = wantKind === "song" ? "mediatype:audio" : "mediatype:movies";
         const docsMap = new Map();
 
-        await Promise.allSettled(queryVariants.map(async (q) => {
-          const qTyped = `(${q}) AND ${mediaClause} AND -access-restricted-item:true`;
-          const qGen = `(${q}) AND -access-restricted-item:true AND -mediatype:texts`;
-          const [resTyped, resGen] = await Promise.all([
-            fJsonDirectOrRelay(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(qTyped)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=downloads&sort[]=date+desc&rows=25&page=${page}&output=json`, 8500, signal).catch(() => null),
-            page === 1 ? fJsonDirectOrRelay(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(qGen)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=downloads&sort[]=date+desc&rows=15&page=${page}&output=json`, 8500, signal).catch(() => null) : Promise.resolve(null)
-          ]);
-          for (const d of (resTyped?.response?.docs || [])) if (d?.identifier) docsMap.set(d.identifier, d);
-          for (const d of (resGen?.response?.docs || [])) if (d?.identifier && !docsMap.has(d.identifier)) docsMap.set(d.identifier, d);
+        await Promise.allSettled(queryList.map(async (q) => {
+          const clean = q.trim();
+          if (!clean) return;
+          const exactQ = `title:("${clean}") AND ${mediaClause} AND -access-restricted-item:true`;
+          const typedQ = `(${clean}) AND ${mediaClause} AND -access-restricted-item:true`;
+          const broadQ = `(${clean}) AND -access-restricted-item:true AND -mediatype:texts`;
+
+          const calls = [
+            fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(typedQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=20&page=${page}&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null),
+            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(exactQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=12&page=1&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
+            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(broadQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=12&page=1&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
+          ];
+
+          const results = await Promise.all(calls);
+          for (const res of results) {
+            for (const d of (res?.response?.docs || [])) {
+              if (d?.identifier && !docsMap.has(d.identifier)) docsMap.set(d.identifier, d);
+            }
+          }
         }));
 
-        const docs = [...docsMap.values()];
+        const docs = [...docsMap.values()].slice(0, 28);
         if (!docs.length) return;
 
         const CONCURRENCY = 6;
@@ -1464,7 +1310,11 @@
           await Promise.allSettled(slice.map(async (doc) => {
             if (signal?.aborted) return;
             const id = doc.identifier;
-            const meta = await fJsonDirectOrRelay(`https://archive.org/metadata/${encodeURIComponent(id)}`, 7500, signal);
+            let meta = null;
+            try {
+              const mr = await fto(`https://archive.org/metadata/${encodeURIComponent(id)}`, {}, 7000, signal);
+              if (mr.ok) meta = await mr.json();
+            } catch { return; }
             if (!meta || signal?.aborted) return;
             if (meta?.metadata?.["access-restricted-item"] === "true") return;
 
@@ -1473,20 +1323,38 @@
 
             const fileUrls = files.map((f) => `https://archive.org/download/${encodeURIComponent(id)}/${encodeArchivePath(f.name)}`);
             const primaryFile = files[0];
+            // For MP4 download modal: put largest .mp4 first so user gets full HD MP4!
+            const dlSorted = [...files].sort((a, b) => {
+              const aMp4 = /\.mp4$/i.test(a.name) ? 1 : 0;
+              const bMp4 = /\.mp4$/i.test(b.name) ? 1 : 0;
+              if (bMp4 !== aMp4) return bMp4 - aMp4;
+              return (Number(b.size) || 0) - (Number(a.size) || 0);
+            });
+            const dlMeta = dlSorted.map((f) => ({
+              name: f.name,
+              size: Number(f.size) || 0,
+              url: `https://archive.org/download/${encodeURIComponent(id)}/${encodeArchivePath(f.name)}`
+            }));
+
             const thumbUrl = `https://archive.org/services/img/${encodeURIComponent(id)}`;
             const rawTitle = Array.isArray(doc.title) ? doc.title[0] : (doc.title || meta?.metadata?.title || id);
-            const creatorRaw = meta?.metadata?.creator;
-            const artist = Array.isArray(creatorRaw) ? creatorRaw.join(", ") : (creatorRaw || "Archive");
+            const creatorRaw = meta?.metadata?.creator || doc.creator;
+            const artist = Array.isArray(creatorRaw) ? creatorRaw.join(", ") : (creatorRaw || "Internet Archive");
             const dateVal = doc.date || meta?.metadata?.date || meta?.metadata?.publicdate || meta?.metadata?.addeddate || "";
             const pubTs = parseDateMs(dateVal);
             const durSec = Number(primaryFile.length) || 0;
             const sizeTxt = fmtSize(primaryFile.size);
 
+            if (wantKind === "shortclip" && durSec > 360) return;
+
+            const descTxt = Array.isArray(meta?.metadata?.description) ? meta.metadata.description.join(" ") : (meta?.metadata?.description || "");
+            const sc = scoreSearchMatch(rawTitle, artist, descTxt, rawUserQuery, isExpandedTopic);
+
             onItemReady?.({
-              kind: wantKind === "song" ? "song" : "vid",
+              kind: wantKind === "song" ? "song" : (wantKind === "shortclip" ? "shortclip" : "vid"),
               id: `ia_${wantKind}_${id}`,
               identifier: id,
-              source: "Archive",
+              source: "Internet Archive",
               title: String(rawTitle),
               artist: String(artist),
               thumb: thumbUrl,
@@ -1495,57 +1363,72 @@
               durText: durSec > 0 ? fmtDur(durSec) : (sizeTxt || "MP4"),
               pubTs,
               dateText: dateVal ? String(dateVal).slice(0, 10) : "",
-              fileName: primaryFile.name,
-              fileSize: Number(primaryFile.size) || 0,
-              filesMeta: files.map((f, idx) => ({ name: f.name, size: Number(f.size) || 0, url: fileUrls[idx] })),
+              fileName: dlMeta[0]?.name || primaryFile.name,
+              fileSize: dlMeta[0]?.size || Number(primaryFile.size) || 0,
+              filesMeta: dlMeta,
               streamUrl: fileUrls[0],
-              mp4Url: wantKind === "vid" ? fileUrls[0] : "",
+              mp4Url: wantKind !== "song" ? (dlMeta[0]?.url || fileUrls[0]) : "",
               mp3Url: wantKind === "song" ? fileUrls[0] : "",
               mediaPool: fileUrls,
               altUrl: fileUrls[1] || "",
-              _sc: fuzzyRelevanceScore(`${rawTitle} ${artist}`, queryVariants[0]),
-              src: `Archive • ${sizeTxt || "מלא"}`
+              _sc: sc,
+              src: `Archive • ${sizeTxt || "MP4"}`
             });
           }));
         }
       }
 
-      async function searchSepiaVideos(qVariants, page = 1, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
+      // 7B. PeerTube / SepiaSearch (Official Open Video Federation with direct MP4 files)
+      async function searchSepiaVideos(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        await Promise.allSettled(queryList.map(async (q) => {
           try {
             const start = (page - 1) * 15;
-            const u = `https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=15&sort=-publishedAt`;
-            const r = await fto(u, {}, 6000, signal);
+            const durParam = wantKind === "shortclip" ? "&durationMax=150" : "";
+            const u = `https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=15${durParam}`;
+            const r = await fto(u, {}, 6500, signal);
             if (!r.ok) return;
             const data = (await r.json())?.data || [];
             await Promise.allSettled(data.map(async (v) => {
               if (signal?.aborted) return;
               const host = v.account?.host;
               if (!host || !v.uuid) return;
-              const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 4500, signal);
+              const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 5000, signal);
               if (!vr.ok) return;
               const vd = await vr.json();
-              const mp4Files = (vd.files || []).filter((f) => f.fileUrl && /\.(mp4|webm)$/i.test(f.fileUrl)).sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
-              const hlsMp4 = (vd.streamingPlaylists?.[0]?.files || []).filter((f) => f.fileUrl && /\.(mp4|webm)$/i.test(f.fileUrl)).sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
-              const urls = [...mp4Files.map((f) => f.fileUrl), ...hlsMp4.map((f) => f.fileUrl)].filter(Boolean);
+              const directFiles = [...(vd.files || []), ...(vd.streamingPlaylists?.[0]?.files || [])]
+                .filter((f) => f.fileUrl && /\.(mp4|webm)$/i.test(f.fileUrl))
+                .sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
+
+              const mp4Only = directFiles.filter((f) => /\.mp4$/i.test(f.fileUrl));
+              const ordered = [...mp4Only, ...directFiles.filter((f) => !/\.mp4$/i.test(f.fileUrl))];
+              const urls = [...new Set(ordered.map((f) => ensureHttps(f.fileUrl)))];
               if (!urls.length) return;
-              const thumb = v.thumbnailPath ? `https://${host}${v.thumbnailPath}` : "";
+
+              const thumb = v.thumbnailPath ? `https://${host}${v.thumbnailPath}` : (v.thumbnailUrl || "");
+              const artist = v.channel?.displayName || host;
+              const sc = scoreSearchMatch(v.name || q, artist, vd.description || "", rawUserQuery, isExpandedTopic);
+
               onItemReady?.({
-                kind: "vid",
+                kind: wantKind === "shortclip" ? "shortclip" : "vid",
                 id: `pt_${v.uuid}`,
                 source: "PeerTube",
                 title: v.name || q,
-                artist: v.channel?.displayName || host,
+                artist,
                 thumb,
                 dur: Number(v.duration) || 0,
                 durText: fmtDur(v.duration),
                 pubTs: parseDateMs(v.publishedAt),
                 streamUrl: urls[0],
-                mp4Url: urls[0],
+                mp4Url: mp4Only[0]?.fileUrl ? ensureHttps(mp4Only[0].fileUrl) : urls[0],
                 altUrl: urls[1] || "",
                 mediaPool: urls,
+                filesMeta: ordered.map((f, idx) => ({
+                  name: `${(v.name || "video").slice(0, 35)}_${f.resolution?.label || (idx + 1)}.mp4`,
+                  size: Number(f.size) || 0,
+                  url: ensureHttps(f.fileUrl)
+                })),
                 fileName: `${(v.name || "video").slice(0, 40)}.mp4`,
-                _sc: fuzzyRelevanceScore(`${v.name || ""} ${v.channel?.displayName || ""}`, qVariants[0]),
+                _sc: sc,
                 src: `PeerTube • ${fmtDur(v.duration)}`
               });
             }));
@@ -1553,67 +1436,81 @@
         }));
       }
 
-      async function searchNasaVideos(qVariants, page = 1, signal = null, onItemReady = null) {
-        try {
-          const q = qVariants[0];
-          const r = await fto(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=video&page=${page}`, {}, 5000, signal);
-          if (!r.ok) return;
-          const items = (await r.json())?.collection?.items?.slice(0, 10) || [];
-          await Promise.allSettled(items.map(async (it) => {
-            if (signal?.aborted || !it.href) return;
-            const d = it.data?.[0];
-            if (!d) return;
-            const mr = await fto(it.href, {}, 4000, signal);
-            if (!mr.ok) return;
-            const files = await mr.json();
-            const mp4s = (Array.isArray(files) ? files : []).filter((u) => /\.mp4$/i.test(u));
-            if (!mp4s.length) return;
-            const thumb = it.links?.find((l) => l.render === "image")?.href || "";
-            onItemReady?.({
-              kind: "vid", id: `nasa_${d.nasa_id}`, source: "NASA",
-              title: d.title || q, artist: d.center || "NASA",
-              thumb, streamUrl: mp4s[0], mp4Url: mp4s[0], altUrl: mp4s[1] || "", mediaPool: mp4s,
-              durText: "MP4 מלא", pubTs: parseDateMs(d.date_created),
-              fileName: `${(d.title || "nasa").slice(0, 40)}.mp4`,
-              _sc: fuzzyRelevanceScore(`${d.title || ""} ${d.center || ""}`, q), src: "NASA MP4"
-            });
-          }));
-        } catch {}
-      }
-
-      async function searchWikimedia(qVariants, isV, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
+      // 7C. Wikimedia Commons (Uses videoinfo derivatives for 100% browser-playable MP4/WebM & MP3!)
+      async function searchWikimedia(queryList, wantKind, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        const isVideo = wantKind !== "song";
+        await Promise.allSettled(queryList.map(async (q) => {
           try {
-            const term = `${q} ${isV ? "filetype:video" : "filetype:audio"}`;
+            const term = `${q} ${isVideo ? "filetype:video" : "filetype:audio"}`;
             const r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srnamespace=6&srlimit=12&format=json&origin=*`, {}, 5500, signal);
             if (!r.ok) return;
             const titles = ((await r.json())?.query?.search || []).map((x) => x.title).filter(Boolean);
             if (!titles.length) return;
-            const ir = await fto(`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles.join("|"))}&prop=imageinfo&iiprop=url|timestamp|mime|size&format=json&origin=*`, {}, 5500, signal);
+
+            const ir = await fto(`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles.join("|"))}&prop=videoinfo&viprop=url|derivatives|mime|size|timestamp&format=json&origin=*`, {}, 6000, signal);
             if (!ir.ok) return;
             const pages = Object.values((await ir.json())?.query?.pages || {});
+
             for (const p of pages) {
-              const info = p.imageinfo?.[0];
+              const info = p.videoinfo?.[0];
               if (!info?.url) continue;
               const cleanT = p.title.replace(/^File:/i, "").replace(/\.[^.]+$/, "").replace(/_/g, " ");
               const ts = parseDateMs(info.timestamp);
-              if (isV && /video|webm|mp4|ogg/i.test(info.mime || info.url)) {
+              const sc = scoreSearchMatch(cleanT, "Wikimedia Commons", "", rawUserQuery, isExpandedTopic);
+
+              if (isVideo) {
+                const derivs = (info.derivatives || [])
+                  .filter((d) => d?.src && /mp4|webm/i.test(d.type || d.src))
+                  .sort((a, b) => (/mp4/i.test(b.src) ? 1 : 0) - (/mp4/i.test(a.src) ? 1 : 0) || (Number(b.height) || 0) - (Number(a.height) || 0))
+                  .map((d) => ensureHttps(d.src));
+
+                const origPlayable = /\.(mp4|webm)$/i.test(info.url) ? [ensureHttps(info.url)] : [];
+                const pool = [...new Set([...derivs, ...origPlayable])];
+                if (!pool.length) continue;
+
                 onItemReady?.({
-                  kind: "vid", id: `wm_${p.pageid}`, source: "Wikimedia",
-                  title: cleanT, artist: "Wikimedia Commons", thumb: "",
-                  streamUrl: info.url, mp4Url: info.url, mediaPool: [info.url],
-                  durText: fmtSize(info.size) || "וידאו", pubTs: ts,
+                  kind: wantKind === "shortclip" ? "shortclip" : "vid",
+                  id: `wm_${p.pageid}`,
+                  source: "Wikimedia Commons",
+                  title: cleanT,
+                  artist: "Wikimedia Commons",
+                  thumb: "",
+                  streamUrl: pool[0],
+                  mp4Url: pool[0],
+                  altUrl: pool[1] || "",
+                  mediaPool: pool,
+                  durText: fmtSize(info.size) || "וידאו",
+                  pubTs: ts,
                   fileName: `${cleanT.slice(0, 40)}.mp4`,
-                  _sc: fuzzyRelevanceScore(cleanT, qVariants[0]), src: "Wikimedia וידאו"
+                  filesMeta: pool.map((u, idx) => ({
+                    name: `${cleanT.slice(0, 32)}_${idx + 1}.${/\.webm/i.test(u) ? "webm" : "mp4"}`,
+                    size: idx === 0 ? (Number(info.size) || 0) : 0,
+                    url: u
+                  })),
+                  _sc: sc,
+                  src: "Wikimedia וידאו"
                 });
-              } else if (!isV && /audio|ogg|mp3|flac|wav|opus/i.test(info.mime || info.url)) {
+              } else if (/audio|ogg|mp3|flac|wav|opus/i.test(info.mime || info.url)) {
+                const derivs = (info.derivatives || [])
+                  .filter((d) => d?.src && /mp3|ogg|mpeg/i.test(d.type || d.src))
+                  .map((d) => ensureHttps(d.src));
+                const pool = [...new Set([...derivs, ensureHttps(info.url)])];
                 onItemReady?.({
-                  kind: "song", id: `wm_${p.pageid}`, source: "Wikimedia",
-                  title: cleanT, artist: "Wikimedia Commons", art: "",
-                  streamUrl: info.url, mp3Url: info.url, mediaPool: [info.url],
-                  ext: "mp3", dur: 0, pubTs: ts,
+                  kind: "song",
+                  id: `wm_${p.pageid}`,
+                  source: "Wikimedia Commons",
+                  title: cleanT,
+                  artist: "Wikimedia Commons",
+                  art: "",
+                  streamUrl: pool[0],
+                  mp3Url: pool[0],
+                  mediaPool: pool,
+                  ext: "mp3",
+                  dur: 0,
+                  pubTs: ts,
                   fileName: `${cleanT.slice(0, 40)}.mp3`,
-                  _sc: fuzzyRelevanceScore(cleanT, qVariants[0]), src: "Wikimedia שמע"
+                  _sc: sc,
+                  src: "Wikimedia שמע"
                 });
               }
             }
@@ -1621,85 +1518,77 @@
         }));
       }
 
-      async function searchTelegramPublic(qVariants, wantKind, signal = null, onItemReady = null) {
-        try {
-          const q = qVariants[0];
-          const html = await fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:t.me ${q}`)}`, 3200, signal);
-          if (!html) return;
-          const links = [...new Set([...html.matchAll(/https?:\/\/t\.me\/(?:s\/)?([A-Za-z0-9_]+\/\d+)/gi)].map((m) => m[1]))].slice(0, 10);
-          await Promise.allSettled(links.map(async (p) => {
-            if (signal?.aborted) return;
-            const em = await fTextFast(`https://t.me/${p}?embed=1&mode=tme`, 3000, signal);
-            if (!em) return;
-            const vidM = em.match(/<video[^>]+src="([^"]+)"/i), audM = em.match(/<audio[^>]+src="([^"]+)"/i);
-            const txt = (em.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || "").replace(/<[^>]+>/g, " ").trim();
-            const dtM = em.match(/datetime="([^"]+)"/i), ts = dtM ? parseDateMs(dtM[1]) : 0;
-            if (wantKind === "vid" && vidM?.[1]) {
-              onItemReady?.({
-                kind: "vid", id: `tg_v_${p}`, source: "Telegram",
-                title: txt.slice(0, 80) || q, artist: "ערוץ מדיה", thumb: "",
-                streamUrl: vidM[1], mp4Url: vidM[1], mediaPool: [vidM[1]],
-                durText: "MP4", pubTs: ts, fileName: `${(txt || "video").slice(0, 35)}.mp4`,
-                _sc: fuzzyRelevanceScore(txt || p, q), src: "ערוץ MP4"
-              });
-            } else if (wantKind === "song" && (audM?.[1] || vidM?.[1])) {
-              const u = audM?.[1] || vidM?.[1];
-              onItemReady?.({
-                kind: "song", id: `tg_s_${p}`, source: "Telegram",
-                title: txt.slice(0, 80) || q, artist: "ערוץ שמע", art: "",
-                streamUrl: u, mp3Url: u, mediaPool: [u], ext: "mp3", dur: 0, pubTs: ts,
-                fileName: `${(txt || "audio").slice(0, 35)}.mp3`,
-                _sc: fuzzyRelevanceScore(txt || p, q), src: "ערוץ MP3"
-              });
-            }
-          }));
-        } catch {}
-      }
-
-      async function searchAudiusSongs(qVariants, page = 1, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
+      // 7D. NASA Official Media Library (Direct HTTPS MP4 & Audio)
+      async function searchNasaMedia(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        const mediaType = wantKind === "song" ? "audio" : "video";
+        await Promise.allSettled(queryList.slice(0, 2).map(async (q) => {
           try {
-            const off = (page - 1) * 16;
-            const r = await fto(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(q)}&limit=18&offset=${off}&app_name=movyaniv`, {}, 5000, signal);
+            const r = await fto(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=${mediaType}&page=${page}`, {}, 5500, signal);
             if (!r.ok) return;
-            const arr = (await r.json())?.data || [];
-            for (const t of arr) {
-              if (!t?.id || t.is_streamable === false) continue;
-              const u = `https://api.audius.co/v1/tracks/${t.id}/stream?app_name=movyaniv`;
-              onItemReady?.({
-                kind: "song", id: `aud_${t.id}`, source: "Audius",
-                title: t.title || q, artist: t.user?.name || "Audius",
-                art: t.artwork?.["480x480"] || "", thumb: t.artwork?.["480x480"] || "",
-                streamUrl: u, mp3Url: u, mediaPool: [u],
-                ext: "mp3", dur: Number(t.duration) || 0,
-                pubTs: parseDateMs(t.release_date || t.created_at),
-                fileName: `${(t.title || "song").slice(0, 40)}.mp3`,
-                _sc: fuzzyRelevanceScore(`${t.title} ${t.user?.name || ""}`, qVariants[0]),
-                src: `Audius • ${fmtDur(t.duration)}`
-              });
-            }
+            const items = (await r.json())?.collection?.items?.slice(0, 10) || [];
+            await Promise.allSettled(items.map(async (it) => {
+              if (signal?.aborted || !it.href) return;
+              const d = it.data?.[0];
+              if (!d) return;
+              const mr = await fto(ensureHttps(it.href), {}, 4500, signal);
+              if (!mr.ok) return;
+              const files = await mr.json();
+              const matched = (Array.isArray(files) ? files : [])
+                .filter((u) => mediaType === "video" ? /\.mp4$/i.test(u) : /\.(mp3|m4a|wav)$/i.test(u))
+                .map(ensureHttps)
+                .sort((a, b) => (/~medium|~small|~preview/i.test(b) ? 1 : 0) - (/~medium|~small|~preview/i.test(a) ? 1 : 0));
+
+              if (!matched.length) return;
+              const origFirst = [...matched].sort((a, b) => (/~orig/i.test(b) ? 1 : 0) - (/~orig/i.test(a) ? 1 : 0));
+              const thumb = ensureHttps(it.links?.find((l) => l.render === "image")?.href || "");
+              const sc = scoreSearchMatch(d.title || q, d.center || "NASA", d.description || "", rawUserQuery, isExpandedTopic);
+
+              onItemReady?.(mediaType === "audio"
+                ? {
+                    kind: "song", id: `nasa_a_${d.nasa_id}`, source: "NASA",
+                    title: d.title || q, artist: d.center || "NASA",
+                    art: thumb, thumb, streamUrl: matched[0], mp3Url: matched[0], mediaPool: matched,
+                    ext: "mp3", dur: 0, pubTs: parseDateMs(d.date_created),
+                    fileName: `${(d.title || "nasa").slice(0, 40)}.mp3`,
+                    _sc: sc, src: "NASA Audio"
+                  }
+                : {
+                    kind: wantKind === "shortclip" ? "shortclip" : "vid",
+                    id: `nasa_${d.nasa_id}`, source: "NASA",
+                    title: d.title || q, artist: d.center || "NASA",
+                    thumb, streamUrl: matched[0], mp4Url: origFirst[0], altUrl: matched[1] || "", mediaPool: matched,
+                    durText: "NASA MP4", pubTs: parseDateMs(d.date_created),
+                    fileName: `${(d.title || "nasa").slice(0, 40)}.mp4`,
+                    filesMeta: origFirst.slice(0, 3).map((u, idx) => ({
+                      name: `${(d.title || "nasa").slice(0, 30)}_${idx === 0 ? "HD" : "SD"}.mp4`, size: 0, url: u
+                    })),
+                    _sc: sc, src: "NASA MP4"
+                  });
+            }));
           } catch {}
         }));
       }
 
-      async function searchOpenverseSongs(qVariants, page = 1, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
+      // 7E. Openverse Creative Commons Audio
+      async function searchOpenverseSongs(queryList, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        await Promise.allSettled(queryList.map(async (q) => {
           try {
-            const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page=${page}&page_size=15`, {}, 5000, signal);
+            const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page=${page}&page_size=15`, {}, 5500, signal);
             if (!r.ok) return;
             const arr = (await r.json())?.results || [];
             for (const x of arr) {
               if (!x.url) continue;
               const durSec = round((Number(x.duration) || 0) / 1000);
+              const u = ensureHttps(x.url);
               onItemReady?.({
                 kind: "song", id: `ov_${x.id}`, source: "Openverse",
                 title: x.title || q, artist: x.creator || x.source || "Openverse",
-                art: x.thumbnail || "", thumb: x.thumbnail || "",
-                streamUrl: x.url, mp3Url: x.url, mediaPool: [x.url],
+                art: ensureHttps(x.thumbnail || ""), thumb: ensureHttps(x.thumbnail || ""),
+                streamUrl: u, mp3Url: u, mediaPool: [u],
                 ext: (x.filetype || "mp3").toLowerCase(), dur: durSec,
                 pubTs: parseDateMs(x.created_on),
                 fileName: `${(x.title || "audio").slice(0, 40)}.mp3`,
-                _sc: fuzzyRelevanceScore(`${x.title} ${x.creator || ""}`, qVariants[0]),
+                _sc: scoreSearchMatch(x.title || q, x.creator || "", "", rawUserQuery, isExpandedTopic),
                 src: `Openverse • ${fmtDur(durSec)}`
               });
             }
@@ -1707,252 +1596,152 @@
         }));
       }
 
-      async function searchSaavnSongs(qVariants, page = 1, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
+      // 7F. Audius Open Audio Protocol
+      async function searchAudiusSongs(queryList, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        await Promise.allSettled(queryList.map(async (q) => {
           try {
-            const d = await Promise.any(SAAVN_HOSTS.map(async (host) => {
-              const j = await fJsonDirectOrRelay(`${host}/api/search/songs?query=${encodeURIComponent(q)}&page=${page}&limit=16`, 4500, signal);
-              const res = j?.data?.results || j?.results || [];
-              if (!res.length) throw 0;
-              return res;
-            }));
-            for (const x of d) {
-              const urls = (x.downloadUrl || []).map((u) => u.url || u.link).filter(Boolean).reverse();
-              if (!urls.length) continue;
-              const artist = x.artists?.primary?.[0]?.name || x.primaryArtists || "Saavn";
-              const art = x.image?.[x.image.length - 1]?.url || x.image?.[x.image.length - 1]?.link || "";
+            const off = (page - 1) * 16;
+            const node = AUDIUS_NODES[0] || "https://discoveryprovider.audius.co";
+            const r = await fto(`${node}/v1/tracks/search?query=${encodeURIComponent(q)}&limit=18&offset=${off}&app_name=movyaniv`, {}, 5500, signal);
+            if (!r.ok) return;
+            const arr = (await r.json())?.data || [];
+            for (const t of arr) {
+              if (!t?.id || t.is_streamable === false) continue;
+              const u = `${node}/v1/tracks/${t.id}/stream?app_name=movyaniv`;
+              const altU = (AUDIUS_NODES[1] ? `${AUDIUS_NODES[1]}/v1/tracks/${t.id}/stream?app_name=movyaniv` : "");
               onItemReady?.({
-                kind: "song", id: `sv_${x.id}`, source: "Saavn",
-                title: x.name || q, artist, art, thumb: art,
-                streamUrl: urls[0], mp3Url: urls[0], altUrl: urls[1] || "", mediaPool: urls,
-                ext: "mp3", dur: Number(x.duration) || 0,
-                pubTs: x.year ? Date.parse(`${x.year}-01-01`) : 0,
-                fileName: `${(x.name || "song").slice(0, 40)}.mp3`,
-                _sc: fuzzyRelevanceScore(`${x.name || ""} ${artist}`, qVariants[0]),
-                src: `Saavn 320k • ${fmtDur(x.duration)}`
+                kind: "song", id: `aud_${t.id}`, source: "Audius",
+                title: t.title || q, artist: t.user?.name || "Audius",
+                art: ensureHttps(t.artwork?.["480x480"] || ""), thumb: ensureHttps(t.artwork?.["480x480"] || ""),
+                streamUrl: u, mp3Url: u, altUrl: altU, mediaPool: [u, altU].filter(Boolean),
+                ext: "mp3", dur: Number(t.duration) || 0,
+                pubTs: parseDateMs(t.release_date || t.created_at),
+                fileName: `${(t.title || "song").slice(0, 40)}.mp3`,
+                _sc: scoreSearchMatch(t.title || q, t.user?.name || "", t.genre || "", rawUserQuery, isExpandedTopic),
+                src: `Audius • ${fmtDur(t.duration)}`
               });
             }
           } catch {}
         }));
       }
 
-      async function searchPipedRace(qVariants, wantKind, filter = "all", signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
-          try {
-            const res = await Promise.any(PIPED.slice(0, 7).map(async (host) => {
-              const d = await fJsonDirectOrRelay(`${host}/search?q=${encodeURIComponent(q)}&filter=${filter}`, 3800, signal);
-              const items = (d?.items || []).filter((x) => x.url && /watch\?v=/i.test(x.url) && !x.isLive);
-              if (!items.length) throw 0;
-              return { host, items };
-            }));
+      // 7G. Apple iTunes Official Public Search API (Hebrew + Global Songs & Music Videos M4V/MP4)
+      async function searchItunesOfficial(queryList, wantKind, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+        const entity = wantKind === "song" ? "song" : "musicVideo";
+        const countries = ["IL", "US"];
+        await Promise.allSettled(queryList.slice(0, 2).flatMap((q) => countries.map(async (country) => {
+          if (signal?.aborted) return;
+          const d = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=${entity}&country=${country}&limit=14`);
+          const arr = Array.isArray(d?.results) ? d.results : [];
+          for (const x of arr) {
+            if (!x.previewUrl) continue;
+            const u = ensureHttps(x.previewUrl);
+            const art = ensureHttps((x.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb"));
+            const title = x.trackName || x.collectionName || q;
+            const artist = x.artistName || "Apple iTunes";
+            const sc = scoreSearchMatch(title, artist, x.primaryGenreName || "", rawUserQuery, isExpandedTopic);
+            const ts = parseDateMs(x.releaseDate);
 
-            await Promise.allSettled(res.items.slice(0, 14).map(async (it) => {
-              if (signal?.aborted) return;
-              const id = (it.url.split("v=")[1] || "").split("&")[0];
-              if (!id) return;
-              let pool = [];
-              try {
-                const st = await fJsonDirectOrRelay(`${res.host}/streams/${id}`, 3500, signal);
-                if (wantKind === "song") {
-                  pool = (st?.audioStreams || []).filter((a) => a.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0)).map((a) => a.url);
-                } else {
-                  pool = (st?.videoStreams || []).filter((v) => !v.videoOnly && v.url && /mp4/i.test(v.mimeType || v.format || "mp4")).sort((a, b) => parseInt(b.quality || 0) - parseInt(a.quality || 0)).map((v) => v.url);
-                }
-              } catch {}
-              INVID.slice(0, 3).forEach((ih) => pool.push(`${ih}/latest_version?id=${id}&itag=${wantKind === "song" ? 140 : 18}&local=true`));
-              pool = [...new Set(pool.filter(Boolean))];
-              if (!pool.length) return;
-              const pubTs = parseDateMs(it.uploaded, it.uploadedDate || "");
-              onItemReady?.(wantKind === "song"
-                ? {
-                    kind: "song", id: `pp_s_${id}`, mediaId: id, source: "Music",
-                    title: it.title || q, artist: it.uploaderName || "",
-                    art: it.thumbnail || "", thumb: it.thumbnail || "",
-                    streamUrl: pool[0], mp3Url: pool[0], altUrl: pool[1] || "", mediaPool: pool,
-                    ext: "mp3", dur: Number(it.duration) || 0, pubTs,
-                    fileName: `${(it.title || "song").slice(0, 40)}.mp3`,
-                    _sc: fuzzyRelevanceScore(`${it.title || ""} ${it.uploaderName || ""}`, qVariants[0]),
-                    src: `שמע מלא • ${fmtDur(it.duration)}`
-                  }
-                : {
-                    kind: "vid", id: `pp_v_${id}`, mediaId: id, source: "Video",
-                    title: it.title || q, artist: it.uploaderName || "",
-                    thumb: it.thumbnail || "",
-                    streamUrl: pool[0], mp4Url: pool[0], altUrl: pool[1] || "", mediaPool: pool,
-                    dur: Number(it.duration) || 0, durText: fmtDur(it.duration), pubTs,
-                    fileName: `${(it.title || "video").slice(0, 40)}.mp4`,
-                    _sc: fuzzyRelevanceScore(`${it.title || ""} ${it.uploaderName || ""}`, qVariants[0]),
-                    src: `וידאו • ${fmtDur(it.duration)}`
-                  });
-            }));
-          } catch {}
-        }));
-      }
-
-      async function searchInvidiousRace(qVariants, wantKind, page = 1, signal = null, onItemReady = null) {
-        await Promise.allSettled(qVariants.map(async (q) => {
-          try {
-            const res = await Promise.any(INVID.slice(0, 6).map(async (host) => {
-              const d = await fJsonDirectOrRelay(`${host}/api/v1/search?q=${encodeURIComponent(q)}&type=video&sort_by=date&page=${page}`, 3800, signal);
-              if (!Array.isArray(d) || !d.length) throw 0;
-              return { host, items: d.filter((x) => x.videoId) };
-            }));
-            for (const x of res.items.slice(0, 14)) {
-              const id = x.videoId;
-              const pool = INVID.slice(0, 4).map((ih) => `${ih}/latest_version?id=${id}&itag=${wantKind === "song" ? 140 : 18}&local=true`);
-              const pubTs = parseDateMs(x.published, x.publishedText || "");
-              const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-              onItemReady?.(wantKind === "song"
-                ? {
-                    kind: "song", id: `iv_s_${id}`, mediaId: id, source: "Audio",
-                    title: x.title || q, artist: x.author || "", art: thumb, thumb,
-                    streamUrl: pool[0], mp3Url: pool[0], altUrl: pool[1] || "", mediaPool: pool,
-                    ext: "mp3", dur: Number(x.lengthSeconds) || 0, pubTs,
-                    fileName: `${(x.title || "song").slice(0, 40)}.mp3`,
-                    _sc: fuzzyRelevanceScore(`${x.title || ""} ${x.author || ""}`, qVariants[0]),
-                    src: `שמע מלא • ${fmtDur(x.lengthSeconds)}`
-                  }
-                : {
-                    kind: "vid", id: `iv_v_${id}`, mediaId: id, source: "Video",
-                    title: x.title || q, artist: x.author || "", thumb,
-                    streamUrl: pool[0], mp4Url: pool[0], altUrl: pool[1] || "", mediaPool: pool,
-                    dur: Number(x.lengthSeconds) || 0, durText: fmtDur(x.lengthSeconds), pubTs,
-                    fileName: `${(x.title || "video").slice(0, 40)}.mp4`,
-                    _sc: fuzzyRelevanceScore(`${x.title || ""} ${x.author || ""}`, qVariants[0]),
-                    src: `וידאו • ${fmtDur(x.lengthSeconds)}`
-                  });
+            if (wantKind === "song") {
+              onItemReady?.({
+                kind: "song", id: `it_s_${x.trackId || u}`, source: "Apple iTunes",
+                title, artist, art, thumb: art,
+                streamUrl: u, mp3Url: u, mediaPool: [u],
+                ext: "m4a", dur: round((Number(x.trackTimeMillis) || 30000) / 1000),
+                pubTs: ts, fileName: `${title.slice(0, 40)}.m4a`,
+                _sc: sc, src: "Apple תצוגה מקדימה"
+              });
+            } else {
+              onItemReady?.({
+                kind: wantKind === "shortclip" ? "shortclip" : "vid",
+                id: `it_v_${x.trackId || u}`, source: "Apple iTunes",
+                title, artist, thumb: art,
+                streamUrl: u, mp4Url: u, mediaPool: [u],
+                dur: round((Number(x.trackTimeMillis) || 30000) / 1000),
+                durText: "M4V / MP4", pubTs: ts,
+                fileName: `${title.slice(0, 40)}.mp4`,
+                _sc: sc, src: "Apple קליפ"
+              });
             }
-          } catch {}
-        }));
+          }
+        })));
       }
 
       /* =========================================================
-       * 9. TIKTOK-ONLY SEARCH (Fast streaming via SD first, HD download, zero non-TikTok mix!)
+       * 8. FAST STREAMING DOWNLOAD ENGINE (MP4 / MP3 DIRECT TO MOBILE)
        * ========================================================= */
-      function absTikWmUrl(u) {
-        if (!u) return "";
-        if (u.startsWith("http")) return u;
-        return "https://www.tikwm.com" + (u.startsWith("/") ? u : "/" + u);
+      function isHtmlBlockChunk(u8) {
+        if (!u8 || u8.length < 6) return false;
+        let head = "";
+        for (let i = 0; i < min(64, u8.length); i++) head += String.fromCharCode(u8[i]);
+        return /^\s*(?:<!doctype|<html|<head|<script|<title|\{)/i.test(head);
       }
 
-      function mapTikTokClip(v, q) {
-        if (!v) return null;
-        const sd = absTikWmUrl(v.play || "");
-        const hd = absTikWmUrl(v.hdplay || "");
-        const wm = absTikWmUrl(v.wmplay || "");
-        // Use fast SD (`play`) first for instant playback in swipe reel, keep HD for download!
-        const fastPlayUrl = sd || hd || wm;
-        if (!fastPlayUrl) return null;
-        const titleTxt = (v.title || "").trim();
-        const authorTxt = v.author?.nickname || v.author?.unique_id || "";
-        const musicTxt = v.music_info?.title || "";
-        const ts = parseDateMs(v.create_time ? Number(v.create_time) * 1000 : 0);
-        const alt = hd && hd !== fastPlayUrl ? hd : (wm && wm !== fastPlayUrl ? wm : "");
-        const dlMain = hd || sd || wm;
-        return {
-          kind: "shortclip",
-          id: "tt_" + (v.video_id || v.id || Date.now() + "_" + floor(random() * 999)),
-          title: titleTxt || authorTxt || q,
-          artist: authorTxt,
-          thumb: absTikWmUrl(v.cover || v.origin_cover || ""),
-          dur: +v.duration || 0,
-          durText: fmtDur(+v.duration || 0),
-          pubTs: ts,
-          streamUrl: fastPlayUrl,
-          mp4Url: dlMain,
-          hdUrl: hd || sd || wm,
-          sdUrl: sd || hd || wm,
-          altUrl: alt,
-          mediaPool: [fastPlayUrl, alt, dlMain].filter(Boolean),
-          filesMeta: [
-            hd ? { name: `${(titleTxt || "clip").slice(0, 32)}_HD.mp4`, size: 0, url: hd } : null,
-            sd ? { name: `${(titleTxt || "clip").slice(0, 32)}.mp4`, size: 0, url: sd } : null
-          ].filter(Boolean),
-          mp3Url: absTikWmUrl(v.music || v.music_info?.play || ""),
-          fileName: `${(titleTxt || "clip").slice(0, 40)}.mp4`,
-          isVertical: true,
-          _sc: fuzzyRelevanceScore(`${titleTxt} ${authorTxt} ${musicTxt}`, q),
-          src: fmtDur(+v.duration || 0)
-        };
-      }
-
-      async function searchTikTokOnly(qVariants, cursor = 0, signal = null) {
-        const q = qVariants[qVariants.length - 1] || qVariants[0];
-        if (!q?.trim()) return [];
-
-        const parseClipsPayload = (rawText) => {
-          if (!rawText || isHtmlText(rawText)) return null;
+      async function streamFetchMedia(urls, forceMime = "", onProgress = null, maxRamBytes = 190 * 1024 * 1024) {
+        const list = [...new Set(urls.filter(Boolean))];
+        for (const u of list) {
           try {
-            const j = JSON.parse(rawText);
-            const arr = j?.data?.videos;
-            return Array.isArray(arr) && arr.length > 0 ? arr : null;
-          } catch { return null; }
-        };
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
+            const r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!r.ok) continue;
+            const ct = (r.headers.get("content-type") || "").toLowerCase();
+            if (/text\/html|application\/json|text\/plain/i.test(ct)) continue;
+            const tot = +(r.headers.get("content-length") || 0);
 
-        // 1. Fast primary Vercel endpoint
-        if (CUSTOM_CLIPS_API) {
-          for (const qv of qVariants) {
-            try {
-              const r = await fto(`${CUSTOM_CLIPS_API}?q=${encodeURIComponent(qv)}&cursor=${encodeURIComponent(cursor)}`, {}, 5000, signal);
-              if (r.ok) {
-                const arr = parseClipsPayload(await r.text());
-                if (arr) return arr.map((v) => mapTikTokClip(v, qVariants[0])).filter(Boolean);
-              }
-            } catch (e) {
-              if (e?.name === "AbortError" && signal?.aborted) throw e;
+            // If file exceeds safe mobile RAM threshold, tell caller to hand off directly to native browser downloader
+            if (tot > maxRamBytes) {
+              try { ctrl.abort(); } catch {}
+              return { tooLargeDirectUrl: u, totalBytes: tot };
             }
-          }
-        }
 
-        // 2. Relays to TikWM (try corrected Sofit variant first, then raw)
-        for (const qv of qVariants) {
-          const qs = new URLSearchParams({ keywords: qv, count: "20", cursor: String(cursor), web: "1", hd: "1" }).toString();
-          const targetUrl = `https://www.tikwm.com/api/feed/search?${qs}`;
-
-          for (const rel of RELAYS) {
-            if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-            try {
-              const r = await fto(rel.fn(targetUrl), {}, 4500, signal);
-              if (!r.ok) continue;
-              const rawText = await r.text();
-              let innerText = rawText;
-              if (rel.type === "ao") {
-                if (isHtmlText(rawText)) continue;
-                try { innerText = JSON.parse(rawText)?.contents || ""; } catch { continue; }
-              }
-              const arr = parseClipsPayload(innerText);
-              if (arr) return arr.map((v) => mapTikTokClip(v, qVariants[0])).filter(Boolean);
-            } catch (e) {
-              if (e?.name === "AbortError" && signal?.aborted) throw e;
+            if (!r.body?.getReader) {
+              const bl = await r.blob();
+              if (bl.size < 512) continue;
+              onProgress?.(100, bl.size, "");
+              return { blob: forceMime ? new Blob([bl], { type: forceMime }) : bl };
             }
-          }
-        }
 
-        // 3. TikTok-only Web Discovery fallback (Bing/DDG site:tiktok.com/@ -> resolved via tikwm/?url=)
-        if (cursor === 0) {
-          try {
-            const [hb, hd] = await Promise.all([
-              fTextFast(`https://www.bing.com/search?q=${encodeURIComponent(`site:tiktok.com/@ ${q}`)}`, 3200, signal),
-              fTextFast(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:tiktok.com ${q}`)}`, 3200, signal)
-            ]);
-            const links = [...new Set([...(hb + "\n" + hd).matchAll(/https?:\/\/(?:www\.|vm\.|vt\.)?tiktok\.com\/@[A-Za-z0-9_.]+\/video\/\d+/gi)].map((m) => m[0]))].slice(0, 10);
-            const resolved = [];
-            await Promise.allSettled(links.map(async (u) => {
-              const d = await fJsonDirectOrRelay(`https://www.tikwm.com/api/?url=${encodeURIComponent(u)}&hd=1`, 4500, signal);
-              if (d?.data?.play || d?.data?.hdplay) {
-                const m = mapTikTokClip(d.data, qVariants[0]);
-                if (m) resolved.push(m);
+            const rd = r.body.getReader();
+            const chunks = [];
+            let rec = 0, firstChecked = false;
+            const t0 = performance.now();
+
+            while (true) {
+              const step = await rd.read();
+              if (step.done) break;
+              const val = step.value;
+              if (val?.byteLength) {
+                if (!firstChecked) {
+                  firstChecked = true;
+                  if (isHtmlBlockChunk(val)) { try { rd.cancel(); } catch {} rec = 0; break; }
+                }
+                rec += val.byteLength;
+                if (rec > maxRamBytes) {
+                  try { rd.cancel(); } catch {}
+                  return { tooLargeDirectUrl: u, totalBytes: rec };
+                }
+                chunks.push(val);
+                const elapsed = max(0.08, (performance.now() - t0) / 1000);
+                const mbps = ((rec * 8) / 1e6) / elapsed;
+                const pct = tot > 0
+                  ? min(99, max(5, round((rec / tot) * 99)))
+                  : min(96, max(10, round(96 * (1 - Math.exp(-rec / (5 * 1024 * 1024))))));
+                onProgress?.(pct, rec, mbps.toFixed(1));
               }
-            }));
-            if (resolved.length) return resolved;
+            }
+            if (rec >= 512) {
+              onProgress?.(100, rec, "");
+              return { blob: new Blob(chunks, { type: forceMime || ct || "application/octet-stream" }) };
+            }
           } catch {}
         }
-
-        return [];
+        return null;
       }
 
       /* =========================================================
-       * 10. FAVORITES (localStorage) & IN-APP FOLDERS (IndexedDB)
+       * 9. FAVORITES & IN-APP FOLDERS
        * ========================================================= */
       function loadFavorites() {
         try { const arr = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]"); return Array.isArray(arr) ? arr : []; }
@@ -2004,12 +1793,6 @@
 
       async function saveToInAppFolder(item, customFolder = null, silent = false) {
         const folderId = customFolder || (item.kind === "song" ? "ש" : "ס");
-        if (!silent) T(`שומר בתיקיית ${folderId}/ באפליקציה...`);
-        let bl = item.blob || null;
-        if (!bl) {
-          const urls = item.mediaPool?.length ? item.mediaPool : [item.mp4Url, item.mp3Url, item.streamUrl, item.altUrl].filter(Boolean);
-          bl = await reliableFetchBlob100(urls, item.kind === "song" ? "audio/mpeg" : "video/mp4");
-        }
         const id = "m_" + Date.now() + "_" + floor(random() * 999);
         await txw((s) => s.put({
           id, ts: Date.now(), folderId,
@@ -2018,19 +1801,19 @@
           artist: item.artist || "",
           identifier: item.identifier || "",
           fileName: item.fileName || "",
-          streamUrl: item.mp4Url || item.mp3Url || item.streamUrl || "",
+          streamUrl: item.streamUrl || item.mp4Url || item.mp3Url || "",
           mp4Url: item.mp4Url || item.streamUrl || "",
           mp3Url: item.mp3Url || "",
           mediaPool: item.mediaPool || [],
+          filesMeta: item.filesMeta || [],
           thumb: item.thumb || item.art || "",
           dur: item.dur || item.duration || 0,
           durText: item.durText || fmtDur(item.dur || item.duration),
-          isVertical: Boolean(item.isVertical),
           pubTs: item.pubTs || Date.now(),
-          blob: bl
+          blob: item.blob || null
         }));
         await lLb();
-        if (!silent) T(bl ? `✅ נשמר בתיקיית ${folderId}/ (אופליין)` : `✅ נשמר בתיקיית ${folderId}/`);
+        if (!silent) T(`✅ נשמר בתיקיית ${folderId}/`);
       }
 
       let pendingPermDelId = null;
@@ -2081,20 +1864,22 @@
       });
 
       /* =========================================================
-       * 11. ULTRA-FAST PHONE DOWNLOADS
+       * 10. ULTRA-FAST PHONE MP4 / MP3 DOWNLOADER
        * ========================================================= */
       const downloadsMap = new Map();
       let dlCtx = null, dlExt = "mp4", dlSelectedUrl = "", dlSelectedName = "";
 
       function cleanFileName(title, artist, ext, origFileName = "") {
-        if (origFileName && origFileName.toLowerCase().endsWith("." + ext)) {
-          return origFileName.split("/").pop().replace(/[<>:"/\\|?*]/g, "_");
+        const safeExt = ext === "mp3" ? "mp3" : "mp4";
+        if (origFileName) {
+          const base = origFileName.split("/").pop().replace(/[<>:"/\\|?*]/g, "_").replace(/\.[^.]+$/, "");
+          if (base) return `${base.slice(0, 65)}.${safeExt}`;
         }
         const c = (s) => String(s || "").replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 65);
-        if (ext === "mp3" && artist && !c(title).toLowerCase().includes(c(artist).toLowerCase())) {
+        if (safeExt === "mp3" && artist && !c(title).toLowerCase().includes(c(artist).toLowerCase())) {
           return `${c(artist)} - ${c(title)}.mp3`;
         }
-        return `${c(title) || "movie_yaniv"}.${ext}`;
+        return `${c(title) || "mov_yaniv"}.${safeExt}`;
       }
 
       function renderDownloadsList() {
@@ -2112,31 +1897,23 @@
                 <span style="color:var(--accent-2);font-weight:800;">${d.percent}%</span>
               </div>
               <div class="prog-bar"><div class="prog-fill" style="width:${d.percent}%"></div></div>
-              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);gap:8px;flex-wrap:wrap;">
                 <span>${d.statusText}</span>
-                ${d.status === "error" ? `<button type="button" class="link-btn" data-retry-dl="${d.id}">נסה שוב</button>` : ""}
+                <div style="display:flex;gap:10px;">
+                  ${d.directUrl ? `<a class="link-btn" href="${d.directUrl}" download="${d.filename}" target="_blank" rel="noopener noreferrer">הורדה ישירה ↗</a>` : ""}
+                  ${d.status === "error" ? `<button type="button" class="link-btn" data-retry-dl="${d.id}">נסה שוב</button>` : ""}
+                </div>
               </div>
             </div>`).join("")
           : `<p class="muted-p" style="margin:8px 0 0;">אין הורדות פעילות.</p>`;
       }
 
-      async function stealthSaveBlobToDevice(blob, filename, folder) {
+      async function saveBlobToPhone(blob, filename, folder) {
         if (window.AndroidBridge?.saveBase64File) {
           const rd = new FileReader();
           rd.onloadend = () => window.AndroidBridge.saveBase64File(filename, blob.type, String(rd.result).split(",")[1], folder);
           rd.readAsDataURL(blob);
           return;
-        }
-        if (typeof window.showSaveFilePicker === "function") {
-          try {
-            const handle = await window.showSaveFilePicker({ suggestedName: filename });
-            const writable = await handle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-            return;
-          } catch (e) {
-            if (e?.name === "AbortError") return;
-          }
         }
         const neutralBlob = new Blob([blob], { type: "application/octet-stream" });
         const u = URL.createObjectURL(neutralBlob), a = ce("a");
@@ -2145,13 +1922,25 @@
         setTimeout(() => URL.revokeObjectURL(u), 120000);
       }
 
+      function triggerDirectBrowserDownload(url, filename) {
+        const a = ce("a");
+        a.href = url;
+        a.download = filename;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
       function openDownloadQualityModal(item, ext) {
         dlCtx = item;
         dlExt = ext;
         const g = $("dlSizeGrid");
         g.innerHTML = "";
 
-        const fileList = Array.isArray(item.filesMeta) && item.filesMeta.length
+        const rawFiles = Array.isArray(item.filesMeta) && item.filesMeta.length
           ? item.filesMeta
           : (item.mediaPool?.length ? item.mediaPool : [ext === "mp3" ? (item.mp3Url || item.streamUrl) : (item.mp4Url || item.streamUrl)].filter(Boolean))
               .map((u, idx) => ({
@@ -2160,17 +1949,22 @@
                 url: u
               }));
 
+        // Prioritize .mp4 for video download!
+        const fileList = ext === "mp4"
+          ? [...rawFiles].sort((a, b) => (/\.mp4$/i.test(b.name || b.url) ? 1 : 0) - (/\.mp4$/i.test(a.name || a.url) ? 1 : 0))
+          : rawFiles;
+
         dlSelectedUrl = fileList[0]?.url || "";
         dlSelectedName = fileList[0]?.name || "";
 
-        $("dlOptTitle").innerText = ext === "mp3" ? "🎵 הורדת MP3 לפלאפון (תיקיית ש/)" : "⬇ הורדת MP4 לפלאפון (תיקיית ס/)";
+        $("dlOptTitle").innerText = ext === "mp3" ? "🎵 הורדת MP3 לפלאפון (תיקיית ש/)" : "⬇ הורדת MP4 מהירה לפלאפון (תיקיית ס/)";
         $("dlOptMeta").innerText = item.title || "מדיה";
 
         fileList.slice(0, 6).forEach((f, idx) => {
           const b = ce("button"); b.type = "button";
           b.className = "optPill" + (idx === 0 ? " on" : "");
-          const shortName = f.name.split("/").pop().slice(0, 22);
-          b.innerHTML = `<span>${shortName}</span><small>${fmtSize(f.size) || (idx === 0 ? "איכות מלאה מהירה" : "חלופה")}</small>`;
+          const shortName = f.name.split("/").pop().slice(0, 24);
+          b.innerHTML = `<span>${shortName}</span><small>${fmtSize(f.size) || (idx === 0 ? "MP4 מהיר לפלאפון" : "איכות חלופית")}</small>`;
           b.onclick = () => {
             dlSelectedUrl = f.url;
             dlSelectedName = f.name;
@@ -2193,61 +1987,101 @@
         const folder = ext === "mp3" ? "ש" : "ס";
         const filename = cleanFileName(item.title, item.artist, ext, chosenName || item.fileName);
         const jobId = (item.id || filename) + "_" + ext;
-        const job = { id: jobId, item, ext, chosenUrl, chosenName, folder, filename, percent: 5, status: "downloading", statusText: `מתחבר לשרת מהיר ← ${folder}/...` };
+        let urls = [chosenUrl, ...(item.mediaPool || []), item.mp4Url, item.mp3Url, item.streamUrl, item.altUrl].filter(Boolean);
+        if (ext === "mp3" && item.mp3Url) urls = [chosenUrl || item.mp3Url, ...(item.mediaPool || [])].filter(Boolean);
+        urls = [...new Set(urls)];
+
+        const job = {
+          id: jobId, item, ext, chosenUrl, chosenName, folder, filename,
+          directUrl: urls[0] || "", percent: 5, status: "downloading",
+          statusText: `מתחבר לשרת מהיר ← ${folder}/...`
+        };
         downloadsMap.set(jobId, job);
         renderDownloadsList();
-        T(`⬇ מוריד במהירות על ${ext.toUpperCase()} (${folder}/)`);
+        T(`⬇ מוריד במהירות ${ext.toUpperCase()} לפלאפון...`);
 
         try {
           if (item.blob && ((ext === "mp3" && item.kind === "song") || (ext === "mp4" && item.kind !== "song"))) {
-            await stealthSaveBlobToDevice(item.blob, filename, folder);
-            job.percent = 100; job.status = "done"; job.statusText = `✓ ירד 100% לפלאפון (${folder}/${filename})`;
+            await saveBlobToPhone(item.blob, filename, folder);
+            job.percent = 100; job.status = "done"; job.statusText = `✓ ירד 100% לפלאפון (${filename})`;
             renderDownloadsList();
             return;
           }
-
-          let urls = [chosenUrl, ...(item.mediaPool || []), item.mp4Url, item.mp3Url, item.streamUrl, item.altUrl].filter(Boolean);
-          if (ext === "mp3" && item.mp3Url) urls = [chosenUrl || item.mp3Url, ...(item.mediaPool || [])].filter(Boolean);
-          urls = [...new Set(urls)];
 
           if (window.AndroidBridge?.downloadDirectUrl && urls[0]) {
             window.AndroidBridge.downloadDirectUrl(urls[0], filename, folder);
-            job.percent = 100; job.status = "done"; job.statusText = `✓ ירד 100% לתיקיית ${folder}/`;
+            job.percent = 100; job.status = "done"; job.statusText = `✓ נשלח למנהל ההורדות של הפלאפון (${filename})`;
             renderDownloadsList();
             return;
           }
 
-          const bl = await reliableFetchBlob100(urls, ext === "mp3" ? "audio/mpeg" : "video/mp4", (pct, bytes, mbps) => {
+          // Zero-RAM Direct Disk Stream (Android Chrome / Desktop Chrome / Edge)
+          if (typeof window.showSaveFilePicker === "function" && urls[0]) {
+            try {
+              const handle = await window.showSaveFilePicker({ suggestedName: filename });
+              const res = await fetch(urls[0], { credentials: "omit", referrerPolicy: "no-referrer" });
+              if (res.ok && res.body) {
+                const tot = +(res.headers.get("content-length") || 0);
+                const writable = await handle.createWritable();
+                const reader = res.body.getReader();
+                let rec = 0;
+                const t0 = performance.now();
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  await writable.write(value);
+                  rec += value.byteLength;
+                  const elapsed = max(0.08, (performance.now() - t0) / 1000);
+                  const mbps = ((rec * 8) / 1e6) / elapsed;
+                  const pct = tot > 0 ? min(99, max(5, round((rec / tot) * 99))) : 50;
+                  job.percent = pct;
+                  job.statusText = `${pct}% (${(rec / 1048576).toFixed(1)} MB • ${mbps.toFixed(1)} Mbps) ← ישיר לפלאפון`;
+                  renderDownloadsList();
+                }
+                await writable.close();
+                job.percent = 100; job.status = "done"; job.statusText = `✓ ירד 100% לפלאפון! (${filename})`;
+                renderDownloadsList();
+                T(`✅ ירד לפלאפון: ${filename}`);
+                return;
+              }
+            } catch (e) {
+              if (e?.name === "AbortError") {
+                job.status = "error"; job.statusText = "ההורדה בוטלה על ידי המשתמש";
+                renderDownloadsList();
+                return;
+              }
+            }
+          }
+
+          // Fast streamed blob for files <= 190MB, or instant direct native handoff for huge HD movies
+          const res = await streamFetchMedia(urls, ext === "mp3" ? "audio/mpeg" : "video/mp4", (pct, bytes, mbps) => {
             job.percent = pct;
             const mb = (bytes / (1024 * 1024)).toFixed(1);
             job.statusText = `${pct}% (${mb} MB${mbps ? ` • ${mbps} Mbps` : ""}) ← ${folder}/`;
             renderDownloadsList();
           });
 
-          if (!bl) {
-            if (urls[0]) {
-              const a = ce("a");
-              a.href = urls[0];
-              a.download = filename;
-              a.rel = "no-referrer";
-              a.style.display = "none";
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              job.percent = 100; job.status = "done"; job.statusText = `✓ הופעל בהורדה ישירה מהירה (${folder}/${filename})`;
-              renderDownloadsList();
-              T(`✅ הופעלה הורדה ישירה: ${filename}`);
-              return;
-            }
-            throw new Error("הקובץ אינו זמין להורדה");
+          if (res?.blob) {
+            await saveBlobToPhone(res.blob, filename, folder);
+            job.percent = 100; job.status = "done"; job.statusText = `✓ ירד 100% לפלאפון! (${filename})`;
+            renderDownloadsList();
+            T(`✅ ירד 100%: ${filename}`);
+            return;
           }
 
-          await saveToInAppFolder({ ...item, kind: ext === "mp3" ? "song" : "vid", blob: bl }, folder, true);
-          await stealthSaveBlobToDevice(bl, filename, folder);
+          const directTarget = res?.tooLargeDirectUrl || urls[0];
+          if (directTarget) {
+            triggerDirectBrowserDownload(directTarget, filename);
+            job.percent = 100; job.status = "done";
+            job.statusText = res?.tooLargeDirectUrl
+              ? `✓ קובץ גדול — הופעל בהורדה ישירה בדפדפן (${filename})`
+              : `✓ הופעלה הורדה ישירה מהירה (${filename})`;
+            renderDownloadsList();
+            T(`✅ הופעלה הורדה ישירה: ${filename}`);
+            return;
+          }
 
-          job.percent = 100; job.status = "done"; job.statusText = `✓ הושלם 100%! (${filename})`;
-          renderDownloadsList();
-          T(`✅ ירד 100%: ${filename}`);
+          throw new Error("לא נמצא מקור זמין להורדה");
         } catch (err) {
           job.status = "error";
           job.statusText = err.message || "שגיאה בהורדה";
@@ -2265,7 +2099,7 @@
       };
 
       /* =========================================================
-       * 12. LEAK-FREE FINGER-SCRUB HELPER
+       * 11. LEAK-FREE FINGER-SCRUB HELPER (Stops Swipe Propagation!)
        * ========================================================= */
       function attachFingerScrub(trackEl, fillEl, thumbEl, getMediaDur, onSeekTo, onScrubPreview) {
         let dragging = false;
@@ -2280,6 +2114,7 @@
         };
         const move = (e) => {
           if (!dragging) return;
+          e.stopPropagation();
           const p = pctFromEvent(e);
           updateVisual(p);
           const d = getMediaDur();
@@ -2289,6 +2124,7 @@
         const end = (e) => {
           if (!dragging) return;
           dragging = false;
+          e.stopPropagation();
           window.removeEventListener("pointermove", move);
           window.removeEventListener("pointerup", end);
           window.removeEventListener("touchmove", move);
@@ -2299,6 +2135,7 @@
         };
         const start = (e) => {
           dragging = true;
+          e.stopPropagation();
           const p = pctFromEvent(e);
           updateVisual(p);
           const d = getMediaDur();
@@ -2315,19 +2152,20 @@
       }
 
       /* =========================================================
-       * 13. SONG CARD
+       * 12. SONG CARD
        * ========================================================= */
       function buildSongCard(tr, isInLib = false) {
         const card = ce("div"); card.className = "songCard";
         const dt = tr.dateText || (tr.pubTs ? fmtHebDate(tr.pubTs) : "");
         const dtHtml = dt ? `<span class="dateTag">📅 ${dt}</span>` : "";
+        const exactHtml = (tr._sc >= 2200) ? `<span class="exactBadge">🎯 התאמה מדויקת</span>` : "";
         const topRow = ce("div"); topRow.className = "songTop";
         topRow.innerHTML = `
           ${tr.thumb || tr.art ? `<img class="songArt" referrerpolicy="no-referrer" src="${tr.thumb || tr.art}" onerror="this.style.display='none'"/>` : `<div class="songArt">🎵</div>`}
           <div class="songMeta">
             <div class="songTitle ell">${tr.title}</div>
             <div class="songArtist ell">${tr.artist || "אמן"}</div>
-            <div class="songSrc"><span class="srcBadge">🎵 ${tr.src || (isInLib ? "תיקייה" : "שמע מלא")}</span>${dtHtml}</div>
+            <div class="songSrc"><span class="srcBadge">🎵 ${tr.src || (isInLib ? "תיקייה" : "שמע מלא")}</span>${exactHtml}${dtHtml}</div>
           </div>`;
 
         const favBtn = ce("button"); favBtn.type = "button";
@@ -2347,8 +2185,9 @@
         au.autoplay = false;
         au.referrerPolicy = "no-referrer";
 
-        const pool = [...new Set([...(tr.mediaPool || []), tr.mp3Url, tr.streamUrl, tr.altUrl].filter(Boolean))];
-        let loaded = 0, playedOk = 0, fbStep = 0, blobTried = 0, blobUrl = "", playSession = 0, advancing = false;
+        let blobUrl = tr.blob ? (tr._blobUrl || (tr._blobUrl = URL.createObjectURL(tr.blob))) : "";
+        const pool = [...new Set([blobUrl, ...(tr.mediaPool || []), tr.mp3Url, tr.streamUrl, tr.altUrl].filter(Boolean))];
+        let loaded = 0, playedOk = 0, fbStep = 0, playSession = 0, advancing = false;
 
         const ctrl = ce("div"); ctrl.className = "songCtrl";
         const btnsRow = ce("div"); btnsRow.className = "songBtnsRow";
@@ -2396,36 +2235,31 @@
         const initAudioSrc = () => {
           if (loaded) return;
           loaded = 1;
-          if (tr.blob) {
-            if (!blobUrl) blobUrl = URL.createObjectURL(tr.blob);
-            au.src = blobUrl;
-          } else if (pool[0]) {
-            au.src = pool[0];
-          }
+          if (pool[0]) { au.src = pool[0]; au.load(); }
         };
 
-        const tryNextMp3OrBlob = async (mySession) => {
-          if (advancing || mySession !== playSession || tr.blob) return;
+        const tryNextMp3 = async (mySession) => {
+          if (advancing || mySession !== playSession) return;
           advancing = true;
           showSongSpinner();
           while (fbStep + 1 < pool.length) {
             fbStep++;
             if (mySession !== playSession) { advancing = false; return; }
             au.src = pool[fbStep];
-            try { await au.play(); if (mySession === playSession) { playedOk = 1; showSongPause(); } else au.pause(); advancing = false; return; } catch {}
-          }
-          if (!blobTried && pool.length) {
-            blobTried = 1;
-            const bl = await reliableFetchBlob100(pool, "audio/mpeg");
-            if (bl && mySession === playSession) {
-              tr.blob = bl; blobUrl = URL.createObjectURL(bl); au.src = blobUrl;
-              try { await au.play(); playedOk = 1; showSongPause(); advancing = false; return; } catch {}
+            au.load();
+            try {
+              await au.play();
+              if (mySession === playSession) { playedOk = 1; showSongPause(); } else au.pause();
+              advancing = false;
+              return;
+            } catch (err) {
+              if (err?.name === "AbortError") { advancing = false; return; }
             }
           }
           advancing = false;
           if (mySession === playSession) {
             showSongPlay();
-            T("⚠️ לא ניתן לטעון את השמע — נסה הורדה");
+            T("⚠️ לא ניתן לנגן קובץ זה בדפדפן — נסה הורדה");
           }
         };
 
@@ -2435,8 +2269,10 @@
             const mySession = ++playSession;
             showSongSpinner();
             initAudioSrc();
-            if (!au.src) return tryNextMp3OrBlob(mySession);
-            au.play().catch(() => tryNextMp3OrBlob(mySession));
+            if (!au.src) return tryNextMp3(mySession);
+            au.play().catch((err) => {
+              if (err?.name !== "AbortError") tryNextMp3(mySession);
+            });
           } else {
             playSession++;
             au.pause();
@@ -2464,7 +2300,7 @@
             tm.innerText = `${fmtTm(au.currentTime)} / ${fmtTm(au.duration)}`;
           }
         };
-        au.onerror = () => { if (loaded && !tr.blob && !playedOk) tryNextMp3OrBlob(playSession); };
+        au.onerror = () => { if (loaded && !playedOk) tryNextMp3(playSession); };
 
         const btns = ce("div"); btns.className = "card-btns";
         const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-primary"; dlBtn.innerText = "⬇ הורד MP3";
@@ -2486,20 +2322,21 @@
       }
 
       /* =========================================================
-       * 14. PURE HTML5 VIDEO PLAYER
+       * 13. PURE HTML5 VIDEO PLAYER (PLAYS ALL BROWSER FORMATS RELIABLY)
        * ========================================================= */
       function buildInteractiveVideoBox(item, containerEl, isSwipeSlide = false, fullscreenTarget = null, rootCardEl = null) {
         const v = ce("video");
         v.controls = false;
         v.playsInline = true;
         v.setAttribute("playsinline", "");
-        v.preload = "none";
+        v.setAttribute("webkit-playsinline", "");
+        v.preload = "metadata";
         v.autoplay = false;
         v.loop = isSwipeSlide;
         v.referrerPolicy = "no-referrer";
         if (item.thumb) v.poster = item.thumb;
 
-        let blobUrl = item.blob ? URL.createObjectURL(item.blob) : "";
+        let blobUrl = item.blob ? (item._blobUrl || (item._blobUrl = URL.createObjectURL(item.blob))) : "";
         const pool = [...new Set([
           blobUrl,
           ...(item.mediaPool || []),
@@ -2522,6 +2359,9 @@
         centerOv.appendChild(playBtn);
 
         const hudBar = ce("div"); hudBar.className = "vHudBar";
+        hudBar.addEventListener("pointerdown", (e) => e.stopPropagation());
+        hudBar.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+
         const vScrubTrack = ce("div"); vScrubTrack.className = "scrubTrack";
         const vScrubBg = ce("div"); vScrubBg.className = "scrubBg";
         const vScrubFill = ce("div"); vScrubFill.className = "scrubFill";
@@ -2533,8 +2373,10 @@
         const hudLeft = ce("div"); hudLeft.className = "vHudGroup";
         const vBack10 = ce("button"); vBack10.type = "button"; vBack10.className = "vHudBtn"; vBack10.innerText = "-10";
         const vFwd10 = ce("button"); vFwd10.type = "button"; vFwd10.className = "vHudBtn"; vFwd10.innerText = "+10";
+        const muteBtn = ce("button"); muteBtn.type = "button"; muteBtn.className = "vHudBtn"; muteBtn.innerText = "🔊";
+        const spdBtn = ce("button"); spdBtn.type = "button"; spdBtn.className = "vHudBtn"; spdBtn.innerText = "1x";
         const hudTime = ce("span"); hudTime.className = "vHudTime"; hudTime.innerText = "0:00 / " + (item.dur ? fmtTm(item.dur) : "0:00");
-        hudLeft.append(vBack10, vFwd10, hudTime);
+        hudLeft.append(vBack10, vFwd10, muteBtn, spdBtn, hudTime);
 
         const fsBtn = ce("button"); fsBtn.type = "button"; fsBtn.className = "vHudBtn"; fsBtn.innerText = "⛶ מסך מלא";
         hudControls.append(hudLeft, fsBtn);
@@ -2543,8 +2385,10 @@
         const spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = `<div class="spin-ring"></div>`;
         if (item.durText && !isSwipeSlide) { const tg = ce("div"); tg.className = "vtag"; tg.innerText = item.durText; containerEl.appendChild(tg); }
 
-        let loaded = 0, playedOk = 0, fbStep = 0, blobTried = 0, playSession = 0, wantPlay = false, advancing = false;
+        let loaded = 0, playedOk = 0, fbStep = 0, playSession = 0, wantPlay = false, advancing = false;
         let autoHideTimer = null, stallWatchdog = null;
+        const speeds = [1, 1.25, 1.5, 2];
+        let spdIdx = 0;
 
         const setPlayStateUI = () => { playBtn.innerText = "▶"; playBtn.classList.remove("is-pause"); };
         const setPauseStateUI = () => { playBtn.innerText = "⏸"; playBtn.classList.add("is-pause"); };
@@ -2567,6 +2411,7 @@
               loaded = 1;
               v.preload = "auto";
               v.src = pool[0];
+              v.load();
             }
           },
           forceStop: () => {
@@ -2582,40 +2427,30 @@
         };
         activeControllers.add(playerCtrl);
 
-        const tryNextMp4File = async (mySession) => {
+        const tryNextFormatFile = async (mySession) => {
           if (advancing || mySession !== playSession) return false;
           advancing = true;
           clearTimeout(stallWatchdog);
           while (fbStep + 1 < pool.length) {
             fbStep++;
-            if (pool[fbStep] && pool[fbStep] !== v.src) {
-              v.src = pool[fbStep];
+            if (mySession !== playSession) { advancing = false; return false; }
+            const nextUrl = pool[fbStep];
+            if (nextUrl && nextUrl !== v.src) {
+              v.src = nextUrl;
+              v.load();
               if (wantPlay) {
                 try {
                   await v.play();
                   if (mySession === playSession) { setPauseStateUI(); spinOv.classList.remove("on"); hideOverlay(); }
                   advancing = false;
                   return true;
-                } catch {}
+                } catch (err) {
+                  if (err?.name === "AbortError") { advancing = false; return false; }
+                }
               } else {
                 advancing = false;
                 return true;
               }
-            }
-          }
-          if (!blobTried && pool.length && wantPlay) {
-            blobTried = 1;
-            const bl = await reliableFetchBlob100(pool, "video/mp4");
-            if (bl && mySession === playSession) {
-              item.blob = bl;
-              blobUrl = URL.createObjectURL(bl);
-              v.src = blobUrl;
-              try {
-                await v.play();
-                setPauseStateUI(); spinOv.classList.remove("on"); hideOverlay();
-                advancing = false;
-                return true;
-              } catch {}
             }
           }
           advancing = false;
@@ -2632,7 +2467,7 @@
 
           if (!loaded) {
             loaded = 1;
-            if (pool[0]) v.src = pool[0];
+            if (pool[0]) { v.src = pool[0]; v.load(); }
           }
 
           if (!v.src) {
@@ -2640,16 +2475,16 @@
             spinOv.classList.remove("on");
             setPlayStateUI();
             showOverlay();
-            T("⚠️ לא נמצא מקור תקין לסרטון זה");
+            T("⚠️ לא נמצא מקור וידאו זמין");
             return;
           }
 
           clearTimeout(stallWatchdog);
           stallWatchdog = setTimeout(() => {
-            if (mySession === playSession && wantPlay && !playedOk && v.readyState < 3) {
-              tryNextMp4File(mySession);
+            if (mySession === playSession && wantPlay && !playedOk && v.readyState < 2) {
+              tryNextFormatFile(mySession);
             }
-          }, 5500);
+          }, 9000);
 
           v.play().then(() => {
             clearTimeout(stallWatchdog);
@@ -2660,16 +2495,16 @@
             } else {
               v.pause();
             }
-          }).catch(async () => {
+          }).catch(async (err) => {
             clearTimeout(stallWatchdog);
-            if (mySession !== playSession) return;
-            const ok = await tryNextMp4File(mySession);
+            if (err?.name === "AbortError" || mySession !== playSession) return;
+            const ok = await tryNextFormatFile(mySession);
             if (!ok && mySession === playSession) {
               wantPlay = false;
               spinOv.classList.remove("on");
               setPlayStateUI();
               showOverlay();
-              T("⚠️ הסרטון אינו זמין לצפייה — נסה להוריד");
+              T("⚠️ לא ניתן לנגן פורמט זה בדפדפן — לחץ הורד MP4");
             }
           });
         };
@@ -2716,7 +2551,7 @@
             if (centerOv.classList.contains("hidden")) {
               setPauseStateUI();
               showOverlay();
-              autoHideTimer = setTimeout(() => { if (!v.paused) hideOverlay(); }, 2500);
+              autoHideTimer = setTimeout(() => { if (!v.paused) hideOverlay(); }, 2800);
             } else {
               hideOverlay();
             }
@@ -2732,6 +2567,17 @@
           const d = (v.duration && isFinite(v.duration)) ? v.duration : (item.dur || 99999);
           v.currentTime = min(d, (v.currentTime || 0) + 10);
           flashRipple(rightRipple);
+        };
+        muteBtn.onclick = (e) => {
+          e.stopPropagation();
+          v.muted = !v.muted;
+          muteBtn.innerText = v.muted ? "🔇" : "🔊";
+        };
+        spdBtn.onclick = (e) => {
+          e.stopPropagation();
+          spdIdx = (spdIdx + 1) % speeds.length;
+          v.playbackRate = speeds[spdIdx];
+          spdBtn.innerText = `${speeds[spdIdx]}x`;
         };
 
         const fsBox = fullscreenTarget || containerEl;
@@ -2768,11 +2614,12 @@
           (sec, d) => { hudTime.innerText = `${fmtTm(sec)} / ${fmtTm(d)}`; }
         );
 
-        v.onplay = () => { stopAllOtherPlayers(playerCtrl); setPauseStateUI(); hideOverlay(); if (v.readyState < 3) spinOv.classList.add("on"); };
+        v.onplay = () => { stopAllOtherPlayers(playerCtrl); setPauseStateUI(); hideOverlay(); if (v.readyState < 2) spinOv.classList.add("on"); };
         v.onwaiting = () => { if (!v.paused) spinOv.classList.add("on"); };
+        v.onloadeddata = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); };
         v.oncanplay = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); };
         v.onplaying = () => { playedOk = 1; clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPauseStateUI(); hideOverlay(); };
-        v.onpause = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPlayStateUI(); showOverlay(); };
+        v.onpause = () => { clearTimeout(stallWatchdog); spinOv.className = "vspin"; setPlayStateUI(); showOverlay(); };
         v.onended = () => { wantPlay = false; clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPlayStateUI(); showOverlay(); };
         v.ontimeupdate = () => {
           if (isVDragging()) return;
@@ -2786,13 +2633,13 @@
 
         v.onerror = async () => {
           if (!loaded || playedOk) { spinOv.classList.remove("on"); return; }
-          const recovered = await tryNextMp4File(playSession);
+          const recovered = await tryNextFormatFile(playSession);
           if (!recovered && wantPlay) {
             wantPlay = false;
             spinOv.classList.remove("on");
             setPlayStateUI();
             showOverlay();
-            T("⚠️ הסרטון אינו זמין לצפייה — נסה להוריד");
+            T("⚠️ הסרטון אינו זמין לצפייה — לחץ הורד MP4");
           }
         };
 
@@ -2804,6 +2651,7 @@
         const card = ce("div"); card.className = "vidCard";
         const dt = item.dateText || (item.pubTs ? fmtHebDate(item.pubTs) : "");
         const dtHtml = dt ? `<span class="dateTag">📅 ${dt}</span>` : "";
+        const exactHtml = (item._sc >= 2200) ? `<span class="exactBadge">🎯 התאמה מדויקת</span>` : "";
 
         const topRow = ce("div"); topRow.className = "vidTop";
         topRow.innerHTML = `
@@ -2811,7 +2659,7 @@
           <div class="songMeta">
             <div class="songTitle ell">${item.title || "סרטון"}</div>
             <div class="songArtist ell">${item.artist || item.source || "מדיה"}</div>
-            <div class="songSrc"><span class="srcBadge">🎬 ${item.src || (isInLib ? "תיקייה" : "MP4 מלא")}</span>${dtHtml}</div>
+            <div class="songSrc"><span class="srcBadge">🎬 ${item.src || (isInLib ? "תיקייה" : "MP4 מלא")}</span>${exactHtml}${dtHtml}</div>
           </div>`;
 
         const favBtn = ce("button"); favBtn.type = "button";
@@ -2830,7 +2678,7 @@
         buildInteractiveVideoBox(item, w, false, w, card);
 
         const btns = ce("div"); btns.className = "card-btns";
-        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-primary"; dlBtn.innerText = "⬇ הורד MP4";
+        const dlBtn = ce("button"); dlBtn.type = "button"; dlBtn.className = "btn-primary"; dlBtn.innerText = "⬇ הורד MP4 לפלאפון";
         dlBtn.onclick = () => openDownloadQualityModal(item, "mp4");
         btns.appendChild(dlBtn);
 
@@ -2855,7 +2703,7 @@
       }
 
       /* =========================================================
-       * 15. FULL-SCREEN TIKTOK SWIPE REEL (Auto-loads more on swipe, NO More Button!)
+       * 14. FULL-SCREEN FINGER-SWIPE CLIP REEL
        * ========================================================= */
       let swipeObserver = null, swipeUserStarted = false, swipeLoadingMore = false, swipeHasMore = true;
 
@@ -2868,14 +2716,19 @@
           loaderEl = ce("div");
           loaderEl.id = "swipeLoaderSlide";
           loaderEl.className = "swipe-loader-slide";
-          loaderEl.innerHTML = `<span class="spin-ring" style="width:24px;height:24px;border-width:3px;"></span><span>טוען עוד סרטונים...</span>`;
+          loaderEl.innerHTML = `<span class="spin-ring" style="width:24px;height:24px;border-width:3px;"></span><span>טוען עוד קליפים...</span>`;
           shell.appendChild(loaderEl);
         }
         try {
           searchSt.page++;
           const qVariants = buildQueryVariants(searchSt.q);
-          const clips = await searchTikTokOnly(qVariants, (searchSt.page - 1) * 20, activeSearchAbort?.signal);
-          const fresh = clips.filter((it) => {
+          const extraBatch = [];
+          await Promise.allSettled([
+            searchInternetArchive(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it)),
+            searchSepiaVideos(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it)),
+            searchNasaMedia(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it))
+          ]);
+          const fresh = sortByExactRelevance(extraBatch).filter((it) => {
             const k = it.streamUrl || it.id;
             if (!k || searchSt.seen.has(k)) return false;
             searchSt.seen.add(k);
@@ -2887,7 +2740,7 @@
           } else {
             searchSt.items.push(...fresh);
             renderSwipeClipReel(fresh, true);
-            $("statusLbl").innerText = `✅ ${searchSt.items.length} סרטונים • החלק למטה ולמעלה לעוד`;
+            $("statusLbl").innerText = `✅ ${searchSt.items.length} קליפים • החלק באצבע למעלה ולמטה`;
           }
         } catch {
           $("swipeLoaderSlide")?.remove();
@@ -2916,10 +2769,8 @@
               if (!ctrl) return;
               if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
                 if (swipeUserStarted) ctrl.startFastPlay();
-                // Pre-buffer next slide immediately for zero-lag swiping!
                 const nextSlide = slide.nextElementSibling;
                 if (nextSlide && nextSlide._vidCtrl) nextSlide._vidCtrl.prewarm();
-                // Auto-refresh & load more when approaching last 2 slides!
                 const slides = [...shell.querySelectorAll(".swipe-slide")];
                 const idx = slides.indexOf(slide);
                 if (idx >= slides.length - 2) triggerSwipeLoadMore();
@@ -2950,10 +2801,6 @@
           bMp4.innerHTML = `⬇<span>MP4</span>`;
           bMp4.onclick = (e) => { e.stopPropagation(); openDownloadQualityModal(item, "mp4"); };
 
-          const bMp3 = ce("button"); bMp3.type = "button"; bMp3.className = "swipe-act-btn";
-          bMp3.innerHTML = `🎵<span>MP3</span>`;
-          bMp3.onclick = (e) => { e.stopPropagation(); openDownloadQualityModal(item, "mp3"); };
-
           const bSave = ce("button"); bSave.type = "button"; bSave.className = "swipe-act-btn";
           bSave.innerHTML = `🔖<span>שמור</span>`;
           bSave.onclick = (e) => { e.stopPropagation(); saveToInAppFolder({ ...item, kind: "vid" }, "ס"); };
@@ -2974,7 +2821,7 @@
             }
           };
 
-          side.append(bMp4, bMp3, bSave, bFs);
+          side.append(bMp4, bSave, bFs);
           slide.append(badge, meta, side);
           shell.appendChild(slide);
           swipeObserver.observe(slide);
@@ -2983,7 +2830,7 @@
       }
 
       /* =========================================================
-       * 16. UNFILTERED SEARCH CONTROLLER (SIMILAR WORDS + ALL REPOSITORIES)
+       * 15. EXACT-FIRST SEARCH CONTROLLER (ZERO EXCEPTIONS, ZERO HISTORY)
        * ========================================================= */
       let curKind = "vid", searchSeq = 0;
       let activeSearchAbort = null;
@@ -2994,9 +2841,8 @@
 
       function syncModeButtons(kind) {
         document.querySelectorAll(".mode-chip").forEach((x) => x.classList.toggle("active", x.dataset.kind === kind));
-        $("moreBtn").style.display = kind === "shortclip" ? "none" : $("moreBtn").style.display;
+        if (kind === "shortclip") $("moreBtn").style.display = "none";
         renderSrvGrid();
-        autoSyncServers();
       }
 
       function switchTab(tab, push = true, scrollTop = true) {
@@ -3086,7 +2932,7 @@
       });
       searchIn.addEventListener("blur", () => setTimeout(() => acDrop.classList.remove("open"), 180));
 
-      function scheduleSearch(rawInput, append = false, delayMs = 200) {
+      function scheduleSearch(rawInput, append = false, delayMs = 180) {
         clearTimeout(searchDebounceTimer);
         if (delayMs <= 0) runExactSearch(rawInput, append);
         else searchDebounceTimer = setTimeout(() => runExactSearch(rawInput, append), delayMs);
@@ -3121,16 +2967,35 @@
           } else {
             $("resultsBox").innerHTML = "";
             $("moreBtn").style.display = "none";
-            $("statusLbl").innerText = curKind === "shortclip" ? "הקלד מילת חיפוש למעלה ולחץ חפש" : "";
+            $("statusLbl").innerText = "";
           }
         });
       });
+
+      function runKindTasks(qList, wantKind, page, signal, rawQuery, isExpanded, onItem) {
+        if (wantKind === "song") {
+          return [
+            searchInternetArchive(qList, "song", page, signal, rawQuery, isExpanded, onItem),
+            searchAudiusSongs(qList, page, signal, rawQuery, isExpanded, onItem),
+            searchOpenverseSongs(qList, page, signal, rawQuery, isExpanded, onItem),
+            searchWikimedia(qList, "song", signal, rawQuery, isExpanded, onItem),
+            searchNasaMedia(qList, "song", page, signal, rawQuery, isExpanded, onItem),
+            page === 1 ? searchItunesOfficial(qList, "song", signal, rawQuery, isExpanded, onItem) : Promise.resolve()
+          ];
+        }
+        return [
+          searchInternetArchive(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
+          searchSepiaVideos(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
+          searchWikimedia(qList, wantKind, signal, rawQuery, isExpanded, onItem),
+          searchNasaMedia(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
+          page === 1 ? searchItunesOfficial(qList, wantKind, signal, rawQuery, isExpanded, onItem) : Promise.resolve()
+        ];
+      }
 
       async function runExactSearch(rawInput, append = false) {
         const raw = rawInput.trim();
         if (!raw) return T("הקלד מה ברצונך לחפש");
 
-        saveQueryHistory(raw);
         if (activeSearchAbort) activeSearchAbort.abort();
         activeSearchAbort = new AbortController();
         const mySignal = activeSearchAbort.signal;
@@ -3145,8 +3010,8 @@
 
         if (!append) {
           searchSt = { q: raw, page: 1, seen: new Set(), items: [] };
-          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div></div>`;
-          st.innerText = `מחפש "${raw}" מכל המאגרים...`;
+          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מחפש בדיוק לפי "${raw}"...</span></div>`;
+          st.innerText = `מחפש "${raw}" בכל השרתים המאושרים...`;
           moreBtn.style.display = "none";
         } else {
           searchSt.page++;
@@ -3157,88 +3022,67 @@
         const q = searchSt.q;
         const qVariants = buildQueryVariants(q);
         const page = searchSt.page;
+        let renderScheduled = false;
 
         try {
-          if (isClipMode) {
-            // TikTok-only mode: NO "More" button, swipe refreshes & loads more automatically!
-            moreBtn.style.display = "none";
-            const clips = await searchTikTokOnly(qVariants, 0, mySignal);
+          const addedInPage = [];
+          const flushRender = () => {
             if (seq !== searchSeq) return;
-            const fresh = clips.filter((it) => {
-              const k = it.streamUrl || it.id;
-              if (!k || searchSt.seen.has(k)) return false;
-              searchSt.seen.add(k);
-              return true;
-            });
-            const sortedFresh = sortAllNewestAndRelevant(fresh);
-            searchSt.items = sortedFresh;
-
-            if (!searchSt.items.length) {
-              box.innerHTML = "";
-              st.innerText = `לא נמצאו קליפים עבור "${q}"`;
-              const emptyCard = ce("div"); emptyCard.className = "panel-card";
-              emptyCard.innerHTML = `<strong>לא נמצאו סרטונים עבור "${q}"</strong><p class="muted-p">נסה מילה דומה או לחץ נסה שוב.</p>`;
-              const retryBtn = ce("button"); retryBtn.type = "button"; retryBtn.className = "btn-primary"; retryBtn.innerText = "🔄 נסה שוב";
-              retryBtn.onclick = () => scheduleSearch(q, false, 0);
-              emptyCard.appendChild(retryBtn);
-              box.appendChild(emptyCard);
+            renderScheduled = false;
+            if (isClipMode) {
+              const sorted = sortByExactRelevance(searchSt.items);
+              searchSt.items = sorted;
+              if (sorted.length) {
+                renderSwipeClipReel(sorted, false);
+                st.innerText = `✅ ${sorted.length} קליפים עבור "${q}" • החלק באצבע ↑↓`;
+              }
+              moreBtn.style.display = "none";
               return;
             }
-            renderSwipeClipReel(searchSt.items, false);
-            st.innerText = `✅ ${searchSt.items.length} סרטונים • החלק עם האצבע לסרטונים נוספים`;
-            moreBtn.style.display = "none";
-            return;
-          }
-
-          // Unfiltered Video & Song search across ALL repositories (includes similar/Sofit words, any length!)
-          const addedInPage = [];
-          const renderItemLive = (item) => {
-            if (seq !== searchSeq) return;
-            const cut = getTfCut();
-            if (cut > 0 && (item.pubTs || 0) < cut) return;
-            const k = (item.identifier || item.mediaId || item.streamUrl || item.id || "").toLowerCase();
-            if (!k || searchSt.seen.has(k)) return;
-            searchSt.seen.add(k);
-            addedInPage.push(item);
-
-            if (!append) {
-              if (searchSt.items.length === 0) box.innerHTML = "";
-              searchSt.items.push(item);
-              searchSt.items = sortAllNewestAndRelevant(searchSt.items);
-              box.innerHTML = "";
-              searchSt.items.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
-            } else {
-              searchSt.items.push(item);
-              box.appendChild(curKind === "song" ? buildSongCard(item, false) : buildVidCard(item, false));
-            }
-            st.innerText = `נמצאו ${searchSt.items.length} תוצאות (${TIME_STEPS[curTimeStepIdx].label})`;
+            searchSt.items = sortByExactRelevance(searchSt.items);
+            box.innerHTML = "";
+            searchSt.items.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
+            st.innerText = `נמצאו ${searchSt.items.length} תוצאות מדויקות עבור "${q}" (${TIME_STEPS[curTimeStepIdx].label})`;
             moreBtn.style.display = "block";
           };
 
-          const tasks = curKind === "song"
-            ? [
-                searchInternetArchive(qVariants, "song", page, mySignal, renderItemLive),
-                searchPipedRace(qVariants, "song", "music_songs", mySignal, renderItemLive),
-                searchPipedRace(qVariants, "song", "all", mySignal, renderItemLive),
-                searchInvidiousRace(qVariants, "song", page, mySignal, renderItemLive),
-                searchAudiusSongs(qVariants, page, mySignal, renderItemLive),
-                searchSaavnSongs(qVariants, page, mySignal, renderItemLive),
-                searchOpenverseSongs(qVariants, page, mySignal, renderItemLive),
-                page === 1 ? searchWikimedia(qVariants, false, mySignal, renderItemLive) : Promise.resolve(),
-                page === 1 ? searchTelegramPublic(qVariants, "song", mySignal, renderItemLive) : Promise.resolve()
-              ]
-            : [
-                searchInternetArchive(qVariants, "vid", page, mySignal, renderItemLive),
-                searchSepiaVideos(qVariants, page, mySignal, renderItemLive),
-                searchPipedRace(qVariants, "vid", "all", mySignal, renderItemLive),
-                searchInvidiousRace(qVariants, "vid", page, mySignal, renderItemLive),
-                searchNasaVideos(qVariants, page, mySignal, renderItemLive),
-                page === 1 ? searchWikimedia(qVariants, true, mySignal, renderItemLive) : Promise.resolve(),
-                page === 1 ? searchTelegramPublic(qVariants, "vid", mySignal, renderItemLive) : Promise.resolve()
-              ];
+          const collectItem = (item) => {
+            if (seq !== searchSeq) return;
+            const cut = getTfCut();
+            if (cut > 0 && (item.pubTs || 0) < cut) return;
+            const k = (item.identifier || item.streamUrl || item.id || "").toLowerCase();
+            if (!k || searchSt.seen.has(k)) return;
+            searchSt.seen.add(k);
+            addedInPage.push(item);
+            searchSt.items.push(item);
+            if (!renderScheduled && !isClipMode) {
+              renderScheduled = true;
+              setTimeout(flushRender, 140);
+            }
+          };
 
-          await Promise.allSettled(tasks);
+          // Stage 1: Exact Search-Bar Query & Hebrew Sofit/Prefix Variants
+          await Promise.allSettled(runKindTasks(qVariants, curKind, page, mySignal, q, false, collectItem));
           if (seq !== searchSeq) return;
+
+          // Stage 2: Guarantee ZERO empty results for Hebrew or global terms using Wikipedia Language-Links + Word Expansion
+          if (!append && searchSt.items.length < 4) {
+            const bridgeTerms = await resolveHebrewTopicTerms(q, mySignal);
+            const splitWords = q.split(/\s+/).filter((w) => w.length >= 2);
+            const expandedList = [...new Set([...bridgeTerms, ...(splitWords.length > 1 ? splitWords : [])])];
+            if (expandedList.length && seq === searchSeq) {
+              await Promise.allSettled(runKindTasks(expandedList, curKind, 1, mySignal, q, true, collectItem));
+            }
+          }
+
+          // Stage 3: Prefix trim fallback if user typed an unusual / partial word so something relevant ALWAYS loads
+          if (!append && searchSt.items.length === 0 && q.length >= 3) {
+            const shortTerm = q.slice(0, max(2, q.length - 1));
+            await Promise.allSettled(runKindTasks([shortTerm], curKind, 1, mySignal, q, true, collectItem));
+          }
+
+          if (seq !== searchSeq) return;
+          flushRender();
 
           moreBtn.disabled = 0;
           moreBtn.innerText = "➕ טען עוד תוצאות";
@@ -3247,13 +3091,20 @@
             box.innerHTML = "";
             moreBtn.style.display = "none";
             st.innerText = `לא נמצאו תוצאות עבור "${q}"`;
+            const emptyCard = ce("div"); emptyCard.className = "panel-card";
+            emptyCard.innerHTML = `<strong>לא נמצאו תוצאות עבור "${q}" בטווח הזמן הנבחר</strong><p class="muted-p">נסה להזיז את סליידר הזמן ל-"הכל" או לבדוק את החיבור לאינטרנט.</p>`;
+            const retryBtn = ce("button"); retryBtn.type = "button"; retryBtn.className = "btn-primary"; retryBtn.innerText = "🔄 חפש בכל הזמנים";
+            retryBtn.onclick = () => { setTimeStep(0, false); scheduleSearch(q, false, 0); };
+            emptyCard.appendChild(retryBtn);
+            box.appendChild(emptyCard);
             return;
           }
-          if (append && !addedInPage.length) {
-            T("אין תוצאות נוספות");
+
+          if (append && !addedInPage.length) T("אין תוצאות נוספות");
+          if (!isClipMode) {
+            st.innerText = `✅ ${searchSt.items.length} תוצאות מדויקות עבור "${q}" • ${TIME_STEPS[curTimeStepIdx].label}`;
+            moreBtn.style.display = "block";
           }
-          st.innerText = `✅ ${searchSt.items.length} תוצאות • ${TIME_STEPS[curTimeStepIdx].label} (מהחדש לישן)`;
-          moreBtn.style.display = "block";
         } catch (err) {
           if (err?.name === "AbortError") return;
           moreBtn.disabled = 0;
@@ -3274,8 +3125,12 @@
         renderDownloadsList();
         setTimeStep(0, false);
         syncModeButtons(curKind);
+        autoSyncServers();
       })();
     })();
   </script>
 </body>
 </html>
+
+
+`) נמחק אוטומטית מהדפדפן בעת הטעינה, ושום מילת חיפוש אינה נשמרת ב-`localStorage`, ב-`IndexedDB` או בזיכרון. ההשלמה האוטומטית פועלת בזמן אמת בלבד מול ויקיפדיה ללא שמירת נתונים.
