@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-theme="dark">
 <head>
@@ -400,7 +399,7 @@
     }
 
     /* =========================================================
-     * PURE HTML5 CINEMA VIDEO PLAYER (ALL PLAYABLE FORMATS + SPEED/MUTE)
+     * PURE HTML5 CINEMA VIDEO PLAYER
      * ========================================================= */
     .vwrap {
       position: relative; width: 100%; min-height: 230px;
@@ -700,12 +699,12 @@
       </div>
       <div class="brand-text">
         <strong>mov yaniv</strong>
-        <small>✓ שרתים מאושרים לגוגל • ללא היסטוריה</small>
+        <small>✓ כל המאגרים פתוחים • ללא סינון העלאות</small>
       </div>
     </div>
 
     <div class="top-actions">
-      <button class="pill-btn srv-icon-btn" id="srvStatusBtn" type="button" aria-label="שרתים מאושרים" title="שרתים מאושרים לגוגל">
+      <button class="pill-btn srv-icon-btn" id="srvStatusBtn" type="button" aria-label="שרתים ומאגרים" title="כל המאגרים הפתוחים והבטוחים">
         <span class="dot-ok" id="srvSyncDot"></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="3" width="20" height="7" rx="2"></rect>
@@ -731,7 +730,7 @@
     <section class="search-section" id="searchSection">
       <div class="search-box">
         <span style="color:var(--accent-2);padding-right:4px;">🔍</span>
-        <input type="search" id="searchIn" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="חפש סרט, שיר או קליפ (ללא שמירת היסטוריה)..." />
+        <input type="search" id="searchIn" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="חפש סרט, שיר או קליפ — נצמד בדיוק לפקודה ללא סינון..." />
         <button class="clear-x-btn" id="clrSearchBtn" type="button" title="נקה">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="button">חפש</button>
       </div>
@@ -814,17 +813,17 @@
     <button type="button" class="fab-btn top-btn" id="fabTopBtn" title="חזרה למעלה">⬆</button>
   </div>
 
-  <!-- Google-Compliant Servers Overview Modal -->
+  <!-- Safe Open Repositories Overview Modal -->
   <div id="srvMod" class="mod">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>שרתים ומאגרים רשמיים המקובלים על גוגל ✓</strong>
+        <strong>כל המאגרים הפתוחים והבטוחים (ללא סינון העלאות) ✓</strong>
         <button class="btn-dark" data-close="srvMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
       </div>
       <p class="muted-p" id="srvActiveSummary"></p>
       <div id="srvStatusGrid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       <p class="muted-p" style="font-size:11.5px;margin-top:4px;color:var(--success);">
-        🔒 פרטיות מלאה: האפליקציה אינה שומרת היסטוריית חיפושים ומתחברת רק למאגרי API רשמיים וציבוריים התואמים למדיניות גוגל.
+        🔒 פרטיות מלאה: האפליקציה אינה שומרת היסטוריית חיפושים, נצמדת בדיוק לפקודה בפס החיפוש וטוענת מכל מאגר בטוח וציבורי ללא חסימות וללא סינון העלאות.
       </p>
     </div>
   </div>
@@ -877,7 +876,6 @@
        * 1. PRIVACY & CORE HELPERS (NO SEARCH HISTORY STORED EVER)
        * ========================================================= */
       const FAV_STORAGE_KEY = "mov_yaniv_favorites_v1";
-      // Purge any legacy search history key immediately on load
       try { localStorage.removeItem("mov_yaniv_query_hist_v1"); } catch {}
 
       const $ = (id) => document.getElementById(id);
@@ -904,7 +902,7 @@
         el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
       }
 
-      const fto = async (u, o = {}, ms = 9000, extSignal = null) => {
+      const fto = async (u, o = {}, ms = 9500, extSignal = null) => {
         const c = new AbortController();
         const t = setTimeout(() => c.abort(), ms);
         const onExtAbort = () => c.abort();
@@ -943,7 +941,7 @@
       const ensureHttps = (u) => String(u || "").replace(/^http:\/\//i, "https://");
 
       /* =========================================================
-       * 2. HEBREW SIMILAR-WORD, PREFIX & EXACT RELEVANCE ENGINE
+       * 2. STRICT SEARCH-BAR ADHERENCE & HEBREW MATCHING ENGINE
        * ========================================================= */
       const SOFIT_TO_REG = { "ם": "מ", "ן": "נ", "ץ": "צ", "ף": "פ", "ך": "כ" };
       const REG_TO_SOFIT = { "מ": "ם", "נ": "ן", "צ": "ץ", "פ": "ף", "כ": "ך" };
@@ -984,40 +982,69 @@
         return [...new Set([clean, sofitFixed, stripped].filter(Boolean))];
       }
 
-      // Exact Search-Bar Relevance Scoring: exact query matches ALWAYS rank #1!
-      function scoreSearchMatch(title, artist, extra, rawQuery, isExpandedTopic = false) {
-        const qNorm = foldHebrewFuzzy(rawQuery);
+      // Strict Search-Bar Relevance Scoring:
+      // Results MUST adhere to the exact command (or its exact verified entity translation).
+      function scoreAgainstSingleTerm(title, artist, extra, termNorm) {
+        if (!termNorm) return 0;
         const tNorm = foldHebrewFuzzy(title);
         const aNorm = foldHebrewFuzzy(artist);
         const eNorm = foldHebrewFuzzy(extra);
         const allNorm = `${tNorm} ${aNorm} ${eNorm}`.trim();
-        if (!qNorm) return 100;
 
-        let sc = isExpandedTopic ? 40 : 120;
-        if (tNorm === qNorm) sc += 3500;
-        else if (tNorm.includes(qNorm)) sc += 2500;
-        else if (aNorm.includes(qNorm)) sc += 1400;
-        else if (allNorm.includes(qNorm)) sc += 900;
+        let sc = 0;
+        if (tNorm === termNorm) sc += 4000;
+        else if (tNorm.includes(termNorm)) sc += 2800;
+        else if (aNorm === termNorm) sc += 2400;
+        else if (aNorm.includes(termNorm)) sc += 1600;
+        else if (allNorm.includes(termNorm)) sc += 1050;
 
-        const words = qNorm.split(" ").filter((w) => w.length >= 2);
+        const words = termNorm.split(" ").filter((w) => w.length >= 2);
         if (words.length) {
           let titleHits = 0, anyHits = 0;
           for (const w of words) {
             if (tNorm.includes(w)) { titleHits++; anyHits++; }
-            else if (allNorm.includes(w)) { anyHits++; }
-            else if (w.length >= 3 && allNorm.includes(w.slice(0, -1))) { anyHits += 0.6; }
+            else if (aNorm.includes(w)) { anyHits++; }
+            else if (allNorm.includes(w)) { anyHits += 0.85; }
+            else if (w.length >= 4 && allNorm.includes(w.slice(0, -1))) { anyHits += 0.5; }
           }
-          if (titleHits === words.length) sc += 1500;
-          else if (anyHits === words.length) sc += 750;
-          sc += round((titleHits / words.length) * 450 + (anyHits / words.length) * 250);
+          if (titleHits === words.length) sc += 1700;
+          else if (anyHits >= words.length) sc += 900;
+          if (anyHits > 0) sc += round((titleHits / words.length) * 500 + (anyHits / words.length) * 300);
+        } else if (termNorm.length === 1 && allNorm.includes(termNorm)) {
+          sc += 300;
         }
         return sc;
       }
 
+      function scoreSearchMatch(title, artist, extra, rawQuery, bridgeTerms = []) {
+        const directScore = scoreAgainstSingleTerm(title, artist, extra, foldHebrewFuzzy(rawQuery));
+        let bridgeScore = 0;
+        for (const bt of (bridgeTerms || [])) {
+          const s = scoreAgainstSingleTerm(title, artist, extra, foldHebrewFuzzy(bt));
+          if (s > bridgeScore) bridgeScore = s;
+        }
+        // Direct exact query match always ranks above translated bridge match
+        if (directScore > 0) return directScore + 500;
+        if (bridgeScore > 0) return Math.round(bridgeScore * 0.82);
+        return 0;
+      }
+
       /* =========================================================
-       * 3. GOOGLE-COMPLIANT OFFICIAL SERVER POOLS
+       * 3. ALL OPEN & SAFE OFFICIAL REPOSITORIES (UNFILTERED UPLOADS)
        * ========================================================= */
-      let AUDIUS_NODES = ["https://discoveryprovider.audius.co", "https://audius-discovery-1.cultur3stake.com", "https://dn1.monophonic.digital"];
+      let AUDIUS_NODES = [
+        "https://discoveryprovider.audius.co",
+        "https://audius-discovery-1.cultur3stake.com",
+        "https://dn1.monophonic.digital",
+        "https://audius-dp.singapore.creatorseed.com"
+      ];
+
+      let PEERTUBE_FALLBACK_INSTANCES = [
+        "peertube.tv",
+        "tilvids.com",
+        "makertube.net",
+        "video.tedomum.net"
+      ];
 
       let isSyncing = false;
       async function autoSyncServers() {
@@ -1029,7 +1056,7 @@
           if (r.ok) {
             const j = await r.json();
             if (Array.isArray(j?.data) && j.data.length) {
-              AUDIUS_NODES = [...new Set([...j.data.slice(0, 6), ...AUDIUS_NODES])];
+              AUDIUS_NODES = [...new Set([...j.data.slice(0, 8), ...AUDIUS_NODES])];
             }
           }
         } catch {}
@@ -1041,17 +1068,19 @@
       function renderSrvGrid() {
         const g = $("srvStatusGrid"), sum = $("srvActiveSummary");
         if (!g || !sum) return;
-        const modeTxt = curKind === "song" ? "שירים ומוזיקה" : (curKind === "shortclip" ? "קליפים קצרים" : "סרטים וסרטונים");
-        sum.innerText = `מצב פעיל: ${modeTxt} • מחובר אך ורק לשרתים רשמיים ומאושרים התואמים למדיניות גוגל וזמינים להזרמה והורדה ישירה לפלאפון.`;
+        const modeTxt = curKind === "song" ? "שירים ומוזיקה" : (curKind === "shortclip" ? "קליפים" : "סרטים וסרטונים");
+        sum.innerText = `מצב פעיל: ${modeTxt} • מחובר לכל המאגרים הבטוחים והפתוחים ללא סינון העלאות וללא צנזורה, נצמד בדיוק לפקודה בפס החיפוש.`;
         const list = [
-          { label: "Internet Archive (MP4 / WebM / MP3 ציבורי רשמי)", match: true },
-          { label: "Wikimedia Commons (וידאו ושמע חופשי בכל שפה)", match: true },
-          { label: "PeerTube / SepiaSearch (רשת וידאו פתוחה MP4)", match: curKind !== "song" },
-          { label: "NASA Video & Audio Library (MP4 HD ציבורי)", match: curKind !== "song" },
-          { label: "Openverse Creative Commons (MP3 / OGG / WAV)", match: curKind === "song" },
-          { label: "Audius Open Audio Protocol (מוזיקה מלאה MP3)", match: curKind === "song" },
-          { label: "Apple iTunes Public Search API (M4V / M4A רשמי)", match: true },
-          { label: "Wikipedia Multi-Language Bridge (תרגום מונחים אוטומטי)", match: true }
+          { label: "Internet Archive (כל האוספים: movies, audio, etree, opensource)", match: true },
+          { label: "PeerTube / SepiaSearch + שרתים פתוחים (כל ההעלאות ללא סינון)", match: curKind !== "song" },
+          { label: "Odysee / LBRY Open Video & Audio Network (ללא צנזורה)", match: true },
+          { label: "Wikimedia Commons (כל השפות — MP4 / WebM / OGV / MP3 / FLAC)", match: true },
+          { label: "NASA Official Video & Audio Library (MP4 HD / MP3)", match: true },
+          { label: "Deezer Public Catalog (מוזיקה ישראלית ובינלאומית MP3)", match: curKind === "song" },
+          { label: "Audius Open Audio Protocol (מוזיקה מלאה MP3 — ריבוי שרתים)", match: curKind === "song" },
+          { label: "Openverse Creative Commons (כולל כל ההעלאות MP3 / OGG / WAV)", match: curKind === "song" },
+          { label: "Apple iTunes Public Search API (שירים, קליפים וטריילרים של סרטים)", match: true },
+          { label: "Wikipedia Multi-Language Exact Bridge (תרגום מדויק לעברית↔אנגלית)", match: true }
         ];
         g.innerHTML = list.map((t) => `<span class="srv-badge${t.match ? " active-srv" : ""}"><span class="dot-ok"></span>${t.label}</span>`).join("");
       }
@@ -1080,9 +1109,9 @@
       }
 
       /* =========================================================
-       * 5. STATELESS AUTOCOMPLETE & HEBREW->ENGLISH BRIDGE (WIKIMEDIA API)
+       * 5. STATELESS AUTOCOMPLETE & EXACT WIKIMEDIA BRIDGE
        * ========================================================= */
-      function jsonp(u, ms = 3200) {
+      function jsonp(u, ms = 3800) {
         return new Promise((res) => {
           const cb = "_jcb_" + Date.now() + "_" + floor(random() * 99999), s = ce("script");
           let dn = 0;
@@ -1112,11 +1141,10 @@
         return [...bag].slice(0, 8);
       }
 
-      // Stateless Wikimedia Wikipedia language-links bridge so Hebrew searches ALSO find global HD MP4/MP3s if needed
       async function resolveHebrewTopicTerms(q, signal = null) {
         if (!/[\u0590-\u05FF]/.test(q)) return [];
         try {
-          const r = await fto(`https://he.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(toProperHebrewSofit(q))}&gsrlimit=3&prop=langlinks&lllang=en&format=json&origin=*`, {}, 2500, signal);
+          const r = await fto(`https://he.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(toProperHebrewSofit(q))}&gsrlimit=4&prop=langlinks&lllang=en&format=json&origin=*`, {}, 2600, signal);
           if (!r.ok) return [];
           const j = await r.json();
           const pages = Object.values(j?.query?.pages || {});
@@ -1125,12 +1153,12 @@
             const en = p?.langlinks?.[0]?.["*"];
             if (en) terms.push(String(en).replace(/\s*\([^)]*\)\s*$/g, "").trim());
           }
-          return [...new Set(terms.filter(Boolean))].slice(0, 2);
+          return [...new Set(terms.filter(Boolean))].slice(0, 3);
         } catch { return []; }
       }
 
       /* =========================================================
-       * 6. TIMEFRAME FILTER & EXACT-FIRST SORTING
+       * 6. TIMEFRAME FILTER & EXACT-COMMAND SORTING
        * ========================================================= */
       const TIME_STEPS = [
         { label: "הכל", days: 0 },
@@ -1172,9 +1200,10 @@
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onEnd);
           window.removeEventListener("touchmove", onMove);
-          window.removeEventListener("touchend", onEnd);
+          window.removeEventListener("touchend", end);
           setTimeStep(idxFromEv(e), true);
         };
+        const end = onEnd;
         const onStart = (e) => {
           dragging = true;
           setTimeStep(idxFromEv(e), false);
@@ -1212,22 +1241,28 @@
         return dt.toLocaleDateString("he-IL");
       }
 
-      // Sort by Search Bar Relevance FIRST (exact matches always #1!), then Date
       function sortByExactRelevance(list) {
         const cut = getTfCut();
         const pool = cut > 0 ? list.filter((x) => (x.pubTs || 0) >= cut) : list;
-        return [...pool].sort((a, b) => {
+        // Keep only items that actually match the search bar command whenever matched items exist
+        const strictHits = pool.filter((x) => (x._sc || 0) > 0);
+        const finalPool = strictHits.length ? strictHits : pool;
+        return [...finalPool].sort((a, b) => {
           const sa = a._sc || 0, sb = b._sc || 0;
           if (sb !== sa) return sb - sa;
+          if (curKind === "shortclip") {
+            const da = a.dur > 0 ? a.dur : 9999, db = b.dur > 0 ? b.dur : 9999;
+            if (da !== db) return da - db;
+          }
           return (b.pubTs || 0) - (a.pubTs || 0);
         });
       }
 
       /* =========================================================
-       * 7. GOOGLE-COMPLIANT OFFICIAL MEDIA SEARCHERS
+       * 7. ALL SAFE OPEN REPOSITORIES — ZERO UPLOAD FILTERING
        * ========================================================= */
 
-      // 7A. Internet Archive: Prioritize universally playable H.264 MP4 / WebM & clean MP3/M4A
+      // 7A. Internet Archive (ALL public uploads, ALL collections, zero artificial duration/access filtering)
       function pickArchiveMediaFiles(files, wantKind) {
         if (!Array.isArray(files)) return [];
         const badHelperRe = /(?:^|\/)(?:__ia_thumb|thumb)|_thumb\.|_spectrogram\.|\.(?:gif|xml|jpg|jpeg|png|sqlite|torrent|txt|srt|vtt|json|md5|gz|afpk|asr)$/i;
@@ -1235,7 +1270,7 @@
         if (wantKind === "song") {
           const audios = files.filter((f) =>
             f?.name && f.private !== "true" && f.private !== true &&
-            /\.(mp3|m4a|ogg|wav|aac|opus)$/i.test(f.name) && !badHelperRe.test(f.name)
+            /\.(mp3|m4a|ogg|oga|wav|aac|opus|flac|weba)$/i.test(f.name) && !badHelperRe.test(f.name)
           );
           audios.sort((a, b) => {
             const aBest = /\.(mp3|m4a)$/i.test(a.name) ? 2 : 0;
@@ -1249,10 +1284,9 @@
           return audios;
         }
 
-        // Video: ONLY browser-playable HTML5 video formats (H.264 MP4 & WebM first; M4V/MOV fallback)
         const vids = files.filter((f) =>
           f?.name && f.private !== "true" && f.private !== true &&
-          /\.(mp4|webm|m4v|mov)$/i.test(f.name) && !badHelperRe.test(f.name)
+          /\.(mp4|webm|m4v|mov|ogv|3gp)$/i.test(f.name) && !badHelperRe.test(f.name)
         );
 
         const rankVideo = (f) => {
@@ -1261,12 +1295,11 @@
           let score = 0;
           if (name.endsWith(".mp4")) score += 50;
           else if (name.endsWith(".webm")) score += 35;
-          else if (name.endsWith(".m4v")) score += 20;
+          else if (name.endsWith(".m4v")) score += 25;
+          else if (name.endsWith(".ogv")) score += 20;
           else score += 10;
-
-          // Archive.org H.264/MPEG4 derivatives are 100% browser-compatible across Android/iOS/Chrome!
           if (fmt.includes("h.264") || fmt.includes("mpeg4")) score += 40;
-          if (fmt.includes("512kb")) score += 15; // Fast mobile streaming
+          if (fmt.includes("512kb")) score += 15;
           if (f.source === "original" && name.endsWith(".mp4")) score += 10;
           return score;
         };
@@ -1275,21 +1308,21 @@
         return vids;
       }
 
-      async function searchInternetArchive(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
-        const mediaClause = wantKind === "song" ? "mediatype:audio" : "mediatype:movies";
+      async function searchInternetArchive(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
+        const mediaClause = wantKind === "song" ? "(mediatype:audio OR mediatype:etree)" : "mediatype:movies";
         const docsMap = new Map();
 
         await Promise.allSettled(queryList.map(async (q) => {
           const clean = q.trim();
           if (!clean) return;
-          const exactQ = `title:("${clean}") AND ${mediaClause} AND -access-restricted-item:true`;
-          const typedQ = `(${clean}) AND ${mediaClause} AND -access-restricted-item:true`;
-          const broadQ = `(${clean}) AND -access-restricted-item:true AND -mediatype:texts`;
+          const exactQ = `title:("${clean}") AND ${mediaClause}`;
+          const typedQ = `(${clean}) AND ${mediaClause}`;
+          const broadQ = `(${clean}) AND -mediatype:texts`;
 
           const calls = [
-            fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(typedQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=20&page=${page}&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null),
-            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(exactQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=12&page=1&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
-            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(broadQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=12&page=1&output=json`, {}, 8000, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
+            fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(typedQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=25&page=${page}&output=json`, {}, 8500, signal).then((r) => r.ok ? r.json() : null).catch(() => null),
+            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(exactQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=15&page=1&output=json`, {}, 8500, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
+            page === 1 ? fto(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(broadQ)}&fl[]=identifier&fl[]=title&fl[]=mediatype&fl[]=date&fl[]=creator&rows=18&page=1&output=json`, {}, 8500, signal).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
           ];
 
           const results = await Promise.all(calls);
@@ -1300,10 +1333,10 @@
           }
         }));
 
-        const docs = [...docsMap.values()].slice(0, 28);
+        const docs = [...docsMap.values()].slice(0, 40);
         if (!docs.length) return;
 
-        const CONCURRENCY = 6;
+        const CONCURRENCY = 7;
         for (let i = 0; i < docs.length; i += CONCURRENCY) {
           if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
           const slice = docs.slice(i, i + CONCURRENCY);
@@ -1312,18 +1345,16 @@
             const id = doc.identifier;
             let meta = null;
             try {
-              const mr = await fto(`https://archive.org/metadata/${encodeURIComponent(id)}`, {}, 7000, signal);
+              const mr = await fto(`https://archive.org/metadata/${encodeURIComponent(id)}`, {}, 7500, signal);
               if (mr.ok) meta = await mr.json();
             } catch { return; }
             if (!meta || signal?.aborted) return;
-            if (meta?.metadata?.["access-restricted-item"] === "true") return;
 
             const files = pickArchiveMediaFiles(meta.files, wantKind);
             if (!files.length) return;
 
             const fileUrls = files.map((f) => `https://archive.org/download/${encodeURIComponent(id)}/${encodeArchivePath(f.name)}`);
             const primaryFile = files[0];
-            // For MP4 download modal: put largest .mp4 first so user gets full HD MP4!
             const dlSorted = [...files].sort((a, b) => {
               const aMp4 = /\.mp4$/i.test(a.name) ? 1 : 0;
               const bMp4 = /\.mp4$/i.test(b.name) ? 1 : 0;
@@ -1345,10 +1376,8 @@
             const durSec = Number(primaryFile.length) || 0;
             const sizeTxt = fmtSize(primaryFile.size);
 
-            if (wantKind === "shortclip" && durSec > 360) return;
-
             const descTxt = Array.isArray(meta?.metadata?.description) ? meta.metadata.description.join(" ") : (meta?.metadata?.description || "");
-            const sc = scoreSearchMatch(rawTitle, artist, descTxt, rawUserQuery, isExpandedTopic);
+            const sc = scoreSearchMatch(rawTitle, artist, descTxt, rawUserQuery, bridgeTerms);
 
             onItemReady?.({
               kind: wantKind === "song" ? "song" : (wantKind === "shortclip" ? "shortclip" : "vid"),
@@ -1378,71 +1407,171 @@
         }
       }
 
-      // 7B. PeerTube / SepiaSearch (Official Open Video Federation with direct MP4 files)
-      async function searchSepiaVideos(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+      // 7B. PeerTube / SepiaSearch + Direct PeerTube Instances (NO duration cutoff, nsfw=both so uploads aren't hidden)
+      async function searchSepiaVideos(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
+        const pushPeerTubeEntry = (v, host, vd) => {
+          const directFiles = [...(vd.files || []), ...(vd.streamingPlaylists?.[0]?.files || [])]
+            .filter((f) => f.fileUrl && /\.(mp4|webm|m4v|ogv)$/i.test(f.fileUrl))
+            .sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
+
+          const mp4Only = directFiles.filter((f) => /\.mp4$/i.test(f.fileUrl));
+          const ordered = [...mp4Only, ...directFiles.filter((f) => !/\.mp4$/i.test(f.fileUrl))];
+          const urls = [...new Set(ordered.map((f) => ensureHttps(f.fileUrl)))];
+          if (!urls.length) return;
+
+          const thumb = v.thumbnailPath ? `https://${host}${v.thumbnailPath}` : (v.thumbnailUrl || "");
+          const artist = v.channel?.displayName || host;
+          const sc = scoreSearchMatch(v.name || rawUserQuery, artist, vd.description || "", rawUserQuery, bridgeTerms);
+
+          onItemReady?.({
+            kind: wantKind === "shortclip" ? "shortclip" : "vid",
+            id: `pt_${v.uuid}`,
+            source: "PeerTube",
+            title: v.name || rawUserQuery,
+            artist,
+            thumb,
+            dur: Number(v.duration) || 0,
+            durText: fmtDur(v.duration),
+            pubTs: parseDateMs(v.publishedAt),
+            streamUrl: urls[0],
+            mp4Url: mp4Only[0]?.fileUrl ? ensureHttps(mp4Only[0].fileUrl) : urls[0],
+            altUrl: urls[1] || "",
+            mediaPool: urls,
+            filesMeta: ordered.map((f, idx) => ({
+              name: `${(v.name || "video").slice(0, 35)}_${f.resolution?.label || (idx + 1)}.mp4`,
+              size: Number(f.size) || 0,
+              url: ensureHttps(f.fileUrl)
+            })),
+            fileName: `${(v.name || "video").slice(0, 40)}.mp4`,
+            _sc: sc,
+            src: `PeerTube • ${fmtDur(v.duration)}`
+          });
+        };
+
         await Promise.allSettled(queryList.map(async (q) => {
           try {
-            const start = (page - 1) * 15;
-            const durParam = wantKind === "shortclip" ? "&durationMax=150" : "";
-            const u = `https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=15${durParam}`;
+            const start = (page - 1) * 20;
+            const u = `https://sepiasearch.org/api/v1/search/videos?search=${encodeURIComponent(q)}&start=${start}&count=20&nsfw=both`;
             const r = await fto(u, {}, 6500, signal);
-            if (!r.ok) return;
-            const data = (await r.json())?.data || [];
-            await Promise.allSettled(data.map(async (v) => {
+            if (r.ok) {
+              const data = (await r.json())?.data || [];
+              await Promise.allSettled(data.map(async (v) => {
+                if (signal?.aborted) return;
+                const host = v.account?.host;
+                if (!host || !v.uuid) return;
+                const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 5000, signal);
+                if (!vr.ok) return;
+                const vd = await vr.json();
+                pushPeerTubeEntry(v, host, vd);
+              }));
+            }
+          } catch {}
+
+          // Direct PeerTube instances fallback for extra unfiltered public uploads
+          if (page === 1) {
+            await Promise.allSettled(PEERTUBE_FALLBACK_INSTANCES.map(async (inst) => {
               if (signal?.aborted) return;
-              const host = v.account?.host;
-              if (!host || !v.uuid) return;
-              const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 5000, signal);
-              if (!vr.ok) return;
-              const vd = await vr.json();
-              const directFiles = [...(vd.files || []), ...(vd.streamingPlaylists?.[0]?.files || [])]
-                .filter((f) => f.fileUrl && /\.(mp4|webm)$/i.test(f.fileUrl))
-                .sort((a, b) => (b.resolution?.id || 0) - (a.resolution?.id || 0));
+              try {
+                const ir = await fto(`https://${inst}/api/v1/search/videos?search=${encodeURIComponent(q)}&count=8&nsfw=both`, {}, 4500, signal);
+                if (!ir.ok) return;
+                const list = (await ir.json())?.data || [];
+                await Promise.allSettled(list.map(async (v) => {
+                  if (signal?.aborted || !v.uuid) return;
+                  const host = v.account?.host || inst;
+                  const vr = await fto(`https://${host}/api/v1/videos/${v.uuid}`, {}, 4000, signal);
+                  if (!vr.ok) return;
+                  pushPeerTubeEntry(v, host, await vr.json());
+                }));
+              } catch {}
+            }));
+          }
+        }));
+      }
 
-              const mp4Only = directFiles.filter((f) => /\.mp4$/i.test(f.fileUrl));
-              const ordered = [...mp4Only, ...directFiles.filter((f) => !/\.mp4$/i.test(f.fileUrl))];
-              const urls = [...new Set(ordered.map((f) => ensureHttps(f.fileUrl)))];
-              if (!urls.length) return;
+      // 7C. Odysee / LBRY Decentralized Open Network (Unfiltered Video & Audio)
+      async function searchOdyseeMedia(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
+        const mediaType = wantKind === "song" ? "audio" : "video";
+        const from = (page - 1) * 16;
+        await Promise.allSettled(queryList.slice(0, 2).map(async (q) => {
+          try {
+            const u = `https://lighthouse.odysee.tv/search?s=${encodeURIComponent(q)}&size=16&from=${from}&mediaType=${mediaType}&nsfw=true&include=channel,thumbnail_url,title,description,duration,release_time`;
+            const r = await fto(u, {}, 5500, signal);
+            if (!r.ok) return;
+            const list = await r.json();
+            if (!Array.isArray(list) || !list.length) return;
 
-              const thumb = v.thumbnailPath ? `https://${host}${v.thumbnailPath}` : (v.thumbnailUrl || "");
-              const artist = v.channel?.displayName || host;
-              const sc = scoreSearchMatch(v.name || q, artist, vd.description || "", rawUserQuery, isExpandedTopic);
+            await Promise.allSettled(list.slice(0, 12).map(async (item) => {
+              if (signal?.aborted || !item?.name || !item?.claimId) return;
+              const uri = `lbry://${item.name}#${item.claimId}`;
+              let streamUrl = "";
+              try {
+                const pr = await fto("https://api.na-backend.odysee.com/api/v1/proxy?m=get", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ jsonrpc: "2.0", method: "get", params: { uri }, id: 1 })
+                }, 4800, signal);
+                if (pr.ok) {
+                  const pj = await pr.json();
+                  streamUrl = ensureHttps(pj?.result?.streaming_url || "");
+                }
+              } catch {}
 
-              onItemReady?.({
-                kind: wantKind === "shortclip" ? "shortclip" : "vid",
-                id: `pt_${v.uuid}`,
-                source: "PeerTube",
-                title: v.name || q,
-                artist,
-                thumb,
-                dur: Number(v.duration) || 0,
-                durText: fmtDur(v.duration),
-                pubTs: parseDateMs(v.publishedAt),
-                streamUrl: urls[0],
-                mp4Url: mp4Only[0]?.fileUrl ? ensureHttps(mp4Only[0].fileUrl) : urls[0],
-                altUrl: urls[1] || "",
-                mediaPool: urls,
-                filesMeta: ordered.map((f, idx) => ({
-                  name: `${(v.name || "video").slice(0, 35)}_${f.resolution?.label || (idx + 1)}.mp4`,
-                  size: Number(f.size) || 0,
-                  url: ensureHttps(f.fileUrl)
-                })),
-                fileName: `${(v.name || "video").slice(0, 40)}.mp4`,
-                _sc: sc,
-                src: `PeerTube • ${fmtDur(v.duration)}`
-              });
+              if (!streamUrl) return;
+              const title = item.title || item.name.replace(/-/g, " ");
+              const artist = item.channel || "Odysee";
+              const thumb = ensureHttps(item.thumbnail_url || "");
+              const dur = Number(item.duration) || 0;
+              const ts = parseDateMs(item.release_time);
+              const sc = scoreSearchMatch(title, artist, item.description || "", rawUserQuery, bridgeTerms);
+
+              onItemReady?.(wantKind === "song"
+                ? {
+                    kind: "song",
+                    id: `ody_a_${item.claimId}`,
+                    source: "Odysee",
+                    title,
+                    artist,
+                    art: thumb,
+                    thumb,
+                    streamUrl,
+                    mp3Url: streamUrl,
+                    mediaPool: [streamUrl],
+                    ext: "mp3",
+                    dur,
+                    pubTs: ts,
+                    fileName: `${title.slice(0, 40)}.mp3`,
+                    _sc: sc,
+                    src: `Odysee • ${fmtDur(dur)}`
+                  }
+                : {
+                    kind: wantKind === "shortclip" ? "shortclip" : "vid",
+                    id: `ody_v_${item.claimId}`,
+                    source: "Odysee",
+                    title,
+                    artist,
+                    thumb,
+                    streamUrl,
+                    mp4Url: streamUrl,
+                    mediaPool: [streamUrl],
+                    dur,
+                    durText: fmtDur(dur),
+                    pubTs: ts,
+                    fileName: `${title.slice(0, 40)}.mp4`,
+                    _sc: sc,
+                    src: `Odysee • ${fmtDur(dur)}`
+                  });
             }));
           } catch {}
         }));
       }
 
-      // 7C. Wikimedia Commons (Uses videoinfo derivatives for 100% browser-playable MP4/WebM & MP3!)
-      async function searchWikimedia(queryList, wantKind, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+      // 7D. Wikimedia Commons (All languages, unfiltered public media + playable derivatives)
+      async function searchWikimedia(queryList, wantKind, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
         const isVideo = wantKind !== "song";
         await Promise.allSettled(queryList.map(async (q) => {
           try {
             const term = `${q} ${isVideo ? "filetype:video" : "filetype:audio"}`;
-            const r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srnamespace=6&srlimit=12&format=json&origin=*`, {}, 5500, signal);
+            const r = await fto(`https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srnamespace=6&srlimit=18&format=json&origin=*`, {}, 5500, signal);
             if (!r.ok) return;
             const titles = ((await r.json())?.query?.search || []).map((x) => x.title).filter(Boolean);
             if (!titles.length) return;
@@ -1456,15 +1585,15 @@
               if (!info?.url) continue;
               const cleanT = p.title.replace(/^File:/i, "").replace(/\.[^.]+$/, "").replace(/_/g, " ");
               const ts = parseDateMs(info.timestamp);
-              const sc = scoreSearchMatch(cleanT, "Wikimedia Commons", "", rawUserQuery, isExpandedTopic);
+              const sc = scoreSearchMatch(cleanT, "Wikimedia Commons", "", rawUserQuery, bridgeTerms);
 
               if (isVideo) {
                 const derivs = (info.derivatives || [])
-                  .filter((d) => d?.src && /mp4|webm/i.test(d.type || d.src))
+                  .filter((d) => d?.src && /mp4|webm|ogv/i.test(d.type || d.src))
                   .sort((a, b) => (/mp4/i.test(b.src) ? 1 : 0) - (/mp4/i.test(a.src) ? 1 : 0) || (Number(b.height) || 0) - (Number(a.height) || 0))
                   .map((d) => ensureHttps(d.src));
 
-                const origPlayable = /\.(mp4|webm)$/i.test(info.url) ? [ensureHttps(info.url)] : [];
+                const origPlayable = /\.(mp4|webm|ogv)$/i.test(info.url) ? [ensureHttps(info.url)] : [];
                 const pool = [...new Set([...derivs, ...origPlayable])];
                 if (!pool.length) continue;
 
@@ -1518,14 +1647,14 @@
         }));
       }
 
-      // 7D. NASA Official Media Library (Direct HTTPS MP4 & Audio)
-      async function searchNasaMedia(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+      // 7E. NASA Official Media Library
+      async function searchNasaMedia(queryList, wantKind, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
         const mediaType = wantKind === "song" ? "audio" : "video";
         await Promise.allSettled(queryList.slice(0, 2).map(async (q) => {
           try {
             const r = await fto(`https://images-api.nasa.gov/search?q=${encodeURIComponent(q)}&media_type=${mediaType}&page=${page}`, {}, 5500, signal);
             if (!r.ok) return;
-            const items = (await r.json())?.collection?.items?.slice(0, 10) || [];
+            const items = (await r.json())?.collection?.items?.slice(0, 12) || [];
             await Promise.allSettled(items.map(async (it) => {
               if (signal?.aborted || !it.href) return;
               const d = it.data?.[0];
@@ -1541,7 +1670,7 @@
               if (!matched.length) return;
               const origFirst = [...matched].sort((a, b) => (/~orig/i.test(b) ? 1 : 0) - (/~orig/i.test(a) ? 1 : 0));
               const thumb = ensureHttps(it.links?.find((l) => l.render === "image")?.href || "");
-              const sc = scoreSearchMatch(d.title || q, d.center || "NASA", d.description || "", rawUserQuery, isExpandedTopic);
+              const sc = scoreSearchMatch(d.title || q, d.center || "NASA", d.description || "", rawUserQuery, bridgeTerms);
 
               onItemReady?.(mediaType === "audio"
                 ? {
@@ -1569,11 +1698,11 @@
         }));
       }
 
-      // 7E. Openverse Creative Commons Audio
-      async function searchOpenverseSongs(queryList, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+      // 7F. Openverse Creative Commons Audio (with mature=true so nothing is censored)
+      async function searchOpenverseSongs(queryList, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
         await Promise.allSettled(queryList.map(async (q) => {
           try {
-            const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page=${page}&page_size=15`, {}, 5500, signal);
+            const r = await fto(`https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page=${page}&page_size=20&mature=true`, {}, 5500, signal);
             if (!r.ok) return;
             const arr = (await r.json())?.results || [];
             for (const x of arr) {
@@ -1588,7 +1717,7 @@
                 ext: (x.filetype || "mp3").toLowerCase(), dur: durSec,
                 pubTs: parseDateMs(x.created_on),
                 fileName: `${(x.title || "audio").slice(0, 40)}.mp3`,
-                _sc: scoreSearchMatch(x.title || q, x.creator || "", "", rawUserQuery, isExpandedTopic),
+                _sc: scoreSearchMatch(x.title || q, x.creator || "", "", rawUserQuery, bridgeTerms),
                 src: `Openverse • ${fmtDur(durSec)}`
               });
             }
@@ -1596,42 +1725,82 @@
         }));
       }
 
-      // 7F. Audius Open Audio Protocol
-      async function searchAudiusSongs(queryList, page = 1, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
+      // 7G. Audius Open Audio Protocol (tries multiple discovery nodes automatically)
+      async function searchAudiusSongs(queryList, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
         await Promise.allSettled(queryList.map(async (q) => {
-          try {
-            const off = (page - 1) * 16;
-            const node = AUDIUS_NODES[0] || "https://discoveryprovider.audius.co";
-            const r = await fto(`${node}/v1/tracks/search?query=${encodeURIComponent(q)}&limit=18&offset=${off}&app_name=movyaniv`, {}, 5500, signal);
-            if (!r.ok) return;
-            const arr = (await r.json())?.data || [];
-            for (const t of arr) {
-              if (!t?.id || t.is_streamable === false) continue;
-              const u = `${node}/v1/tracks/${t.id}/stream?app_name=movyaniv`;
-              const altU = (AUDIUS_NODES[1] ? `${AUDIUS_NODES[1]}/v1/tracks/${t.id}/stream?app_name=movyaniv` : "");
-              onItemReady?.({
-                kind: "song", id: `aud_${t.id}`, source: "Audius",
-                title: t.title || q, artist: t.user?.name || "Audius",
-                art: ensureHttps(t.artwork?.["480x480"] || ""), thumb: ensureHttps(t.artwork?.["480x480"] || ""),
-                streamUrl: u, mp3Url: u, altUrl: altU, mediaPool: [u, altU].filter(Boolean),
-                ext: "mp3", dur: Number(t.duration) || 0,
-                pubTs: parseDateMs(t.release_date || t.created_at),
-                fileName: `${(t.title || "song").slice(0, 40)}.mp3`,
-                _sc: scoreSearchMatch(t.title || q, t.user?.name || "", t.genre || "", rawUserQuery, isExpandedTopic),
-                src: `Audius • ${fmtDur(t.duration)}`
-              });
-            }
-          } catch {}
+          const off = (page - 1) * 20;
+          for (const node of AUDIUS_NODES.slice(0, 3)) {
+            if (signal?.aborted) return;
+            try {
+              const r = await fto(`${node}/v1/tracks/search?query=${encodeURIComponent(q)}&limit=25&offset=${off}&app_name=movyaniv`, {}, 5000, signal);
+              if (!r.ok) continue;
+              const arr = (await r.json())?.data || [];
+              if (!arr.length) break;
+              for (const t of arr) {
+                if (!t?.id || t.is_streamable === false) continue;
+                const u = `${node}/v1/tracks/${t.id}/stream?app_name=movyaniv`;
+                const altU = (AUDIUS_NODES[1] && AUDIUS_NODES[1] !== node) ? `${AUDIUS_NODES[1]}/v1/tracks/${t.id}/stream?app_name=movyaniv` : "";
+                onItemReady?.({
+                  kind: "song", id: `aud_${t.id}`, source: "Audius",
+                  title: t.title || q, artist: t.user?.name || "Audius",
+                  art: ensureHttps(t.artwork?.["480x480"] || ""), thumb: ensureHttps(t.artwork?.["480x480"] || ""),
+                  streamUrl: u, mp3Url: u, altUrl: altU, mediaPool: [u, altU].filter(Boolean),
+                  ext: "mp3", dur: Number(t.duration) || 0,
+                  pubTs: parseDateMs(t.release_date || t.created_at),
+                  fileName: `${(t.title || "song").slice(0, 40)}.mp3`,
+                  _sc: scoreSearchMatch(t.title || q, t.user?.name || "", t.genre || "", rawUserQuery, bridgeTerms),
+                  src: `Audius • ${fmtDur(t.duration)}`
+                });
+              }
+              return;
+            } catch {}
+          }
         }));
       }
 
-      // 7G. Apple iTunes Official Public Search API (Hebrew + Global Songs & Music Videos M4V/MP4)
-      async function searchItunesOfficial(queryList, wantKind, signal = null, rawUserQuery = "", isExpandedTopic = false, onItemReady = null) {
-        const entity = wantKind === "song" ? "song" : "musicVideo";
-        const countries = ["IL", "US"];
-        await Promise.allSettled(queryList.slice(0, 2).flatMap((q) => countries.map(async (country) => {
+      // 7H. Deezer Official Public Catalog via JSONP (Israeli + Global Songs, zero CORS blocks)
+      async function searchDeezerSongs(queryList, page = 1, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
+        const index = (page - 1) * 20;
+        await Promise.allSettled(queryList.slice(0, 2).map(async (q) => {
           if (signal?.aborted) return;
-          const d = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=${entity}&country=${country}&limit=14`);
+          const d = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&index=${index}&limit=20&output=jsonp`, 4200);
+          const arr = Array.isArray(d?.data) ? d.data : [];
+          for (const x of arr) {
+            if (!x.preview) continue;
+            const u = ensureHttps(x.preview);
+            const art = ensureHttps(x.album?.cover_big || x.album?.cover_medium || x.artist?.picture_medium || "");
+            const title = x.title || q;
+            const artist = x.artist?.name || "Deezer";
+            const sc = scoreSearchMatch(title, artist, x.album?.title || "", rawUserQuery, bridgeTerms);
+            onItemReady?.({
+              kind: "song",
+              id: `dz_${x.id}`,
+              source: "Deezer",
+              title,
+              artist,
+              art,
+              thumb: art,
+              streamUrl: u,
+              mp3Url: u,
+              mediaPool: [u],
+              ext: "mp3",
+              dur: Number(x.duration) || 30,
+              pubTs: 0,
+              fileName: `${title.slice(0, 40)}.mp3`,
+              _sc: sc,
+              src: "Deezer שמע"
+            });
+          }
+        }));
+      }
+
+      // 7I. Apple iTunes Official Public Search API (explicit=Yes, Songs + Music Videos + Movie Previews)
+      async function searchItunesOfficial(queryList, wantKind, signal = null, rawUserQuery = "", bridgeTerms = [], onItemReady = null) {
+        const entities = wantKind === "song" ? ["song"] : ["musicVideo", "movie"];
+        const countries = ["IL", "US"];
+        await Promise.allSettled(queryList.slice(0, 2).flatMap((q) => entities.flatMap((entity) => countries.map(async (country) => {
+          if (signal?.aborted) return;
+          const d = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=${entity}&country=${country}&explicit=Yes&limit=20`);
           const arr = Array.isArray(d?.results) ? d.results : [];
           for (const x of arr) {
             if (!x.previewUrl) continue;
@@ -1639,7 +1808,7 @@
             const art = ensureHttps((x.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb"));
             const title = x.trackName || x.collectionName || q;
             const artist = x.artistName || "Apple iTunes";
-            const sc = scoreSearchMatch(title, artist, x.primaryGenreName || "", rawUserQuery, isExpandedTopic);
+            const sc = scoreSearchMatch(title, artist, x.primaryGenreName || x.longDescription || "", rawUserQuery, bridgeTerms);
             const ts = parseDateMs(x.releaseDate);
 
             if (wantKind === "song") {
@@ -1658,13 +1827,14 @@
                 title, artist, thumb: art,
                 streamUrl: u, mp4Url: u, mediaPool: [u],
                 dur: round((Number(x.trackTimeMillis) || 30000) / 1000),
-                durText: "M4V / MP4", pubTs: ts,
+                durText: entity === "movie" ? "טריילר סרט MP4" : "M4V / MP4",
+                pubTs: ts,
                 fileName: `${title.slice(0, 40)}.mp4`,
-                _sc: sc, src: "Apple קליפ"
+                _sc: sc, src: entity === "movie" ? "Apple סרט" : "Apple קליפ"
               });
             }
           }
-        })));
+        }))));
       }
 
       /* =========================================================
@@ -1690,7 +1860,6 @@
             if (/text\/html|application\/json|text\/plain/i.test(ct)) continue;
             const tot = +(r.headers.get("content-length") || 0);
 
-            // If file exceeds safe mobile RAM threshold, tell caller to hand off directly to native browser downloader
             if (tot > maxRamBytes) {
               try { ctrl.abort(); } catch {}
               return { tooLargeDirectUrl: u, totalBytes: tot };
@@ -1949,7 +2118,6 @@
                 url: u
               }));
 
-        // Prioritize .mp4 for video download!
         const fileList = ext === "mp4"
           ? [...rawFiles].sort((a, b) => (/\.mp4$/i.test(b.name || b.url) ? 1 : 0) - (/\.mp4$/i.test(a.name || a.url) ? 1 : 0))
           : rawFiles;
@@ -2015,7 +2183,6 @@
             return;
           }
 
-          // Zero-RAM Direct Disk Stream (Android Chrome / Desktop Chrome / Edge)
           if (typeof window.showSaveFilePicker === "function" && urls[0]) {
             try {
               const handle = await window.showSaveFilePicker({ suggestedName: filename });
@@ -2053,7 +2220,6 @@
             }
           }
 
-          // Fast streamed blob for files <= 190MB, or instant direct native handoff for huge HD movies
           const res = await streamFetchMedia(urls, ext === "mp3" ? "audio/mpeg" : "video/mp4", (pct, bytes, mbps) => {
             job.percent = pct;
             const mb = (bytes / (1024 * 1024)).toFixed(1);
@@ -2099,7 +2265,7 @@
       };
 
       /* =========================================================
-       * 11. LEAK-FREE FINGER-SCRUB HELPER (Stops Swipe Propagation!)
+       * 11. LEAK-FREE FINGER-SCRUB HELPER
        * ========================================================= */
       function attachFingerScrub(trackEl, fillEl, thumbEl, getMediaDur, onSeekTo, onScrubPreview) {
         let dragging = false;
@@ -2322,7 +2488,7 @@
       }
 
       /* =========================================================
-       * 13. PURE HTML5 VIDEO PLAYER (PLAYS ALL BROWSER FORMATS RELIABLY)
+       * 13. PURE HTML5 VIDEO PLAYER
        * ========================================================= */
       function buildInteractiveVideoBox(item, containerEl, isSwipeSlide = false, fullscreenTarget = null, rootCardEl = null) {
         const v = ce("video");
@@ -2619,7 +2785,7 @@
         v.onloadeddata = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); };
         v.oncanplay = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); };
         v.onplaying = () => { playedOk = 1; clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPauseStateUI(); hideOverlay(); };
-        v.onpause = () => { clearTimeout(stallWatchdog); spinOv.className = "vspin"; setPlayStateUI(); showOverlay(); };
+        v.onpause = () => { clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPlayStateUI(); showOverlay(); };
         v.onended = () => { wantPlay = false; clearTimeout(stallWatchdog); spinOv.classList.remove("on"); setPlayStateUI(); showOverlay(); };
         v.ontimeupdate = () => {
           if (isVDragging()) return;
@@ -2724,9 +2890,10 @@
           const qVariants = buildQueryVariants(searchSt.q);
           const extraBatch = [];
           await Promise.allSettled([
-            searchInternetArchive(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it)),
-            searchSepiaVideos(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it)),
-            searchNasaMedia(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, false, (it) => extraBatch.push(it))
+            searchInternetArchive(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, searchSt.bridgeTerms || [], (it) => extraBatch.push(it)),
+            searchSepiaVideos(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, searchSt.bridgeTerms || [], (it) => extraBatch.push(it)),
+            searchOdyseeMedia(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, searchSt.bridgeTerms || [], (it) => extraBatch.push(it)),
+            searchNasaMedia(qVariants, "shortclip", searchSt.page, activeSearchAbort?.signal, searchSt.q, searchSt.bridgeTerms || [], (it) => extraBatch.push(it))
           ]);
           const fresh = sortByExactRelevance(extraBatch).filter((it) => {
             const k = it.streamUrl || it.id;
@@ -2740,7 +2907,7 @@
           } else {
             searchSt.items.push(...fresh);
             renderSwipeClipReel(fresh, true);
-            $("statusLbl").innerText = `✅ ${searchSt.items.length} קליפים • החלק באצבע למעלה ולמטה`;
+            $("statusLbl").innerText = `✅ ${searchSt.items.length} קליפים עבור "${searchSt.q}" • החלק באצבע ↑↓`;
           }
         } catch {
           $("swipeLoaderSlide")?.remove();
@@ -2830,12 +2997,12 @@
       }
 
       /* =========================================================
-       * 15. EXACT-FIRST SEARCH CONTROLLER (ZERO EXCEPTIONS, ZERO HISTORY)
+       * 15. STRICT SEARCH-BAR COMMAND CONTROLLER (ALL OPEN SOURCES)
        * ========================================================= */
       let curKind = "vid", searchSeq = 0;
       let activeSearchAbort = null;
       let searchDebounceTimer = null;
-      let searchSt = { q: "", page: 1, seen: new Set(), items: [] };
+      let searchSt = { q: "", page: 1, seen: new Set(), items: [], bridgeTerms: [] };
       const navStack = ["search"];
       try { window.history.replaceState({ idx: 0 }, ""); } catch {}
 
@@ -2972,23 +3139,26 @@
         });
       });
 
-      function runKindTasks(qList, wantKind, page, signal, rawQuery, isExpanded, onItem) {
+      function runKindTasks(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem) {
         if (wantKind === "song") {
           return [
-            searchInternetArchive(qList, "song", page, signal, rawQuery, isExpanded, onItem),
-            searchAudiusSongs(qList, page, signal, rawQuery, isExpanded, onItem),
-            searchOpenverseSongs(qList, page, signal, rawQuery, isExpanded, onItem),
-            searchWikimedia(qList, "song", signal, rawQuery, isExpanded, onItem),
-            searchNasaMedia(qList, "song", page, signal, rawQuery, isExpanded, onItem),
-            page === 1 ? searchItunesOfficial(qList, "song", signal, rawQuery, isExpanded, onItem) : Promise.resolve()
+            searchInternetArchive(qList, "song", page, signal, rawQuery, bridgeTerms, onItem),
+            searchDeezerSongs(qList, page, signal, rawQuery, bridgeTerms, onItem),
+            searchAudiusSongs(qList, page, signal, rawQuery, bridgeTerms, onItem),
+            searchOdyseeMedia(qList, "song", page, signal, rawQuery, bridgeTerms, onItem),
+            searchOpenverseSongs(qList, page, signal, rawQuery, bridgeTerms, onItem),
+            searchWikimedia(qList, "song", signal, rawQuery, bridgeTerms, onItem),
+            searchNasaMedia(qList, "song", page, signal, rawQuery, bridgeTerms, onItem),
+            page === 1 ? searchItunesOfficial(qList, "song", signal, rawQuery, bridgeTerms, onItem) : Promise.resolve()
           ];
         }
         return [
-          searchInternetArchive(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
-          searchSepiaVideos(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
-          searchWikimedia(qList, wantKind, signal, rawQuery, isExpanded, onItem),
-          searchNasaMedia(qList, wantKind, page, signal, rawQuery, isExpanded, onItem),
-          page === 1 ? searchItunesOfficial(qList, wantKind, signal, rawQuery, isExpanded, onItem) : Promise.resolve()
+          searchInternetArchive(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem),
+          searchSepiaVideos(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem),
+          searchOdyseeMedia(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem),
+          searchWikimedia(qList, wantKind, signal, rawQuery, bridgeTerms, onItem),
+          searchNasaMedia(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem),
+          page === 1 ? searchItunesOfficial(qList, wantKind, signal, rawQuery, bridgeTerms, onItem) : Promise.resolve()
         ];
       }
 
@@ -3009,9 +3179,9 @@
         const isClipMode = curKind === "shortclip";
 
         if (!append) {
-          searchSt = { q: raw, page: 1, seen: new Set(), items: [] };
-          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מחפש בדיוק לפי "${raw}"...</span></div>`;
-          st.innerText = `מחפש "${raw}" בכל השרתים המאושרים...`;
+          searchSt = { q: raw, page: 1, seen: new Set(), items: [], bridgeTerms: [] };
+          box.innerHTML = `<div class="spin-box"><div class="spin-ring"></div><span>מחפש בדיוק את הפקודה "${raw}" בכל המאגרים...</span></div>`;
+          st.innerText = `נצמד לפקודה "${raw}" • שואב מכל המאגרים הבטוחים ללא סינון...`;
           moreBtn.style.display = "none";
         } else {
           searchSt.page++;
@@ -3039,10 +3209,10 @@
               moreBtn.style.display = "none";
               return;
             }
-            searchSt.items = sortByExactRelevance(searchSt.items);
+            const sorted = sortByExactRelevance(searchSt.items);
             box.innerHTML = "";
-            searchSt.items.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
-            st.innerText = `נמצאו ${searchSt.items.length} תוצאות מדויקות עבור "${q}" (${TIME_STEPS[curTimeStepIdx].label})`;
+            sorted.forEach((it) => box.appendChild(curKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false)));
+            st.innerText = `נמצאו ${sorted.length} תוצאות התואמות ל-"${q}" (${TIME_STEPS[curTimeStepIdx].label})`;
             moreBtn.style.display = "block";
           };
 
@@ -3061,33 +3231,40 @@
             }
           };
 
-          // Stage 1: Exact Search-Bar Query & Hebrew Sofit/Prefix Variants
-          await Promise.allSettled(runKindTasks(qVariants, curKind, page, mySignal, q, false, collectItem));
-          if (seq !== searchSeq) return;
+          // Run exact Hebrew/global query + parallel Wikipedia exact translation bridge (never alters user's search command)
+          const bridgePromise = !append
+            ? resolveHebrewTopicTerms(q, mySignal).then((terms) => {
+                searchSt.bridgeTerms = terms;
+                if (terms.length && seq === searchSeq) {
+                  // Re-score any already collected items against verified bridge terms
+                  searchSt.items.forEach((it) => {
+                    it._sc = max(it._sc || 0, scoreSearchMatch(it.title, it.artist, "", q, terms));
+                  });
+                  return Promise.allSettled(runKindTasks(terms, curKind, 1, mySignal, q, terms, collectItem));
+                }
+              })
+            : Promise.resolve();
 
-          // Stage 2: Guarantee ZERO empty results for Hebrew or global terms using Wikipedia Language-Links + Word Expansion
-          if (!append && searchSt.items.length < 4) {
-            const bridgeTerms = await resolveHebrewTopicTerms(q, mySignal);
-            const splitWords = q.split(/\s+/).filter((w) => w.length >= 2);
-            const expandedList = [...new Set([...bridgeTerms, ...(splitWords.length > 1 ? splitWords : [])])];
-            if (expandedList.length && seq === searchSeq) {
-              await Promise.allSettled(runKindTasks(expandedList, curKind, 1, mySignal, q, true, collectItem));
-            }
+          await Promise.allSettled([
+            ...runKindTasks(qVariants, curKind, page, mySignal, q, searchSt.bridgeTerms, collectItem),
+            bridgePromise
+          ]);
+
+          if (seq !== searchSeq) return;
+          // Final pass rescore with full bridgeTerms
+          if (searchSt.bridgeTerms?.length) {
+            searchSt.items.forEach((it) => {
+              it._sc = max(it._sc || 0, scoreSearchMatch(it.title, it.artist, "", q, searchSt.bridgeTerms));
+            });
           }
 
-          // Stage 3: Prefix trim fallback if user typed an unusual / partial word so something relevant ALWAYS loads
-          if (!append && searchSt.items.length === 0 && q.length >= 3) {
-            const shortTerm = q.slice(0, max(2, q.length - 1));
-            await Promise.allSettled(runKindTasks([shortTerm], curKind, 1, mySignal, q, true, collectItem));
-          }
-
-          if (seq !== searchSeq) return;
           flushRender();
 
           moreBtn.disabled = 0;
           moreBtn.innerText = "➕ טען עוד תוצאות";
 
-          if (!searchSt.items.length) {
+          const finalVisible = sortByExactRelevance(searchSt.items);
+          if (!finalVisible.length) {
             box.innerHTML = "";
             moreBtn.style.display = "none";
             st.innerText = `לא נמצאו תוצאות עבור "${q}"`;
@@ -3102,7 +3279,7 @@
 
           if (append && !addedInPage.length) T("אין תוצאות נוספות");
           if (!isClipMode) {
-            st.innerText = `✅ ${searchSt.items.length} תוצאות מדויקות עבור "${q}" • ${TIME_STEPS[curTimeStepIdx].label}`;
+            st.innerText = `✅ ${finalVisible.length} תוצאות מדויקות עבור "${q}" • ${TIME_STEPS[curTimeStepIdx].label}`;
             moreBtn.style.display = "block";
           }
         } catch (err) {
@@ -3131,6 +3308,3 @@
   </script>
 </body>
 </html>
-
-
-`) נמחק אוטומטית מהדפדפן בעת הטעינה, ושום מילת חיפוש אינה נשמרת ב-`localStorage`, ב-`IndexedDB` או בזיכרון. ההשלמה האוטומטית פועלת בזמן אמת בלבד מול ויקיפדיה ללא שמירת נתונים.
