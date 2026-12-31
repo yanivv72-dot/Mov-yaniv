@@ -14,7 +14,7 @@
         radial-gradient(ellipse 65% 42% at 88% 8%, rgba(99, 102, 241, 0.16), transparent 55%),
         radial-gradient(ellipse 75% 48% at 80% 104%, rgba(16, 185, 129, 0.14), transparent 58%),
         #040814;
-      --surface: rgba(11, 19, 38, 0.92);
+      --surface: rgba(11, 19, 38, 0.94);
       --surface-solid: #0b1326;
       --surface-2: rgba(20, 34, 66, 0.96);
       --surface-3: rgba(30, 48, 90, 0.98);
@@ -67,9 +67,6 @@
     html {
       margin: 0; padding: 0; width: 100%; max-width: 100%;
       background: var(--bg);
-      overscroll-behavior: none;
-      overscroll-behavior-y: contain;
-      overflow-x: clip;
     }
 
     body {
@@ -77,19 +74,17 @@
       padding: 10px 0 calc(28px + var(--safe-bottom)) 0;
       width: 100%; max-width: 100%;
       background: var(--bg-grad);
-      background-attachment: fixed;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Heebo, Assistant, Arial, sans-serif;
-      overscroll-behavior: none;
       overscroll-behavior-y: contain;
       min-height: 100vh;
-      overflow-x: clip;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
     button, input, select, a { font-family: inherit; color: inherit; }
-    button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
+    button { cursor: pointer; border: none; background: none; touch-action: manipulation; user-select: none; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     a { text-decoration: none; }
     .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -104,8 +99,6 @@
       padding: 7px 10px;
       width: calc(100% - 20px);
       background: var(--surface);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border);
       border-radius: 22px;
       box-shadow: var(--shadow), var(--glow), var(--inset-shine);
@@ -117,7 +110,7 @@
       overflow: hidden; flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(245, 196, 81, 0.22);
       border: 1px solid rgba(245, 196, 81, 0.45);
-      display: grid; place-items: center;
+      display: flex; align-items: center; justify-content: center;
       background: #101d38;
     }
     .brand-logo-wrap svg { width: 100%; height: 100%; display: block; }
@@ -167,8 +160,6 @@
     .search-box {
       display: flex; align-items: center; gap: 6px;
       background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1.5px solid var(--border-hi);
       border-radius: 20px; padding: 6px 8px;
       box-shadow: var(--shadow), var(--glow), var(--inset-shine);
@@ -183,7 +174,6 @@
       font-size: 15px; font-weight: 600; padding: 9px 4px; min-width: 0;
       color: var(--text);
     }
-    .search-box input::placeholder { color: var(--muted); font-weight: 500; }
     .search-go-btn {
       position: relative; z-index: 2;
       background: var(--accent-grad);
@@ -196,7 +186,7 @@
       position: relative; z-index: 3;
       width: 38px; height: 38px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      display: grid; place-items: center; font-size: 15px; font-weight: 900; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; flex-shrink: 0;
     }
     .clear-x-btn:active { transform: scale(0.9); background: var(--surface-3); }
 
@@ -218,12 +208,12 @@
     }
 
     /* =========================================================
-     * 3 MODE BUTTONS (סרט / שיר / טיקטוק)
+     * 3 MODE BUTTONS (סרט / שיר / TikTok Icon)
      * ========================================================= */
-    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; position: relative; z-index: 20; }
     .mode-chip {
       min-height: 48px; padding: 9px 8px; border-radius: 16px; font-size: 14px; font-weight: 800;
-      background: var(--surface); backdrop-filter: blur(14px);
+      background: var(--surface);
       border: 1.5px solid var(--border); color: var(--muted);
       box-shadow: var(--shadow), var(--inset-shine);
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -247,8 +237,6 @@
      * ========================================================= */
     .time-slider-card {
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 9px 14px 11px;
@@ -301,8 +289,6 @@
     .panel-card, .songCard, .vidCard {
       position: relative;
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 22px; padding: 14px; margin-bottom: 14px;
       display: flex; flex-direction: column; gap: 11px;
@@ -340,7 +326,7 @@
     .fav-star-btn {
       width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
       background: var(--surface-2); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 18px; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--muted);
     }
     .fav-star-btn.on { color: var(--fav); border-color: rgba(234, 179, 8, 0.55); background: rgba(234, 179, 8, 0.14); }
     .fav-star-btn:active { transform: scale(0.9); }
@@ -505,6 +491,7 @@
     .swipe-reel-shell {
       position: relative;
       width: 100%;
+      height: 70vh;
       height: min(640px, calc(100dvh - 235px));
       min-height: 410px;
       border-radius: 22px;
@@ -521,7 +508,7 @@
     .swipe-reel-shell:fullscreen, .swipe-reel-shell:-webkit-full-screen,
     .swipe-reel-shell.immersive-full {
       position: fixed; inset: 0; z-index: 88;
-      width: 100vw; height: 100dvh; max-height: 100dvh;
+      width: 100vw; height: 100vh; height: 100dvh; max-height: 100dvh;
       border-radius: 0; border: none;
     }
     .swipe-slide {
@@ -541,7 +528,7 @@
     }
     .swipe-act-btn {
       width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(11, 19, 38, 0.86); backdrop-filter: blur(8px);
+      background: rgba(11, 19, 38, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff; font-size: 15px; font-weight: 800;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -614,17 +601,22 @@
     }
     .fab-btn {
       pointer-events: auto; width: 46px; height: 46px; border-radius: 16px;
-      background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: var(--surface);
       border: 1px solid var(--border); color: var(--text); font-size: 16px; font-weight: 800;
-      display: grid; place-items: center; box-shadow: var(--shadow), var(--glow), var(--inset-shine);
+      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow), var(--glow), var(--inset-shine);
     }
     .fab-btn.top-btn { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .fab-btn.top-btn.show { opacity: 1; pointer-events: auto; }
 
     /* Modals */
-    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+    .mod { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 95; display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .mod.open { display: flex; }
     .sheet { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow), var(--inset-shine); }
+    .sheet-input {
+      width: 100%; padding: 12px 14px; border-radius: 13px;
+      background: var(--surface-2); border: 1.5px solid var(--border-hi);
+      color: var(--text); font-size: 14px; font-weight: 700; outline: none;
+    }
     .optGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
     .optPill {
       border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 13px;
@@ -708,7 +700,7 @@
       </div>
       <div class="brand-text">
         <strong>mov yaniv</strong>
-        <small>✓ סנכרון שרתים מלא • ללא סינון העלאות</small>
+        <small>✓ סנכרון שרתים מלא</small>
       </div>
     </div>
 
@@ -735,28 +727,27 @@
 
   <main class="main-wrap">
 
-    <!-- SEARCH BAR (Stateless - NEVER saves search history) -->
+    <!-- SEARCH BAR (Clean, Stateless) -->
     <section class="search-section" id="searchSection">
       <form class="search-box" id="searchForm" novalidate>
         <span style="color:var(--accent-2);padding-right:4px;user-select:none;">🔍</span>
-        <input type="text" id="searchIn" enterkeyhint="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="חפש סרט, שיר, סרטון טיקטוק או הדבק קישור..." />
+        <input type="text" id="searchIn" enterkeyhint="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
         <button class="clear-x-btn" id="clrSearchBtn" type="button" aria-label="נקה חיפוש" title="נקה">✕</button>
         <button class="search-go-btn" id="goSearchBtn" type="submit">חפש</button>
       </form>
       <div id="acDrop" class="acDrop"></div>
     </section>
 
-    <!-- 3 MODE BUTTONS (סרט / שיר / טיקטוק) -->
+    <!-- 3 MODE BUTTONS (סרט / שיר / TikTok Icon Only) -->
     <div class="mode-row">
       <button class="mode-chip active" data-kind="vid" type="button">🎬 סרט</button>
       <button class="mode-chip" data-kind="song" type="button">🎵 שיר</button>
-      <button class="mode-chip tiktok-chip" data-kind="tiktok" type="button" aria-label="סרטוני טיקטוק בגלילה">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <button class="mode-chip tiktok-chip" data-kind="tiktok" type="button" aria-label="פיד גלילה">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.28 0 .55.04.8.13V9.79a5.73 5.73 0 0 0-.8-.06 5.73 5.73 0 1 0 5.73 5.73V9.17a7.34 7.34 0 0 0 4.3 1.38V7.46a4.28 4.28 0 0 1-3.29-1.64Z" fill="#25F4EE" transform="translate(-0.7,-0.6)"/>
           <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.28 0 .55.04.8.13V9.79a5.73 5.73 0 0 0-.8-.06 5.73 5.73 0 1 0 5.73 5.73V9.17a7.34 7.34 0 0 0 4.3 1.38V7.46a4.28 4.28 0 0 1-3.29-1.64Z" fill="#FE2C55" transform="translate(0.7,0.6)"/>
           <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.28 0 .55.04.8.13V9.79a5.73 5.73 0 0 0-.8-.06 5.73 5.73 0 1 0 5.73 5.73V9.17a7.34 7.34 0 0 0 4.3 1.38V7.46a4.28 4.28 0 0 1-3.29-1.64Z" fill="#FFFFFF"/>
         </svg>
-        <span>טיקטוק</span>
       </button>
     </div>
 
@@ -837,7 +828,7 @@
         <button class="btn-primary" id="resyncSrvBtn" type="button" style="flex:1;padding:10px;border-radius:13px;">🔄 סנכרן שרתים עכשיו</button>
       </div>
       <p class="muted-p" style="font-size:11.5px;margin-top:2px;color:var(--success);">
-        🔒 פרטיות מלאה: ללא שמירת היסטוריית חיפושים • השרתים עוברים אוטומטית במעבר בין סרט, שיר, טיקטוק והורדות.
+        🔒 פרטיות מלאה: ללא שמירת היסטוריית חיפושים • השרתים עוברים אוטומטית במעבר בין המצבים והורדות.
       </p>
     </div>
   </div>
@@ -852,7 +843,22 @@
       <div id="dlOptMeta" class="muted-p ell"></div>
       <div style="font-size:13px;font-weight:800;">בחר קובץ / איכות להורדה ישירה ומהירה:</div>
       <div id="dlSizeGrid" class="optGrid"></div>
-      <button class="btn-touch btn-primary" id="confirmDlBtn" type="button">⬇ הורד עכשיו לפלאפון במהירות על</button>
+      <button class="btn-touch btn-primary" id="confirmDlBtn" type="button">⬇ הורד עכשיו לפלאפון</button>
+    </div>
+  </div>
+
+  <!-- New Folder Modal (Works 100% in all WebViews without window.prompt) -->
+  <div id="folderMod" class="mod">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>📁 יצירת תיקייה חדשה</strong>
+        <button class="btn-dark" data-close="folderMod" type="button" style="padding:7px 12px;border-radius:10px;">✕</button>
+      </div>
+      <input type="text" id="newFolderInput" class="sheet-input" autocomplete="off" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn-touch btn-primary" id="createFolderConfirmBtn" type="button" style="flex:1;">צור תיקייה</button>
+        <button class="btn-touch btn-dark" data-close="folderMod" type="button" style="flex:1;">ביטול</button>
+      </div>
     </div>
   </div>
 
@@ -887,7 +893,82 @@
       "use strict";
 
       /* =========================================================
-       * 1. CORE HELPERS & STATE (ZERO BARE CATCH, MAX COMPATIBILITY)
+       * 0. UNIVERSAL COMPATIBILITY POLYFILLS (WEBVIEW / MOBILE)
+       * ========================================================= */
+      if (!Promise.allSettled) {
+        Promise.allSettled = function (promises) {
+          return Promise.all(Array.from(promises).map(function (p) {
+            return Promise.resolve(p).then(
+              function (val) { return { status: "fulfilled", value: val }; },
+              function (err) { return { status: "rejected", reason: err }; }
+            );
+          }));
+        };
+      }
+      if (!Object.values) {
+        Object.values = function (obj) {
+          var res = [], keys = Object.keys(obj || {});
+          for (var i = 0; i < keys.length; i++) res.push(obj[keys[i]]);
+          return res;
+        };
+      }
+      if (!String.prototype.padStart) {
+        String.prototype.padStart = function (targetLen, padStr) {
+          var s = String(this);
+          padStr = String(padStr || " ");
+          while (s.length < targetLen) s = padStr + s;
+          return s.slice(-Math.max(targetLen, String(this).length));
+        };
+      }
+      if (typeof Element !== "undefined" && !Element.prototype.remove) {
+        Element.prototype.remove = function () {
+          if (this.parentNode) this.parentNode.removeChild(this);
+        };
+      }
+      if (typeof Element !== "undefined" && !Element.prototype.matches) {
+        Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+      }
+      if (typeof Element !== "undefined" && !Element.prototype.closest) {
+        Element.prototype.closest = function (s) {
+          var el = this;
+          do {
+            if (el.matches && el.matches(s)) return el;
+            el = el.parentElement || el.parentNode;
+          } while (el !== null && el.nodeType === 1);
+          return null;
+        };
+      }
+      if (typeof NodeList !== "undefined" && !NodeList.prototype.forEach) {
+        NodeList.prototype.forEach = Array.prototype.forEach;
+      }
+
+      function makeAbortCtrl() {
+        if (typeof AbortController !== "undefined") return new AbortController();
+        var listeners = [];
+        var ctrl = {
+          signal: {
+            aborted: false,
+            addEventListener: function (ev, fn) { if (ev === "abort" && typeof fn === "function") listeners.push(fn); },
+            removeEventListener: function (ev, fn) {
+              listeners = listeners.filter(function (f) { return f !== fn; });
+            }
+          },
+          abort: function () {
+            if (ctrl.signal.aborted) return;
+            ctrl.signal.aborted = true;
+            listeners.slice().forEach(function (fn) { try { fn(); } catch (e) {} });
+          }
+        };
+        return ctrl;
+      }
+
+      function makeAbortError() {
+        try { return new DOMException("Aborted", "AbortError"); }
+        catch (e) { var err = new Error("Aborted"); err.name = "AbortError"; return err; }
+      }
+
+      /* =========================================================
+       * 1. CORE HELPERS & STATE
        * ========================================================= */
       var FAV_STORAGE_KEY = "mov_yaniv_favorites_v1";
       try { localStorage.removeItem("mov_yaniv_query_hist_v1"); } catch (e) {}
@@ -932,14 +1013,16 @@
       function fto(u, o, ms, extSignal) {
         o = o || {};
         ms = ms || 9000;
-        var c = new AbortController();
+        var c = makeAbortCtrl();
         var t = setTimeout(function () { c.abort(); }, ms);
         var onExtAbort = function () { c.abort(); };
         if (extSignal) {
-          if (extSignal.aborted) { clearTimeout(t); return Promise.reject(new DOMException("Aborted", "AbortError")); }
+          if (extSignal.aborted) { clearTimeout(t); return Promise.reject(makeAbortError()); }
           extSignal.addEventListener("abort", onExtAbort, { once: true });
         }
-        return fetch(u, Object.assign({ credentials: "omit", referrerPolicy: "no-referrer" }, o, { signal: c.signal }))
+        var fetchOpts = Object.assign({ credentials: "omit", referrerPolicy: "no-referrer" }, o);
+        if (typeof AbortController !== "undefined") fetchOpts.signal = c.signal;
+        return fetch(u, fetchOpts)
           .finally(function () {
             clearTimeout(t);
             if (extSignal) extSignal.removeEventListener("abort", onExtAbort);
@@ -1010,6 +1093,7 @@
             SERVER_REGISTRY[i].status = ok ? "ready" : (cooldownMs ? "cooldown" : "standby");
             if (latencyMs) SERVER_REGISTRY[i].latency = round(latencyMs);
             if (cooldownMs) SERVER_REGISTRY[i].cooldownUntil = Date.now() + cooldownMs;
+            else if (ok) SERVER_REGISTRY[i].cooldownUntil = 0;
             break;
           }
         }
@@ -1032,12 +1116,14 @@
           { id: "archive", url: "https://archive.org/metadata/commuter_2020" },
           { id: "audius", url: AUDIUS_NODES[0] + "/v1/tracks/trending?limit=1&app_name=movyaniv" },
           { id: "soundfreely", url: "https://soundfreely.com/api/v1/tracks?q=music&limit=1" },
-          { id: "nasa", url: "https://images-api.nasa.gov/search?q=earth&media_type=video" }
+          { id: "nasa", url: "https://images-api.nasa.gov/search?q=earth&media_type=video" },
+          { id: "wikimedia", url: "https://commons.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json&origin=*" },
+          { id: "peertube", url: "https://peertube.tv/api/v1/videos?count=1" }
         ];
         await Promise.allSettled(checks.map(async function (chk) {
           var t0 = performance.now();
           try {
-            var r = await fto(chk.url, {}, 3500);
+            var r = await fto(chk.url, {}, 4000);
             markServerState(chk.id, r.ok, performance.now() - t0, 0);
           } catch (e) {
             markServerState(chk.id, false, 0, 0);
@@ -1050,7 +1136,7 @@
       function renderSrvGrid() {
         var g = $("srvStatusGrid"), sum = $("srvActiveSummary");
         if (!g || !sum) return;
-        var modeTxt = curKind === "song" ? "🎵 שיר (שמע + הורדות MP3)" : (curKind === "tiktok" ? "📱 טיקטוק (סרטוני גלילה + הורדות)" : "🎬 סרט (וידאו מלא + הורדות MP4)");
+        var modeTxt = curKind === "song" ? "🎵 שיר (שמע + הורדות MP3)" : (curKind === "tiktok" ? "📱 פיד גלילה (וידאו + הורדות)" : "🎬 סרט (וידאו מלא + הורדות MP4)");
         sum.innerText = "מצב מסונכרן כעת: " + modeTxt + ". המעבר בין השרתים מתבצע אוטומטית לפי הפעולה שנלחצה ועובר מיד לשרת גיבוי במקרה של עומס.";
         g.innerHTML = SERVER_REGISTRY.map(function (srv) {
           var activeForMode = srv.modes.indexOf(curKind) !== -1;
@@ -1084,8 +1170,7 @@
       }
 
       /* =========================================================
-       * 4. IMMEDIATE UI BINDING (SEARCH + CLEAR × + MODES + TABS)
-       *    Bound FIRST so Search and Clear NEVER fail to respond!
+       * 4. IMMEDIATE UI BINDING (ALL BUTTONS GUARANTEED RESPONSIVE)
        * ========================================================= */
       var searchForm = $("searchForm");
       var searchIn = $("searchIn");
@@ -1102,15 +1187,13 @@
         stopAllOtherPlayers(null);
         if (searchIn) searchIn.value = "";
         if (acDrop) acDrop.classList.remove("open");
-        if ($("resultsBox")) $("resultsBox").innerHTML = "";
-        if ($("statusLbl")) $("statusLbl").innerText = "";
-        if ($("moreBtn")) $("moreBtn").style.display = "none";
         searchSt = { q: "", page: 1, cursor: 0, seen: new Set(), items: [], bridgeTerms: [] };
         currentCardCache = new Map();
         if (curKind === "tiktok") {
           loadTikTokTrendingFeed(false);
-        } else if (searchIn) {
-          try { searchIn.focus(); } catch (err) {}
+        } else {
+          loadFeaturedMedia(curKind);
+          if (searchIn) { try { searchIn.focus(); } catch (err) {} }
         }
       }
 
@@ -1122,27 +1205,20 @@
         if (acDrop) acDrop.classList.remove("open");
         if (searchIn) { try { searchIn.blur(); } catch (err) {} }
         var q = searchIn ? searchIn.value.trim() : "";
-        if (!q && curKind === "tiktok") {
-          loadTikTokTrendingFeed(false);
+        if (!q) {
+          if (curKind === "tiktok") loadTikTokTrendingFeed(false);
+          else loadFeaturedMedia(curKind);
           return;
         }
         scheduleSearch(q, false, 0);
       }
 
-      if (clrSearchBtn) {
-        clrSearchBtn.addEventListener("click", doClearSearch);
-      }
-      if (goSearchBtn) {
-        goSearchBtn.addEventListener("click", triggerSearchNow);
-      }
-      if (searchForm) {
-        searchForm.addEventListener("submit", triggerSearchNow);
-      }
+      if (clrSearchBtn) clrSearchBtn.addEventListener("click", doClearSearch);
+      if (goSearchBtn) goSearchBtn.addEventListener("click", triggerSearchNow);
+      if (searchForm) searchForm.addEventListener("submit", triggerSearchNow);
       if (searchIn) {
         searchIn.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.keyCode === 13) {
-            triggerSearchNow(e);
-          }
+          if (e.key === "Enter" || e.keyCode === 13) triggerSearchNow(e);
         });
         searchIn.addEventListener("blur", function () {
           setTimeout(function () { if (acDrop) acDrop.classList.remove("open"); }, 180);
@@ -1184,24 +1260,23 @@
           stopAllOtherPlayers(null);
           curKind = c.dataset.kind;
           syncModeButtons(curKind);
+          switchTab("search", false, false);
           var q = searchIn ? searchIn.value.trim() : "";
           if (q) {
             scheduleSearch(q, false, 0);
           } else if (curKind === "tiktok") {
             loadTikTokTrendingFeed(false);
           } else {
-            $("resultsBox").innerHTML = "";
-            $("moreBtn").style.display = "none";
-            $("statusLbl").innerText = "";
+            loadFeaturedMedia(curKind);
           }
         });
       });
 
-      if ($("srvStatusBtn")) $("srvStatusBtn").onclick = function () { renderSrvGrid(); $("srvMod").classList.add("open"); };
-      if ($("resyncSrvBtn")) $("resyncSrvBtn").onclick = function () { T("מסנכרן שרתים..."); autoSyncServers(); };
-      if ($("logoHomeBtn")) $("logoHomeBtn").onclick = function () { switchTab("search", true, true); };
-      if ($("topDlBtn")) $("topDlBtn").onclick = function () { switchTab("downloads", true, true); };
-      if ($("topLibBtn")) $("topLibBtn").onclick = function () { switchTab("library", true, true); };
+      if ($("srvStatusBtn")) $("srvStatusBtn").addEventListener("click", function () { renderSrvGrid(); $("srvMod").classList.add("open"); });
+      if ($("resyncSrvBtn")) $("resyncSrvBtn").addEventListener("click", function () { T("מסנכרן שרתים..."); autoSyncServers(); });
+      if ($("logoHomeBtn")) $("logoHomeBtn").addEventListener("click", function () { switchTab("search", true, true); });
+      if ($("topDlBtn")) $("topDlBtn").addEventListener("click", function () { switchTab("downloads", true, true); });
+      if ($("topLibBtn")) $("topLibBtn").addEventListener("click", function () { rLib(); switchTab("library", true, true); });
       document.querySelectorAll("[data-back-search]").forEach(function (b) {
         b.addEventListener("click", function () { switchTab("search", true, true); });
       });
@@ -1316,7 +1391,7 @@
             dn = 1;
             window[cb] = function () {};
             setTimeout(function () { try { delete window[cb]; } catch (e) {} }, 30000);
-            s.remove();
+            if (s.parentNode) s.parentNode.removeChild(s);
           };
           var tm = setTimeout(function () { cl(); res(null); }, ms);
           window[cb] = function (d) { clearTimeout(tm); cl(); res(d); };
@@ -1363,7 +1438,8 @@
               span.onclick = function () { searchIn.value = txt; acDrop.classList.remove("open"); searchIn.blur(); scheduleSearch(txt, false, 0); };
               var fill = ce("button"); fill.type = "button"; fill.className = "acFillBtn"; fill.innerText = "↖";
               fill.onclick = function (e) { e.stopPropagation(); searchIn.value = txt + " "; searchIn.focus(); searchIn.dispatchEvent(new Event("input")); };
-              row.append(span, fill);
+              row.appendChild(span);
+              row.appendChild(fill);
               acDrop.appendChild(row);
             });
             acDrop.classList.add("open");
@@ -1412,7 +1488,12 @@
         if ($("timeTrackFill")) $("timeTrackFill").style.width = pct + "%";
         if ($("timeTrackThumb")) $("timeTrackThumb").style.right = pct + "%";
         if ($("timeValLbl")) $("timeValLbl").innerText = TIME_STEPS[curTimeStepIdx].label;
-        if (triggerSearch && searchIn && searchIn.value.trim()) scheduleSearch(searchIn.value, false, 0);
+        if (triggerSearch) {
+          var q = searchIn ? searchIn.value.trim() : "";
+          if (q) scheduleSearch(q, false, 0);
+          else if (curKind === "tiktok") loadTikTokTrendingFeed(false);
+          else loadFeaturedMedia(curKind);
+        }
       }
 
       (function () {
@@ -1497,10 +1578,19 @@
       }
 
       /* =========================================================
-       * 8. CLEAN SYNCHRONIZED SERVERS (TIKTOK + MOVIES + SONGS + DOWNLOADS)
+       * 8. CLEAN SYNCHRONIZED SERVERS (TIKTOK + MOVIES + SONGS)
        * ========================================================= */
+      var lastTikWmReqTs = 0;
+      async function waitTikWmSlot(signal) {
+        var now = Date.now();
+        var waitMs = max(0, 1150 - (now - lastTikWmReqTs));
+        if (waitMs > 0) {
+          await new Promise(function (res) { setTimeout(res, waitMs); });
+        }
+        if (signal && signal.aborted) throw makeAbortError();
+        lastTikWmReqTs = Date.now();
+      }
 
-      // 8A. TIKTOK SERVER (TikWM Official CORS API: Search, Trending Feed, Direct Link Extract)
       function mapTikWmItem(v, rawUserQuery, bridgeTerms) {
         var hd = absTikUrl(v.hdplay);
         var play = absTikUrl(v.play);
@@ -1512,16 +1602,16 @@
         var mp3 = absTikUrl((v.music_info && v.music_info.play) || v.music || "");
         var nickname = (v.author && (v.author.nickname || v.author.unique_id)) || "TikTok";
         var handle = (v.author && v.author.unique_id) ? "@" + v.author.unique_id : nickname;
-        var title = String(v.title || (v.music_info && v.music_info.title) || "סרטון טיקטוק").trim();
+        var title = String(v.title || (v.music_info && v.music_info.title) || "וידאו").trim();
         var dur = Number(v.duration) || 0;
         var ts = parseDateMs(v.create_time);
         var sc = rawUserQuery ? scoreSearchMatch(title, handle + " " + nickname, (v.music_info && v.music_info.title) || "", rawUserQuery, bridgeTerms) : 1500;
-        if (rawUserQuery && sc === 0) sc = 450; // TikWM search returned it for user's keyword
+        if (rawUserQuery && sc === 0) sc = 450;
 
         var filesMeta = [];
-        if (hd) filesMeta.push({ name: title.slice(0, 35) + "_TikTok_HD.mp4", size: 0, url: hd });
-        if (play) filesMeta.push({ name: title.slice(0, 35) + "_TikTok_ללא_סימן_מים.mp4", size: 0, url: play });
-        if (wm) filesMeta.push({ name: title.slice(0, 35) + "_TikTok_SD.mp4", size: 0, url: wm });
+        if (hd) filesMeta.push({ name: title.slice(0, 35) + "_HD.mp4", size: 0, url: hd });
+        if (play) filesMeta.push({ name: title.slice(0, 35) + "_Clean.mp4", size: 0, url: play });
+        if (wm) filesMeta.push({ name: title.slice(0, 35) + "_SD.mp4", size: 0, url: wm });
 
         return {
           kind: "tiktok",
@@ -1532,7 +1622,7 @@
           thumb: thumb,
           art: thumb,
           dur: dur,
-          durText: dur > 0 ? fmtDur(dur) : "TikTok MP4",
+          durText: dur > 0 ? fmtDur(dur) : "MP4",
           pubTs: ts,
           streamUrl: pool[0],
           mp4Url: hd || play || wm,
@@ -1540,9 +1630,9 @@
           altUrl: pool[1] || "",
           mediaPool: pool,
           filesMeta: filesMeta,
-          fileName: (title.slice(0, 40) || "tiktok") + ".mp4",
+          fileName: (title.slice(0, 40) || "video") + ".mp4",
           _sc: sc,
-          src: "TikTok • " + handle
+          src: handle
         };
       }
 
@@ -1551,23 +1641,24 @@
         var q = (queryList && queryList[0]) ? queryList[0].trim() : "";
         var t0 = performance.now();
         try {
+          await waitTikWmSlot(signal);
           var url = "";
           if (q && /tiktok\.com\//i.test(q)) {
             url = "https://www.tikwm.com/api/?url=" + encodeURIComponent(q) + "&hd=1";
           } else if (q) {
             url = "https://www.tikwm.com/api/feed/search?keywords=" + encodeURIComponent(q) + "&count=16&cursor=" + (cursor || 0) + "&hd=1";
           } else {
-            url = "https://www.tikwm.com/api/feed/list?region=IL&count=16";
+            url = "https://www.tikwm.com/api/feed/list?region=IL&count=18";
           }
 
           var r = await fto(url, {}, 7500, signal);
           if (!r.ok) {
-            markServerState("tikwm", false, 0, 8000);
+            markServerState("tikwm", false, 0, 5000);
             return { nextCursor: cursor, hasMore: false };
           }
           var j = await r.json();
           if (j && j.code === -1 && /limit|frequent|second/i.test(String(j.msg || ""))) {
-            markServerState("tikwm", false, 0, 9500);
+            markServerState("tikwm", false, 0, 2500);
             return { nextCursor: cursor, hasMore: false };
           }
           markServerState("tikwm", true, performance.now() - t0, 0);
@@ -1577,9 +1668,9 @@
           else if (j && j.data && Array.isArray(j.data.videos)) list = j.data.videos;
           else if (j && j.data && (j.data.play || j.data.hdplay)) list = [j.data];
 
-          // If IL trending feed is empty, fall back to global US TikTok feed
           if (!list.length && !q) {
-            var r2 = await fto("https://www.tikwm.com/api/feed/list?region=US&count=16", {}, 6500, signal);
+            await waitTikWmSlot(signal);
+            var r2 = await fto("https://www.tikwm.com/api/feed/list?region=US&count=18", {}, 6500, signal);
             if (r2.ok) {
               var j2 = await r2.json();
               list = Array.isArray(j2 && j2.data) ? j2.data : ((j2 && j2.data && j2.data.videos) || []);
@@ -1588,7 +1679,7 @@
 
           for (var i = 0; i < list.length; i++) {
             var mapped = mapTikWmItem(list[i], rawUserQuery, bridgeTerms);
-            if (mapped) onItemReady && onItemReady(mapped);
+            if (mapped && onItemReady) onItemReady(mapped);
           }
 
           return {
@@ -1597,7 +1688,7 @@
           };
         } catch (err) {
           if (err && err.name === "AbortError" && signal && signal.aborted) throw err;
-          markServerState("tikwm", false, 0, 6000);
+          markServerState("tikwm", false, 0, 4000);
           return { nextCursor: cursor, hasMore: false };
         }
       }
@@ -1705,7 +1796,7 @@
 
         var CONCURRENCY = 6;
         for (var i = 0; i < docs.length; i += CONCURRENCY) {
-          if (signal && signal.aborted) throw new DOMException("Aborted", "AbortError");
+          if (signal && signal.aborted) throw makeAbortError();
           var slice = docs.slice(i, i + CONCURRENCY);
           await Promise.allSettled(slice.map(async function (doc) {
             if (signal && signal.aborted) return;
@@ -1744,7 +1835,7 @@
             var descTxt = Array.isArray(rawDesc) ? rawDesc.join(" ") : (rawDesc || "");
             var sc = scoreSearchMatch(rawTitle, artist, descTxt, rawUserQuery, bridgeTerms);
 
-            onItemReady && onItemReady({
+            if (onItemReady) onItemReady({
               kind: wantKind === "song" ? "song" : (wantKind === "tiktok" ? "tiktok" : "vid"),
               id: "ia_" + wantKind + "_" + id,
               identifier: id,
@@ -1790,7 +1881,7 @@
           var artist = (v.channel && v.channel.displayName) || host;
           var sc = scoreSearchMatch(v.name || rawUserQuery, artist, vd.description || "", rawUserQuery, bridgeTerms);
 
-          onItemReady && onItemReady({
+          if (onItemReady) onItemReady({
             kind: wantKind === "tiktok" ? "tiktok" : "vid",
             id: "pt_" + v.uuid,
             source: "PeerTube",
@@ -1845,6 +1936,7 @@
               if (!ir.ok) return;
               var ij = await ir.json();
               var list = (ij && ij.data) || [];
+              if (list.length) markServerState("peertube", true, performance.now() - t0, 0);
               await Promise.allSettled(list.slice(0, 5).map(async function (v) {
                 if ((signal && signal.aborted) || !v.uuid) return;
                 var host = (v.account && v.account.host) || inst;
@@ -1894,7 +1986,7 @@
                 var pool = Array.from(new Set(derivs.concat(origPlayable)));
                 if (!pool.length) continue;
 
-                onItemReady && onItemReady({
+                if (onItemReady) onItemReady({
                   kind: wantKind === "tiktok" ? "tiktok" : "vid",
                   id: "wm_" + p.pageid,
                   source: "Wikimedia Commons",
@@ -1919,7 +2011,7 @@
                   .filter(function (d) { return d && d.src && /mp3|ogg|mpeg/i.test(d.type || d.src); })
                   .map(function (d) { return ensureHttps(d.src); });
                 var aPool = Array.from(new Set(aDerivs.concat([ensureHttps(info.url)])));
-                onItemReady && onItemReady({
+                if (onItemReady) onItemReady({
                   kind: "song",
                   id: "wm_" + p.pageid,
                   source: "Wikimedia Commons",
@@ -1972,7 +2064,7 @@
             var thumb = ensureHttps((linkImg && linkImg.href) || "");
             var sc = scoreSearchMatch(d.title || q, d.center || "NASA", d.description || "", rawUserQuery, bridgeTerms);
 
-            onItemReady && onItemReady(mediaType === "audio"
+            if (onItemReady) onItemReady(mediaType === "audio"
               ? {
                   kind: "song", id: "nasa_a_" + d.nasa_id, source: "NASA",
                   title: d.title || q, artist: d.center || "NASA",
@@ -1997,7 +2089,7 @@
         } catch (e) {}
       }
 
-      // 8F. SoundFreely Clean Open Music API (CORS *, direct MP3 stream + download)
+      // 8F. SoundFreely Clean Open Music API
       async function searchSoundFreelySongs(queryList, signal, rawUserQuery, bridgeTerms, onItemReady) {
         var q = queryList[0];
         if (!q) return;
@@ -2018,7 +2110,7 @@
             var artist = (x.artist && x.artist.name) || x.artist || x.author || x.creator || "SoundFreely";
             var art = ensureHttps(x.cover || x.artwork || x.image || x.thumbnail || "");
             var dur = Number(x.duration) || 0;
-            onItemReady && onItemReady({
+            if (onItemReady) onItemReady({
               kind: "song",
               id: "sf_" + (x.id || i + "_" + title),
               source: "SoundFreely",
@@ -2057,7 +2149,7 @@
             if (!x.url) continue;
             var durSec = round((Number(x.duration) || 0) / 1000);
             var u = ensureHttps(x.url);
-            onItemReady && onItemReady({
+            if (onItemReady) onItemReady({
               kind: "song", id: "ov_" + x.id, source: "Openverse",
               title: x.title || q, artist: x.creator || x.source || "Openverse",
               art: ensureHttps(x.thumbnail || ""), thumb: ensureHttps(x.thumbnail || ""),
@@ -2072,17 +2164,19 @@
         } catch (e) {}
       }
 
-      // 8H. Audius Open Audio Protocol (Multi-node automatic failover)
+      // 8H. Audius Open Audio Protocol (Trending + Search + Multi-node failover)
       async function searchAudiusSongs(queryList, page, signal, rawUserQuery, bridgeTerms, onItemReady) {
-        var q = queryList[0];
-        if (!q) return;
+        var q = queryList && queryList[0] ? queryList[0].trim() : "";
         var off = (page - 1) * 20;
         var t0 = performance.now();
         for (var n = 0; n < AUDIUS_NODES.length; n++) {
           if (signal && signal.aborted) return;
           var node = AUDIUS_NODES[n];
           try {
-            var r = await fto(node + "/v1/tracks/search?query=" + encodeURIComponent(q) + "&limit=25&offset=" + off + "&app_name=movyaniv", {}, 4800, signal);
+            var endpoint = q
+              ? node + "/v1/tracks/search?query=" + encodeURIComponent(q) + "&limit=25&offset=" + off + "&app_name=movyaniv"
+              : node + "/v1/tracks/trending?limit=20&app_name=movyaniv";
+            var r = await fto(endpoint, {}, 4800, signal);
             if (!r.ok) continue;
             var j = await r.json();
             markServerState("audius", true, performance.now() - t0, 0);
@@ -2093,15 +2187,15 @@
               var u = node + "/v1/tracks/" + t.id + "/stream?app_name=movyaniv";
               var altNode = AUDIUS_NODES[(n + 1) % AUDIUS_NODES.length];
               var altU = altNode + "/v1/tracks/" + t.id + "/stream?app_name=movyaniv";
-              onItemReady && onItemReady({
+              if (onItemReady) onItemReady({
                 kind: "song", id: "aud_" + t.id, source: "Audius",
-                title: t.title || q, artist: (t.user && t.user.name) || "Audius",
+                title: t.title || q || "Trending Track", artist: (t.user && t.user.name) || "Audius",
                 art: ensureHttps((t.artwork && t.artwork["480x480"]) || ""), thumb: ensureHttps((t.artwork && t.artwork["480x480"]) || ""),
                 streamUrl: u, mp3Url: u, altUrl: altU, mediaPool: [u, altU],
                 ext: "mp3", dur: Number(t.duration) || 0,
                 pubTs: parseDateMs(t.release_date || t.created_at),
                 fileName: (t.title || "song").slice(0, 40) + ".mp3",
-                _sc: scoreSearchMatch(t.title || q, (t.user && t.user.name) || "", t.genre || "", rawUserQuery, bridgeTerms),
+                _sc: q ? scoreSearchMatch(t.title || q, (t.user && t.user.name) || "", t.genre || "", rawUserQuery, bridgeTerms) : 1200,
                 src: "Audius • " + fmtDur(t.duration)
               });
             }
@@ -2110,13 +2204,16 @@
         }
       }
 
-      // 8I. Deezer Public Catalog via JSONP
+      // 8I. Deezer Public Catalog via JSONP (Chart + Search)
       async function searchDeezerSongs(queryList, page, signal, rawUserQuery, bridgeTerms, onItemReady) {
-        var q = queryList[0];
-        if (!q || (signal && signal.aborted)) return;
+        var q = queryList && queryList[0] ? queryList[0].trim() : "";
+        if (signal && signal.aborted) return;
         var index = (page - 1) * 20;
         var t0 = performance.now();
-        var d = await jsonp("https://api.deezer.com/search?q=" + encodeURIComponent(q) + "&index=" + index + "&limit=25&output=jsonp", 4200);
+        var endpoint = q
+          ? "https://api.deezer.com/search?q=" + encodeURIComponent(q) + "&index=" + index + "&limit=25&output=jsonp"
+          : "https://api.deezer.com/chart/0/tracks?limit=20&output=jsonp";
+        var d = await jsonp(endpoint, 4200);
         var arr = Array.isArray(d && d.data) ? d.data : [];
         if (arr.length) markServerState("deezer", true, performance.now() - t0, 0);
         for (var i = 0; i < arr.length; i++) {
@@ -2124,10 +2221,10 @@
           if (!x.preview) continue;
           var u = ensureHttps(x.preview);
           var art = ensureHttps((x.album && (x.album.cover_big || x.album.cover_medium)) || (x.artist && x.artist.picture_medium) || "");
-          var title = x.title || q;
+          var title = x.title || q || "Deezer Track";
           var artist = (x.artist && x.artist.name) || "Deezer";
-          var sc = scoreSearchMatch(title, artist, (x.album && x.album.title) || "", rawUserQuery, bridgeTerms);
-          onItemReady && onItemReady({
+          var sc = q ? scoreSearchMatch(title, artist, (x.album && x.album.title) || "", rawUserQuery, bridgeTerms) : 1400;
+          if (onItemReady) onItemReady({
             kind: "song",
             id: "dz_" + x.id,
             source: "Deezer",
@@ -2148,7 +2245,7 @@
         }
       }
 
-      // 8J. Apple iTunes Official Public Search API (Songs, Music Videos, Movies)
+      // 8J. Apple iTunes Official Public Search API
       async function searchItunesOfficial(queryList, wantKind, signal, rawUserQuery, bridgeTerms, onItemReady) {
         var q = queryList[0];
         if (!q || (signal && signal.aborted)) return;
@@ -2173,7 +2270,7 @@
             var ts = parseDateMs(x.releaseDate);
 
             if (wantKind === "song") {
-              onItemReady && onItemReady({
+              if (onItemReady) onItemReady({
                 kind: "song", id: "it_s_" + (x.trackId || u), source: "Apple iTunes",
                 title: title, artist: artist, art: art, thumb: art,
                 streamUrl: u, mp3Url: u, mediaPool: [u],
@@ -2182,7 +2279,7 @@
                 _sc: sc, src: "Apple שמע"
               });
             } else {
-              onItemReady && onItemReady({
+              if (onItemReady) onItemReady({
                 kind: wantKind === "tiktok" ? "tiktok" : "vid",
                 id: "it_v_" + (x.trackId || u), source: "Apple iTunes",
                 title: title, artist: artist, thumb: art,
@@ -2199,7 +2296,7 @@
       }
 
       /* =========================================================
-       * 9. FAST STREAMING DOWNLOAD ENGINE (MULTI-MIRROR AUTO-FAILOVER)
+       * 9. FAST STREAMING DOWNLOAD ENGINE
        * ========================================================= */
       function isHtmlBlockChunk(u8) {
         if (!u8 || u8.length < 6) return false;
@@ -2214,9 +2311,11 @@
         for (var i = 0; i < list.length; i++) {
           var u = list[i];
           try {
-            var ctrl = new AbortController();
+            var ctrl = makeAbortCtrl();
             var timer = setTimeout(function () { ctrl.abort(); }, 12000);
-            var r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", signal: ctrl.signal });
+            var fOpts = { credentials: "omit", referrerPolicy: "no-referrer" };
+            if (typeof AbortController !== "undefined") fOpts.signal = ctrl.signal;
+            var r = await fetch(u, fOpts);
             clearTimeout(timer);
             if (!r.ok) continue;
             var ct = (r.headers.get("content-type") || "").toLowerCase();
@@ -2231,7 +2330,7 @@
             if (!r.body || !r.body.getReader) {
               var bl = await r.blob();
               if (bl.size < 512) continue;
-              onProgress && onProgress(100, bl.size, "");
+              if (onProgress) onProgress(100, bl.size, "");
               return { blob: forceMime ? new Blob([bl], { type: forceMime }) : bl };
             }
 
@@ -2260,11 +2359,11 @@
                 var pct = tot > 0
                   ? min(99, max(5, round((rec / tot) * 99)))
                   : min(96, max(10, round(96 * (1 - Math.exp(-rec / (5 * 1024 * 1024))))));
-                onProgress && onProgress(pct, rec, mbps.toFixed(1));
+                if (onProgress) onProgress(pct, rec, mbps.toFixed(1));
               }
             }
             if (rec >= 512) {
-              onProgress && onProgress(100, rec, "");
+              if (onProgress) onProgress(100, rec, "");
               return { blob: new Blob(chunks, { type: forceMime || ct || "application/octet-stream" }) };
             }
           } catch (e) {}
@@ -2306,9 +2405,9 @@
       var db = null;
       var folders = (function () {
         try {
-          return JSON.parse(localStorage.getItem("my_flds_v3") || '[{"id":"favs","name":"⭐ מועדפים"},{"id":"all","name":"הכל בתיקייה"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים וטיקטוק"}]');
+          return JSON.parse(localStorage.getItem("my_flds_v3") || '[{"id":"favs","name":"⭐ מועדפים"},{"id":"all","name":"הכל בתיקייה"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים"}]');
         } catch (e) {
-          return [{"id":"favs","name":"⭐ מועדפים"},{"id":"all","name":"הכל בתיקייה"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים וטיקטוק"}];
+          return [{"id":"favs","name":"⭐ מועדפים"},{"id":"all","name":"הכל בתיקייה"},{"id":"ש","name":"ש - שירים"},{"id":"ס","name":"ס - סרטים"}];
         }
       })();
       var curFld = "favs", libs = [];
@@ -2316,19 +2415,42 @@
       function initDB() {
         return new Promise(function (res) {
           if (!("indexedDB" in window)) return res();
+          var done = false;
+          var finish = function () { if (!done) { done = true; res(); } };
+          setTimeout(finish, 1500);
           try {
             var req = indexedDB.open("MovYanivDB_v2", 1);
             req.onupgradeneeded = function (e) {
               var d = e.target.result;
               if (!d.objectStoreNames.contains("media")) d.createObjectStore("media", { keyPath: "id" });
             };
-            req.onsuccess = function (e) { db = e.target.result; res(); };
-            req.onerror = function () { res(); };
-          } catch (e) { res(); }
+            req.onsuccess = function (e) { db = e.target.result; finish(); };
+            req.onerror = finish;
+            req.onblocked = finish;
+          } catch (e) { finish(); }
         });
       }
-      var txw = function (fn) { return new Promise(function (r) { if (!db) return r(); var t = db.transaction("media", "readwrite"); fn(t.objectStore("media")); t.oncomplete = r; t.onerror = r; }); };
-      var txr = function () { return new Promise(function (r) { if (!db) return r([]); db.transaction("media", "readonly").objectStore("media").getAll().onsuccess = function (e) { r(e.target.result || []); }; }); };
+      var txw = function (fn) {
+        return new Promise(function (r) {
+          if (!db) return r();
+          try {
+            var t = db.transaction("media", "readwrite");
+            fn(t.objectStore("media"));
+            t.oncomplete = r;
+            t.onerror = r;
+          } catch (e) { r(); }
+        });
+      };
+      var txr = function () {
+        return new Promise(function (r) {
+          if (!db) return r([]);
+          try {
+            var req = db.transaction("media", "readonly").objectStore("media").getAll();
+            req.onsuccess = function (e) { r(e.target.result || []); };
+            req.onerror = function () { r([]); };
+          } catch (e) { r([]); }
+        });
+      };
 
       async function lLb() {
         libs = (await txr()).sort(function (a, b) { return (b.pubTs || b.ts) - (a.pubTs || a.ts); });
@@ -2369,8 +2491,8 @@
         $("permModTxt").innerText = 'בחר הרשאה עבור "' + title + '" — לשמור בתיקייה או למחוק לצמיתות?';
         $("permMod").classList.add("open");
       }
-      if ($("permKeepBtn")) $("permKeepBtn").onclick = function () { pendingPermDelId = null; $("permMod").classList.remove("open"); T("נשמר בתיקייה"); };
-      if ($("permDelBtn")) $("permDelBtn").onclick = async function () {
+      if ($("permKeepBtn")) $("permKeepBtn").addEventListener("click", function () { pendingPermDelId = null; $("permMod").classList.remove("open"); T("נשמר בתיקייה"); });
+      if ($("permDelBtn")) $("permDelBtn").addEventListener("click", async function () {
         if (!pendingPermDelId) return;
         stopAllOtherPlayers(null);
         await txw(function (s) { s.delete(pendingPermDelId); });
@@ -2378,17 +2500,26 @@
         $("permMod").classList.remove("open");
         await lLb();
         T("נמחק מהתיקייה");
-      };
+      });
 
-      if ($("newFolderBtn")) $("newFolderBtn").onclick = function () {
-        var nm = prompt("שם תיקייה חדשה:");
-        if (!nm || !nm.trim()) return;
-        var f = { id: "f_" + Date.now(), name: nm.trim() };
+      if ($("newFolderBtn")) $("newFolderBtn").addEventListener("click", function () {
+        if ($("newFolderInput")) $("newFolderInput").value = "";
+        if ($("folderMod")) {
+          $("folderMod").classList.add("open");
+          setTimeout(function () { try { $("newFolderInput").focus(); } catch (e) {} }, 80);
+        }
+      });
+      if ($("createFolderConfirmBtn")) $("createFolderConfirmBtn").addEventListener("click", function () {
+        var nm = $("newFolderInput") ? $("newFolderInput").value.trim() : "";
+        if (!nm) return T("הזן שם לתיקייה");
+        var f = { id: "f_" + Date.now(), name: nm };
         folders.push(f);
         try { localStorage.setItem("my_flds_v3", JSON.stringify(folders)); } catch (e) {}
         curFld = f.id;
+        $("folderMod").classList.remove("open");
         rLib();
-      };
+        T("✅ נוצרה תיקייה: " + nm);
+      });
 
       function rLib() {
         var ft = $("fldTabs"), g = $("libGrid");
@@ -2400,7 +2531,7 @@
           : (curFld === "all" ? libs : libs.filter(function (x) { return x.folderId === curFld; }));
         g.innerHTML = "";
         if (!list.length) {
-          g.innerHTML = '<p class="muted-p" style="text-align:center;padding:18px 0;">' + (curFld === "favs" ? "עדיין אין מועדפים שמורים. לחץ ☆ ליד כל סרט, שיר או טיקטוק כדי לשמור." : "התיקייה ריקה.") + "</p>";
+          g.innerHTML = '<p class="muted-p" style="text-align:center;padding:18px 0;">' + (curFld === "favs" ? "עדיין אין מועדפים שמורים. לחץ ☆ ליד כל סרט או שיר כדי לשמור." : "התיקייה ריקה.") + "</p>";
           return;
         }
         list.forEach(function (it) {
@@ -2427,7 +2558,13 @@
           var base = origFileName.split("/").pop().replace(/[<>:"/\\|?*]/g, "_").replace(/\.[^.]+$/, "");
           if (base) return base.slice(0, 65) + "." + actualExt;
         }
-        var c = function (s) { return String(s || "").replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 65); };
+        var c = function (s) {
+          return String(s || "")
+            .replace(/[^a-zA-Z0-9\u0590-\u05FF\u0600-\u06FF\u0400-\u04FF\s_-]/g, "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 65);
+        };
         if (ext === "mp3" && artist && c(title).toLowerCase().indexOf(c(artist).toLowerCase()) === -1) {
           return c(artist) + " - " + c(title) + "." + actualExt;
         }
@@ -2470,7 +2607,8 @@
         var neutralBlob = new Blob([blob], { type: "application/octet-stream" });
         var u = URL.createObjectURL(neutralBlob), a = ce("a");
         a.href = u; a.download = filename; a.style.display = "none";
-        document.body.appendChild(a); a.click(); a.remove();
+        document.body.appendChild(a); a.click();
+        if (a.parentNode) a.parentNode.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(u); }, 120000);
       }
 
@@ -2483,7 +2621,7 @@
         a.style.display = "none";
         document.body.appendChild(a);
         a.click();
-        a.remove();
+        if (a.parentNode) a.parentNode.removeChild(a);
       }
 
       function openDownloadQualityModal(item, ext) {
@@ -2526,11 +2664,11 @@
         $("dlOptMod").classList.add("open");
       }
 
-      if ($("confirmDlBtn")) $("confirmDlBtn").onclick = function () {
+      if ($("confirmDlBtn")) $("confirmDlBtn").addEventListener("click", function () {
         if (!dlCtx) return;
         $("dlOptMod").classList.remove("open");
         executePhoneDownload(dlCtx, dlExt, dlSelectedUrl, dlSelectedName);
-      };
+      });
 
       async function executePhoneDownload(item, ext, chosenUrl, chosenName) {
         var folder = ext === "mp3" ? "ש" : "ס";
@@ -2603,10 +2741,10 @@
         var b = e.target.closest("[data-retry-dl]");
         if (b) { var j = downloadsMap.get(b.dataset.retryDl); if (j) executePhoneDownload(j.item, j.ext, j.chosenUrl, j.chosenName); }
       });
-      if ($("clearDoneDlBtn")) $("clearDoneDlBtn").onclick = function () {
+      if ($("clearDoneDlBtn")) $("clearDoneDlBtn").addEventListener("click", function () {
         downloadsMap.forEach(function (j, k) { if (j.status === "done") downloadsMap.delete(k); });
         renderDownloadsList();
-      };
+      });
 
       /* =========================================================
        * 12. LEAK-FREE FINGER-SCRUB HELPER
@@ -2714,16 +2852,21 @@
         var fwd10 = ce("button"); fwd10.type = "button"; fwd10.className = "seek10Btn"; fwd10.innerHTML = "10+ ↻";
         var tm = ce("span"); tm.className = "vtime"; tm.innerText = "0:00 / " + (tr.dur ? fmtTm(tr.dur) : "0:00");
 
-        mainGrp.append(back10, pb, fwd10);
-        btnsRow.append(mainGrp, tm);
+        mainGrp.appendChild(back10);
+        mainGrp.appendChild(pb);
+        mainGrp.appendChild(fwd10);
+        btnsRow.appendChild(mainGrp);
+        btnsRow.appendChild(tm);
 
         var scrubTrack = ce("div"); scrubTrack.className = "scrubTrack";
         var scrubBg = ce("div"); scrubBg.className = "scrubBg";
         var scrubFill = ce("div"); scrubFill.className = "scrubFill";
         var scrubThumb = ce("div"); scrubThumb.className = "scrubThumb";
-        scrubBg.append(scrubFill, scrubThumb);
+        scrubBg.appendChild(scrubFill);
+        scrubBg.appendChild(scrubThumb);
         scrubTrack.appendChild(scrubBg);
-        ctrl.append(btnsRow, scrubTrack);
+        ctrl.appendChild(btnsRow);
+        ctrl.appendChild(scrubTrack);
 
         var showSongSpinner = function () { pb.classList.remove("is-pause"); pb.innerHTML = '<span class="btn-spin-ring"></span>'; };
         var showSongPlay = function () { pb.classList.remove("is-pause"); pb.textContent = "▶"; };
@@ -2752,6 +2895,7 @@
         var initAudioSrc = function () {
           if (loaded) return;
           loaded = 1;
+          au.preload = "auto";
           if (pool[0]) { au.src = pool[0]; au.load(); }
         };
 
@@ -2838,12 +2982,13 @@
           btns.appendChild(saveBtn);
         }
 
-        card.append(ctrl, btns);
+        card.appendChild(ctrl);
+        card.appendChild(btns);
         return card;
       }
 
       /* =========================================================
-       * 14. PURE HTML5 VIDEO PLAYER (SWITCHING-SAFE & MOBILE-SAFE)
+       * 14. PURE HTML5 VIDEO PLAYER
        * ========================================================= */
       function buildInteractiveVideoBox(item, containerEl, isSwipeSlide, fullscreenTarget, rootCardEl) {
         var v = ce("video");
@@ -2867,7 +3012,8 @@
         var rightRipple = ce("div"); rightRipple.className = "seekRipple"; rightRipple.innerText = "+10 שנ' ⏩";
         leftZone.appendChild(leftRipple);
         rightZone.appendChild(rightRipple);
-        touchLayer.append(leftZone, rightZone);
+        touchLayer.appendChild(leftZone);
+        touchLayer.appendChild(rightZone);
 
         var centerOv = ce("div"); centerOv.className = "vCenterOverlay";
         var playBtn = ce("button"); playBtn.type = "button"; playBtn.className = "vplay"; playBtn.innerText = "▶";
@@ -2879,7 +3025,8 @@
         var vScrubBg = ce("div"); vScrubBg.className = "scrubBg";
         var vScrubFill = ce("div"); vScrubFill.className = "scrubFill";
         var vScrubThumb = ce("div"); vScrubThumb.className = "scrubThumb";
-        vScrubBg.append(vScrubFill, vScrubThumb);
+        vScrubBg.appendChild(vScrubFill);
+        vScrubBg.appendChild(vScrubThumb);
         vScrubTrack.appendChild(vScrubBg);
 
         var hudControls = ce("div"); hudControls.className = "vHudControls";
@@ -2889,11 +3036,17 @@
         var muteBtn = ce("button"); muteBtn.type = "button"; muteBtn.className = "vHudBtn"; muteBtn.innerText = "🔊";
         var spdBtn = ce("button"); spdBtn.type = "button"; spdBtn.className = "vHudBtn"; spdBtn.innerText = "1x";
         var hudTime = ce("span"); hudTime.className = "vHudTime"; hudTime.innerText = "0:00 / " + (item.dur ? fmtTm(item.dur) : "0:00");
-        hudLeft.append(vBack10, vFwd10, muteBtn, spdBtn, hudTime);
+        hudLeft.appendChild(vBack10);
+        hudLeft.appendChild(vFwd10);
+        hudLeft.appendChild(muteBtn);
+        hudLeft.appendChild(spdBtn);
+        hudLeft.appendChild(hudTime);
 
         var fsBtn = ce("button"); fsBtn.type = "button"; fsBtn.className = "vHudBtn"; fsBtn.innerText = "⛶ מסך מלא";
-        hudControls.append(hudLeft, fsBtn);
-        hudBar.append(vScrubTrack, hudControls);
+        hudControls.appendChild(hudLeft);
+        hudControls.appendChild(fsBtn);
+        hudBar.appendChild(vScrubTrack);
+        hudBar.appendChild(hudControls);
 
         var spinOv = ce("div"); spinOv.className = "vspin"; spinOv.innerHTML = '<div class="spin-ring"></div>';
         if (item.durText && !isSwipeSlide) { var tg = ce("div"); tg.className = "vtag"; tg.innerText = item.durText; containerEl.appendChild(tg); }
@@ -3188,7 +3341,11 @@
           }
         };
 
-        containerEl.append(v, touchLayer, centerOv, hudBar, spinOv);
+        containerEl.appendChild(v);
+        containerEl.appendChild(touchLayer);
+        containerEl.appendChild(centerOv);
+        containerEl.appendChild(hudBar);
+        containerEl.appendChild(spinOv);
         return { v: v, startFastPlay: startFastPlay, forceStop: playerCtrl.forceStop, prewarm: playerCtrl.prewarm };
       }
 
@@ -3242,12 +3399,13 @@
           btns.appendChild(saveBtn);
         }
 
-        card.append(w, btns);
+        card.appendChild(w);
+        card.appendChild(btns);
         return card;
       }
 
       /* =========================================================
-       * 15. FULL-SCREEN TIKTOK FINGER-SWIPE REEL + INFINITE SCROLL
+       * 15. FULL-SCREEN FINGER-SWIPE REEL + INFINITE SCROLL
        * ========================================================= */
       var swipeObserver = null, swipeUserStarted = false, swipeLoadingMore = false, swipeHasMore = true;
 
@@ -3260,7 +3418,7 @@
           loaderEl = ce("div");
           loaderEl.id = "swipeLoaderSlide";
           loaderEl.className = "swipe-loader-slide";
-          loaderEl.innerHTML = '<span class="spin-ring" style="width:24px;height:24px;border-width:3px;border-top-color:#25F4EE;"></span><span>טוען עוד סרטוני טיקטוק...</span>';
+          loaderEl.innerHTML = '<span class="spin-ring" style="width:24px;height:24px;border-width:3px;border-top-color:#25F4EE;"></span><span>טוען עוד סרטונים...</span>';
           shell.appendChild(loaderEl);
         }
         try {
@@ -3272,11 +3430,11 @@
           var ttRes = await searchTikTokVideos(qVariants, searchSt.cursor, sig, q, searchSt.bridgeTerms || [], function (it) { extraBatch.push(it); });
           searchSt.cursor = ttRes.nextCursor;
 
-          // Automatic server failover: if TikWM rate-limited/empty, seamlessly pull vertical/short videos from PeerTube + Archive
-          if (extraBatch.length < 4 && q) {
+          if (extraBatch.length < 4) {
+            var fbQ = q ? qVariants : ["music"];
             await Promise.allSettled([
-              searchSepiaVideos(qVariants, "tiktok", searchSt.page, sig, q, searchSt.bridgeTerms || [], function (it) { extraBatch.push(it); }),
-              searchInternetArchive(qVariants, "tiktok", searchSt.page, sig, q, searchSt.bridgeTerms || [], function (it) { extraBatch.push(it); })
+              searchSepiaVideos(fbQ, "tiktok", searchSt.page, sig, q || "music", searchSt.bridgeTerms || [], function (it) { extraBatch.push(it); }),
+              searchInternetArchive(fbQ, "tiktok", searchSt.page, sig, q || "music", searchSt.bridgeTerms || [], function (it) { extraBatch.push(it); })
             ]);
           }
 
@@ -3294,7 +3452,7 @@
           } else {
             searchSt.items = searchSt.items.concat(fresh);
             renderSwipeTikTokReel(fresh, true);
-            $("statusLbl").innerText = "✅ " + searchSt.items.length + " סרטוני טיקטוק • החלק באצבע למעלה ולמטה";
+            $("statusLbl").innerText = "✅ " + searchSt.items.length + " סרטונים • החלק באצבע למעלה ולמטה";
           }
         } catch (e) {
           var oldLoader2 = $("swipeLoaderSlide");
@@ -3317,23 +3475,25 @@
           swipeHasMore = true;
           if (swipeObserver) swipeObserver.disconnect();
 
-          swipeObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              var slide = entry.target;
-              var ctrl = slide._vidCtrl;
-              if (!ctrl) return;
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
-                if (swipeUserStarted) ctrl.startFastPlay();
-                var nextSlide = slide.nextElementSibling;
-                if (nextSlide && nextSlide._vidCtrl) nextSlide._vidCtrl.prewarm();
-                var slides = Array.from(shell.querySelectorAll(".swipe-slide"));
-                var idx = slides.indexOf(slide);
-                if (idx >= slides.length - 2) triggerSwipeLoadMore();
-              } else {
-                ctrl.forceStop();
-              }
-            });
-          }, { root: shell, threshold: [0.65] });
+          if (typeof IntersectionObserver !== "undefined") {
+            swipeObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                var slide = entry.target;
+                var ctrl = slide._vidCtrl;
+                if (!ctrl) return;
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+                  if (swipeUserStarted) ctrl.startFastPlay();
+                  var nextSlide = slide.nextElementSibling;
+                  if (nextSlide && nextSlide._vidCtrl) nextSlide._vidCtrl.prewarm();
+                  var slides = Array.from(shell.querySelectorAll(".swipe-slide"));
+                  var idx = slides.indexOf(slide);
+                  if (idx >= slides.length - 2) triggerSwipeLoadMore();
+                } else {
+                  ctrl.forceStop();
+                }
+              });
+            }, { root: shell, threshold: [0.65] });
+          }
         }
 
         var startIdx = shell.querySelectorAll(".swipe-slide").length;
@@ -3344,11 +3504,11 @@
           vidCtrl.v.addEventListener("play", function () { swipeUserStarted = true; }, { once: true });
 
           var badge = ce("div"); badge.className = "swipe-count-pill";
-          badge.innerHTML = "<span>" + (item.source === "TikTok" ? "TikTok" : item.source) + " • #" + (startIdx + offset + 1) + " • החלק ↑↓</span>";
+          badge.innerHTML = "<span>#" + (startIdx + offset + 1) + " • החלק ↑↓</span>";
 
           var meta = ce("div"); meta.className = "swipe-meta-bar";
           meta.innerHTML =
-            '<div class="ell" style="font-size:14.5px;font-weight:900;">' + (item.title || "TikTok") + "</div>" +
+            '<div class="ell" style="font-size:14.5px;font-weight:900;">' + (item.title || "וידאו") + "</div>" +
             '<div style="font-size:11.5px;opacity:0.9;">' + (item.artist || "") + (item.pubTs ? " • " + fmtHebDate(item.pubTs) : "") + "</div>";
 
           var side = ce("div"); side.className = "swipe-side-actions";
@@ -3367,7 +3527,8 @@
           bMp4.innerHTML = "⬇<span>MP4</span>";
           bMp4.onclick = function (e) { e.stopPropagation(); openDownloadQualityModal(item, "mp4"); };
 
-          side.append(bFav, bMp4);
+          side.appendChild(bFav);
+          side.appendChild(bMp4);
 
           if (item.mp3Url) {
             var bMp3 = ce("button"); bMp3.type = "button"; bMp3.className = "swipe-act-btn";
@@ -3397,17 +3558,20 @@
             }
           };
 
-          side.append(bSave, bFs);
-          slide.append(badge, meta, side);
+          side.appendChild(bSave);
+          side.appendChild(bFs);
+          slide.appendChild(badge);
+          slide.appendChild(meta);
+          slide.appendChild(side);
           shell.appendChild(slide);
-          swipeObserver.observe(slide);
+          if (swipeObserver) swipeObserver.observe(slide);
           if (startIdx + offset === 0) vidCtrl.prewarm();
         });
       }
 
       async function loadTikTokTrendingFeed(append) {
         if (activeSearchAbort) activeSearchAbort.abort();
-        activeSearchAbort = new AbortController();
+        activeSearchAbort = makeAbortCtrl();
         var mySignal = activeSearchAbort.signal;
         var seq = ++searchSeq;
         var box = $("resultsBox"), st = $("statusLbl");
@@ -3415,8 +3579,8 @@
           stopAllOtherPlayers(null);
           switchTab("search", false, false);
           searchSt = { q: "", page: 1, cursor: 0, seen: new Set(), items: [], bridgeTerms: [] };
-          box.innerHTML = '<div class="spin-box"><div class="spin-ring" style="border-top-color:#FE2C55;"></div><span>טוען סרטוני טיקטוק לגלילה...</span></div>';
-          st.innerText = "מתחבר לשרת טיקטוק...";
+          box.innerHTML = '<div class="spin-box"><div class="spin-ring" style="border-top-color:#FE2C55;"></div><span>טוען פיד גלילה...</span></div>';
+          st.innerText = "מתחבר לשרתי הווידאו...";
           $("moreBtn").style.display = "none";
         }
 
@@ -3432,28 +3596,92 @@
         if (seq !== searchSeq) return;
         searchSt.cursor = ttRes.nextCursor;
 
-        // Automatic fallback if TikWM trending is temporarily rate-limited
         if (!collected.length) {
           await Promise.allSettled([
-            searchSepiaVideos(["tiktok"], "tiktok", 1, mySignal, "tiktok", [], function (it) { collected.push(it); }),
-            searchNasaMedia(["space"], "tiktok", 1, mySignal, "space", [], function (it) { collected.push(it); })
+            searchSepiaVideos(["music"], "tiktok", 1, mySignal, "music", [], function (it) {
+              var k = (it.streamUrl || it.id || "").toLowerCase();
+              if (k && !searchSt.seen.has(k)) { searchSt.seen.add(k); collected.push(it); }
+            }),
+            searchNasaMedia(["earth"], "tiktok", 1, mySignal, "earth", [], function (it) {
+              var k = (it.streamUrl || it.id || "").toLowerCase();
+              if (k && !searchSt.seen.has(k)) { searchSt.seen.add(k); collected.push(it); }
+            })
           ]);
         }
 
         if (seq !== searchSeq) return;
         if (!collected.length) {
           box.innerHTML = "";
-          st.innerText = "הקלד נושא בחיפוש או המתן כמה שניות ולחץ שוב על טיקטוק";
+          st.innerText = "הקלד נושא בחיפוש או לחץ שוב בעוד מספר שניות";
           return;
         }
         searchSt.items = collected;
         renderSwipeTikTokReel(collected, false);
-        st.innerText = "✅ " + collected.length + " סרטוני טיקטוק • החלק באצבע ↑↓";
+        st.innerText = "✅ " + collected.length + " סרטונים • החלק באצבע ↑↓";
       }
 
       /* =========================================================
-       * 16. UNIFIED SEARCH CONTROLLER (AUTO-SWITCHES SERVERS BY MODE)
+       * 16. FEATURED LOADER (WHEN SEARCH BAR IS EMPTY) & SEARCH CONTROLLER
        * ========================================================= */
+      async function loadFeaturedMedia(wantKind) {
+        if (wantKind === "tiktok") return loadTikTokTrendingFeed(false);
+        if (activeSearchAbort) activeSearchAbort.abort();
+        activeSearchAbort = makeAbortCtrl();
+        var mySignal = activeSearchAbort.signal;
+        var seq = ++searchSeq;
+        stopAllOtherPlayers(null);
+        currentCardCache = new Map();
+        searchSt = { q: "", page: 1, cursor: 0, seen: new Set(), items: [], bridgeTerms: [] };
+
+        var box = $("resultsBox"), st = $("statusLbl"), moreBtn = $("moreBtn");
+        moreBtn.style.display = "none";
+        box.innerHTML = '<div class="spin-box"><div class="spin-ring"></div><span>טוען תכנים פופולריים מהשרתים...</span></div>';
+        st.innerText = "מסנכרן שרתים...";
+
+        var renderTimer = null;
+        var flushFeatured = function () {
+          if (seq !== searchSeq) return;
+          clearTimeout(renderTimer);
+          renderTimer = null;
+          var sorted = sortByExactRelevance(searchSt.items);
+          if (!sorted.length) return;
+          reconcileResultsDOM(box, sorted, function (it) { return wantKind === "song" ? buildSongCard(it, false) : buildVidCard(it, false); }, currentCardCache);
+          st.innerText = "✅ " + sorted.length + (wantKind === "song" ? " שירים מומלצים מוכנים לניגון והורדה" : " סרטים פופולריים מוכנים לצפייה והורדה");
+        };
+
+        var collectFeatured = function (item) {
+          if (seq !== searchSeq) return;
+          var cut = getTfCut();
+          if (cut > 0 && (item.pubTs || 0) < cut) return;
+          var k = (item.identifier || item.streamUrl || item.id || "").toLowerCase();
+          if (!k || searchSt.seen.has(k)) return;
+          searchSt.seen.add(k);
+          searchSt.items.push(item);
+          if (!renderTimer) renderTimer = setTimeout(flushFeatured, 260);
+        };
+
+        if (wantKind === "song") {
+          await Promise.allSettled([
+            searchDeezerSongs([""], 1, mySignal, "", [], collectFeatured),
+            searchAudiusSongs([""], 1, mySignal, "", [], collectFeatured),
+            searchSoundFreelySongs(["music"], mySignal, "music", [], collectFeatured)
+          ]);
+        } else {
+          await Promise.allSettled([
+            searchInternetArchive(["cinema"], "vid", 1, mySignal, "cinema", [], collectFeatured),
+            searchSepiaVideos(["nature"], "vid", 1, mySignal, "nature", [], collectFeatured),
+            searchNasaMedia(["space"], "vid", 1, mySignal, "space", [], collectFeatured)
+          ]);
+        }
+
+        if (seq !== searchSeq) return;
+        flushFeatured();
+        if (!searchSt.items.length) {
+          box.innerHTML = "";
+          st.innerText = "הזן מילת חיפוש כדי למצוא תוצאות";
+        }
+      }
+
       function isAnyMediaPlayingIn(container) {
         return Array.from(container.querySelectorAll("audio, video")).some(function (el) { return !el.paused && !el.ended; });
       }
@@ -3500,7 +3728,6 @@
       }
 
       function runKindTasks(qList, wantKind, page, signal, rawQuery, bridgeTerms, onItem) {
-        // Direct TikTok link pasted anywhere -> resolve immediately via TikWM!
         if (rawQuery && /tiktok\.com\//i.test(rawQuery)) {
           return [
             searchTikTokVideos([rawQuery], 0, signal, rawQuery, bridgeTerms, onItem)
@@ -3547,12 +3774,11 @@
       async function runExactSearch(rawInput, append) {
         var raw = String(rawInput || "").trim();
         if (!raw) {
-          if (curKind === "tiktok") return loadTikTokTrendingFeed(false);
-          return T("הקלד מה ברצונך לחפש");
+          return loadFeaturedMedia(curKind);
         }
 
         if (activeSearchAbort) activeSearchAbort.abort();
-        activeSearchAbort = new AbortController();
+        activeSearchAbort = makeAbortCtrl();
         var mySignal = activeSearchAbort.signal;
 
         if (!append) {
@@ -3567,7 +3793,7 @@
         if (!append) {
           searchSt = { q: raw, page: 1, cursor: 0, seen: new Set(), items: [], bridgeTerms: [] };
           box.innerHTML = '<div class="spin-box"><div class="spin-ring"></div><span>מחפש "' + raw + '" בשרתים המסונכרנים...</span></div>';
-          st.innerText = 'נצמד לפקודה "' + raw + '" • מפעיל שרתים תואמים...';
+          st.innerText = 'מחפש "' + raw + '"...';
           moreBtn.style.display = "none";
         } else {
           searchSt.page++;
@@ -3592,7 +3818,7 @@
               searchSt.items = sortedTik;
               if (sortedTik.length) {
                 renderSwipeTikTokReel(sortedTik, false);
-                st.innerText = "✅ " + sortedTik.length + ' סרטוני טיקטוק עבור "' + q + '" • החלק באצבע ↑↓';
+                st.innerText = "✅ " + sortedTik.length + ' תוצאות עבור "' + q + '" • החלק באצבע ↑↓';
               }
               moreBtn.style.display = "none";
               return;
@@ -3614,7 +3840,7 @@
             addedInPage.push(item);
             searchSt.items.push(item);
             if (!renderTimer && !isTikTokMode) {
-              renderTimer = setTimeout(function () { flushRender(false); }, 320);
+              renderTimer = setTimeout(function () { flushRender(false); }, 300);
             }
           };
 
@@ -3676,7 +3902,7 @@
         }
       }
 
-      if ($("moreBtn")) $("moreBtn").onclick = function () { scheduleSearch(searchSt.q, true, 0); };
+      if ($("moreBtn")) $("moreBtn").addEventListener("click", function () { scheduleSearch(searchSt.q, true, 0); });
 
       /* =========================================================
        * 17. NAVIGATION, VISIBILITY & BOOTSTRAP
@@ -3688,10 +3914,10 @@
       window.addEventListener("scroll", function () {
         if ($("fabTopBtn")) $("fabTopBtn").classList.toggle("show", window.scrollY > 240);
       }, { passive: true });
-      if ($("fabTopBtn")) $("fabTopBtn").onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+      if ($("fabTopBtn")) $("fabTopBtn").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
       window.addEventListener("popstate", function () {
-        var modIds = ["srvMod", "permMod", "dlOptMod", "exitMod"];
+        var modIds = ["srvMod", "permMod", "dlOptMod", "folderMod", "exitMod"];
         for (var i = 0; i < modIds.length; i++) {
           var m = $(modIds[i]);
           if (m && m.classList.contains("open")) { m.classList.remove("open"); try { window.history.pushState({ idx: navStack.length - 1 }, ""); } catch (e) {} return; }
@@ -3709,13 +3935,13 @@
         try { window.history.pushState({ idx: 0 }, ""); } catch (e) {}
       });
 
-      if ($("cancelExitBtn")) $("cancelExitBtn").onclick = function () { $("exitMod").classList.remove("open"); };
-      if ($("confirmExitBtn")) $("confirmExitBtn").onclick = function () {
+      if ($("cancelExitBtn")) $("cancelExitBtn").addEventListener("click", function () { $("exitMod").classList.remove("open"); });
+      if ($("confirmExitBtn")) $("confirmExitBtn").addEventListener("click", function () {
         stopAllOtherPlayers(null);
         $("exitMod").classList.remove("open");
         if (window.AndroidBridge && window.AndroidBridge.exitApp) window.AndroidBridge.exitApp();
         else { try { window.close(); } catch (e) {} T("ניתן לסגור כעת את האפליקציה"); }
-      };
+      });
 
       (async function () {
         await initDB();
@@ -3724,6 +3950,7 @@
         setTimeStep(0, false);
         syncModeButtons(curKind);
         autoSyncServers();
+        loadFeaturedMedia(curKind);
       })();
     })();
   </script>
