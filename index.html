@@ -1,20 +1,3 @@
-תיקנתי את כל התקלות שגרמו לקפיאת הכפתורים, לכישלון ההורדות ולאיטיות בטעינת המדיה, והפכתי את **mov yaniv** לאפליקציה מקצועית, מהירה ואמינה:
-
-### מה תוקן ושודרג:
-1. **תגובת כפתורים ו-WebView / APK מלאה (`מקשים מגיבים 100%`)**:
-   - נוספו Polyfills מלאים (`Promise.prototype.finally`, `Promise.any`, `Promise.allSettled` וכו') ועטיפת הגנה לכל מנגנון טעינה כך ששגיאת רשת אחת לא משתקת יותר את הכפתורים.
-   - תוקן `overflow-x: clip` במקום `overflow-x: hidden` על `body`, כך שהתפריט העליון (`sticky`) ושכבות המגע לא חוסמות לחיצות במובייל.
-   - נוסף תפריט בחירת מיון (`🎯 הכי רלוונטי` / `📅 הכי חדש מהיום`), Placeholder ברור בחיפוש, וכפתורי חיפוש מהיר מקצועיים.
-2. **הורדות מהירות ללא חסימות (`MP4` ו-`MP3` ישירות לפלאפון)**:
-   - מנוע `streamFetchMedia` משודרג שרץ במקביל ישירות + דרך רשת CORS Proxies (`corsproxy.io`, `allorigins`, `codetabs`), עוקף חסימות CDN ומוריד עם מד אחוזים ומהירות (`Mbps`).
-   - שמירה עם סוג קובץ תקין (`video/mp4` / `audio/mpeg`) + כפתור **"💾 שמור קובץ"** זמין בכרטיס ההורדה גם אם הדפדפן חסם הורדה אוטומטית.
-3. **שרתים מהירים, מדויקים ומותאמים לכל מצב (ללא ספאם של תוצאות לא קשורות)**:
-   - **🎬 סרט (`vid`)**: `YouTube (Direct + Piped + Invidious)` + `Dailymotion` + `PeerTube` + `Internet Archive` (מואץ) + `Wikimedia Commons` + `Apple iTunes`.
-   - **🎵 שיר (`song`)**: `YouTube Full Audio` + `JioSaavn` + `Audius` + `Deezer` + `Internet Archive Audio` + `Openverse` + `Apple iTunes` (הוסרו שרתים שבורים ו-NASA מהחיפושים הכלליים).
-   - **📱 טיקטוק (`tiktok`)**: `TikWM` (עם גיבוי CORS אוטומטי כשיש הגבלה) + `YouTube Shorts` + קליפים קצרים.
-   - תרגום/גישור חכם מעברית לאנגלית (`MyMemory` + מילון + ויקיפדיה) + סינון מחמיר שנצמד למה שכתבת בחיפוש.
-
-```html
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-theme="dark">
 <head>
